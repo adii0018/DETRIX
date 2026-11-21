@@ -1,0 +1,6437 @@
+{
+  "vertices": {
+    "Account": [
+      {
+        "id": "ACC_LEGIT_0001",
+        "account_number": "NL91ABNA1478163327",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 714,
+        "risk_score": 0.1509,
+        "status": "ACTIVE",
+        "created_at": "2024-12-07T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0002",
+        "account_number": "NL91ABNA1136505587",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 492,
+        "risk_score": 0.0278,
+        "status": "ACTIVE",
+        "created_at": "2025-07-17T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0003",
+        "account_number": "NL91ABNA7825844140",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 519,
+        "risk_score": 0.1638,
+        "status": "ACTIVE",
+        "created_at": "2025-06-20T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0004",
+        "account_number": "NL91ABNA2445662585",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 841,
+        "risk_score": 0.0276,
+        "status": "ACTIVE",
+        "created_at": "2024-08-02T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0005",
+        "account_number": "NL91ABNA2625792787",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 187,
+        "risk_score": 0.1149,
+        "status": "ACTIVE",
+        "created_at": "2026-05-18T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0006",
+        "account_number": "NL91ABNA4673561638",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 141,
+        "risk_score": 0.1746,
+        "status": "ACTIVE",
+        "created_at": "2026-07-03T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0007",
+        "account_number": "NL91ABNA8173347748",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 274,
+        "risk_score": 0.1433,
+        "status": "ACTIVE",
+        "created_at": "2026-02-20T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0008",
+        "account_number": "NL91ABNA3392080953",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 336,
+        "risk_score": 0.1401,
+        "status": "ACTIVE",
+        "created_at": "2025-12-20T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0009",
+        "account_number": "NL91ABNA8378385615",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 276,
+        "risk_score": 0.0504,
+        "status": "ACTIVE",
+        "created_at": "2026-02-18T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0010",
+        "account_number": "NL91ABNA7805745017",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 822,
+        "risk_score": 0.1806,
+        "status": "ACTIVE",
+        "created_at": "2024-08-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0011",
+        "account_number": "NL91ABNA1470939445",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 833,
+        "risk_score": 0.1292,
+        "status": "ACTIVE",
+        "created_at": "2024-08-10T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0012",
+        "account_number": "NL91ABNA9639245200",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 317,
+        "risk_score": 0.1469,
+        "status": "ACTIVE",
+        "created_at": "2026-01-08T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0013",
+        "account_number": "NL91ABNA4919706735",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 63,
+        "risk_score": 0.1754,
+        "status": "ACTIVE",
+        "created_at": "2026-09-19T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0014",
+        "account_number": "NL91ABNA4944899549",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 857,
+        "risk_score": 0.1238,
+        "status": "ACTIVE",
+        "created_at": "2024-07-17T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0015",
+        "account_number": "NL91ABNA5067116918",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 306,
+        "risk_score": 0.0263,
+        "status": "ACTIVE",
+        "created_at": "2026-01-19T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0016",
+        "account_number": "NL91ABNA6633778586",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 600,
+        "risk_score": 0.1991,
+        "status": "ACTIVE",
+        "created_at": "2025-03-31T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0017",
+        "account_number": "NL91ABNA9680276057",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 406,
+        "risk_score": 0.1152,
+        "status": "ACTIVE",
+        "created_at": "2025-10-11T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0018",
+        "account_number": "NL91ABNA2419179580",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 940,
+        "risk_score": 0.1077,
+        "status": "ACTIVE",
+        "created_at": "2024-04-25T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0019",
+        "account_number": "NL91ABNA2748309234",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 886,
+        "risk_score": 0.0279,
+        "status": "ACTIVE",
+        "created_at": "2024-06-18T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0020",
+        "account_number": "NL91ABNA1422701550",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 729,
+        "risk_score": 0.0865,
+        "status": "ACTIVE",
+        "created_at": "2024-11-22T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0021",
+        "account_number": "NL91ABNA6083042422",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 492,
+        "risk_score": 0.0979,
+        "status": "ACTIVE",
+        "created_at": "2025-07-17T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0022",
+        "account_number": "NL91ABNA4645120421",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 831,
+        "risk_score": 0.0416,
+        "status": "ACTIVE",
+        "created_at": "2024-08-12T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0023",
+        "account_number": "NL91ABNA9526836552",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 62,
+        "risk_score": 0.0604,
+        "status": "ACTIVE",
+        "created_at": "2026-09-20T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0024",
+        "account_number": "NL91ABNA5160575046",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 282,
+        "risk_score": 0.12,
+        "status": "ACTIVE",
+        "created_at": "2026-02-12T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0025",
+        "account_number": "NL91ABNA1798112150",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 580,
+        "risk_score": 0.1231,
+        "status": "ACTIVE",
+        "created_at": "2025-04-20T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0026",
+        "account_number": "NL91ABNA7540301973",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 733,
+        "risk_score": 0.1876,
+        "status": "ACTIVE",
+        "created_at": "2024-11-18T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0027",
+        "account_number": "NL91ABNA6583444930",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 720,
+        "risk_score": 0.0701,
+        "status": "ACTIVE",
+        "created_at": "2024-12-01T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0028",
+        "account_number": "NL91ABNA6344160868",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 331,
+        "risk_score": 0.0641,
+        "status": "ACTIVE",
+        "created_at": "2025-12-25T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0029",
+        "account_number": "NL91ABNA3376077463",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 330,
+        "risk_score": 0.0617,
+        "status": "ACTIVE",
+        "created_at": "2025-12-26T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0030",
+        "account_number": "NL91ABNA1218179599",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 987,
+        "risk_score": 0.1305,
+        "status": "ACTIVE",
+        "created_at": "2024-03-09T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0031",
+        "account_number": "NL91ABNA8325785916",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 819,
+        "risk_score": 0.1166,
+        "status": "ACTIVE",
+        "created_at": "2024-08-24T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0032",
+        "account_number": "NL91ABNA5474620894",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 190,
+        "risk_score": 0.0793,
+        "status": "ACTIVE",
+        "created_at": "2026-05-15T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0033",
+        "account_number": "NL91ABNA9051829827",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 965,
+        "risk_score": 0.195,
+        "status": "ACTIVE",
+        "created_at": "2024-03-31T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0034",
+        "account_number": "NL91ABNA9265609985",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 814,
+        "risk_score": 0.1587,
+        "status": "ACTIVE",
+        "created_at": "2024-08-29T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0035",
+        "account_number": "NL91ABNA3021598245",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 939,
+        "risk_score": 0.0479,
+        "status": "ACTIVE",
+        "created_at": "2024-04-26T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0036",
+        "account_number": "NL91ABNA7006365648",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 257,
+        "risk_score": 0.0629,
+        "status": "ACTIVE",
+        "created_at": "2026-03-09T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0037",
+        "account_number": "NL91ABNA2121910732",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 178,
+        "risk_score": 0.1203,
+        "status": "ACTIVE",
+        "created_at": "2026-05-27T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0038",
+        "account_number": "NL91ABNA5791662169",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 680,
+        "risk_score": 0.1809,
+        "status": "ACTIVE",
+        "created_at": "2025-01-10T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0039",
+        "account_number": "NL91ABNA4642197907",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 501,
+        "risk_score": 0.1468,
+        "status": "ACTIVE",
+        "created_at": "2025-07-08T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0040",
+        "account_number": "NL91ABNA3381183483",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 362,
+        "risk_score": 0.0464,
+        "status": "ACTIVE",
+        "created_at": "2025-11-24T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0041",
+        "account_number": "NL91ABNA6197695041",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 353,
+        "risk_score": 0.1593,
+        "status": "ACTIVE",
+        "created_at": "2025-12-03T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0042",
+        "account_number": "NL91ABNA5659161352",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 734,
+        "risk_score": 0.1079,
+        "status": "ACTIVE",
+        "created_at": "2024-11-17T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0043",
+        "account_number": "NL91ABNA1198486416",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 85,
+        "risk_score": 0.1969,
+        "status": "ACTIVE",
+        "created_at": "2026-08-28T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0044",
+        "account_number": "NL91ABNA3953315788",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 309,
+        "risk_score": 0.1796,
+        "status": "ACTIVE",
+        "created_at": "2026-01-16T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0045",
+        "account_number": "NL91ABNA4643576871",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 630,
+        "risk_score": 0.0967,
+        "status": "ACTIVE",
+        "created_at": "2025-03-01T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0046",
+        "account_number": "NL91ABNA4853479481",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 516,
+        "risk_score": 0.1513,
+        "status": "ACTIVE",
+        "created_at": "2025-06-23T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0047",
+        "account_number": "NL91ABNA6474354351",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 304,
+        "risk_score": 0.0247,
+        "status": "ACTIVE",
+        "created_at": "2026-01-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0048",
+        "account_number": "NL91ABNA6288227800",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 214,
+        "risk_score": 0.1419,
+        "status": "ACTIVE",
+        "created_at": "2026-04-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0049",
+        "account_number": "NL91ABNA7099469983",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 123,
+        "risk_score": 0.1819,
+        "status": "ACTIVE",
+        "created_at": "2026-07-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_LEGIT_0050",
+        "account_number": "NL91ABNA8884394611",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 831,
+        "risk_score": 0.1123,
+        "status": "ACTIVE",
+        "created_at": "2024-08-12T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_FRAUD_SHDEV_01",
+        "account_number": "NL02INGB0001882910",
+        "kyc_status": "TIER_1_BASIC",
+        "account_age_days": 8,
+        "risk_score": 0.86,
+        "status": "SUSPICIOUS",
+        "created_at": "2026-11-13T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_FRAUD_SHDEV_02",
+        "account_number": "NL02INGB0002882910",
+        "kyc_status": "FAILED",
+        "account_age_days": 16,
+        "risk_score": 0.86,
+        "status": "SUSPICIOUS",
+        "created_at": "2026-11-05T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_FRAUD_SHDEV_03",
+        "account_number": "NL02INGB0003882910",
+        "kyc_status": "FAILED",
+        "account_age_days": 24,
+        "risk_score": 0.86,
+        "status": "SUSPICIOUS",
+        "created_at": "2026-10-28T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_CYC_A",
+        "account_number": "US89CHAS22762205",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 180,
+        "risk_score": 0.74,
+        "status": "ACTIVE",
+        "created_at": "2026-05-25T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_CYC_B",
+        "account_number": "US89CHAS51949529",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 180,
+        "risk_score": 0.74,
+        "status": "ACTIVE",
+        "created_at": "2026-05-25T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_CYC_C",
+        "account_number": "US89CHAS67279295",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 180,
+        "risk_score": 0.74,
+        "status": "ACTIVE",
+        "created_at": "2026-05-25T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_MULE_MAIN",
+        "account_number": "GB29BARC20201599881122",
+        "kyc_status": "UNVERIFIED",
+        "account_age_days": 9,
+        "risk_score": 0.93,
+        "status": "ACTIVE",
+        "created_at": "2026-11-12T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_MULE_OFFSHORE_DRAIN",
+        "account_number": "CY88CYPR19283746501928",
+        "kyc_status": "UNVERIFIED",
+        "account_age_days": 4,
+        "risk_score": 0.96,
+        "status": "FLAGGED",
+        "created_at": "2026-11-17T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_VICTIM_P3_1",
+        "account_number": "NL01RABO9918273645",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 400,
+        "risk_score": 0.05,
+        "status": "ACTIVE",
+        "created_at": "2025-10-17T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_VICTIM_P3_2",
+        "account_number": "NL02RABO9918273645",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 400,
+        "risk_score": 0.05,
+        "status": "ACTIVE",
+        "created_at": "2025-10-17T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_VICTIM_P3_3",
+        "account_number": "NL03RABO9918273645",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 400,
+        "risk_score": 0.05,
+        "status": "ACTIVE",
+        "created_at": "2025-10-17T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_VICTIM_P3_4",
+        "account_number": "NL04RABO9918273645",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 400,
+        "risk_score": 0.05,
+        "status": "ACTIVE",
+        "created_at": "2025-10-17T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_VICTIM_P3_5",
+        "account_number": "NL05RABO9918273645",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 400,
+        "risk_score": 0.05,
+        "status": "ACTIVE",
+        "created_at": "2025-10-17T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_VICTIM_P3_6",
+        "account_number": "NL06RABO9918273645",
+        "kyc_status": "VERIFIED",
+        "account_age_days": 400,
+        "risk_score": 0.05,
+        "status": "ACTIVE",
+        "created_at": "2025-10-17T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_RING_LEAD",
+        "account_number": "DE44DB990011223300",
+        "kyc_status": "SUSPICIOUS",
+        "account_age_days": 15,
+        "risk_score": 0.89,
+        "status": "ACTIVE",
+        "created_at": "2026-11-06T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_RING_M1",
+        "account_number": "DE44DB990011223301",
+        "kyc_status": "SUSPICIOUS",
+        "account_age_days": 15,
+        "risk_score": 0.89,
+        "status": "ACTIVE",
+        "created_at": "2026-11-06T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_RING_M2",
+        "account_number": "DE44DB990011223302",
+        "kyc_status": "SUSPICIOUS",
+        "account_age_days": 15,
+        "risk_score": 0.89,
+        "status": "ACTIVE",
+        "created_at": "2026-11-06T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_RING_M3",
+        "account_number": "DE44DB990011223303",
+        "kyc_status": "SUSPICIOUS",
+        "account_age_days": 15,
+        "risk_score": 0.89,
+        "status": "ACTIVE",
+        "created_at": "2026-11-06T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "ACC_RING_M4",
+        "account_number": "DE44DB990011223304",
+        "kyc_status": "SUSPICIOUS",
+        "account_age_days": 15,
+        "risk_score": 0.89,
+        "status": "ACTIVE",
+        "created_at": "2026-11-06T05:09:14.488772+00:00",
+        "is_synthetic": true
+      }
+    ],
+    "Transaction": [
+      {
+        "id": "TXN_LEGIT_0001",
+        "amount": 1000.71,
+        "currency": "USD",
+        "timestamp": "2026-10-08T07:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0002",
+        "amount": 48.3,
+        "currency": "USD",
+        "timestamp": "2026-10-11T11:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0003",
+        "amount": 808.8,
+        "currency": "USD",
+        "timestamp": "2026-11-19T02:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0004",
+        "amount": 419.28,
+        "currency": "USD",
+        "timestamp": "2026-11-03T16:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0005",
+        "amount": 358.65,
+        "currency": "USD",
+        "timestamp": "2026-09-24T16:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0006",
+        "amount": 79.33,
+        "currency": "USD",
+        "timestamp": "2026-11-18T11:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0007",
+        "amount": 64.72,
+        "currency": "USD",
+        "timestamp": "2026-10-01T08:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0008",
+        "amount": 309.6,
+        "currency": "USD",
+        "timestamp": "2026-10-12T00:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0009",
+        "amount": 331.46,
+        "currency": "USD",
+        "timestamp": "2026-10-21T06:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0010",
+        "amount": 156.45,
+        "currency": "USD",
+        "timestamp": "2026-10-03T06:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0011",
+        "amount": 726.11,
+        "currency": "USD",
+        "timestamp": "2026-11-18T19:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0012",
+        "amount": 867.91,
+        "currency": "USD",
+        "timestamp": "2026-11-15T10:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0013",
+        "amount": 1065.11,
+        "currency": "USD",
+        "timestamp": "2026-10-01T19:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0014",
+        "amount": 544.05,
+        "currency": "USD",
+        "timestamp": "2026-10-28T11:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0015",
+        "amount": 1064.23,
+        "currency": "USD",
+        "timestamp": "2026-10-30T04:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0016",
+        "amount": 888.53,
+        "currency": "USD",
+        "timestamp": "2026-10-10T14:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0017",
+        "amount": 775.65,
+        "currency": "USD",
+        "timestamp": "2026-10-09T20:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0018",
+        "amount": 346.47,
+        "currency": "USD",
+        "timestamp": "2026-09-28T10:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0019",
+        "amount": 718.76,
+        "currency": "USD",
+        "timestamp": "2026-11-04T14:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0020",
+        "amount": 239.57,
+        "currency": "USD",
+        "timestamp": "2026-10-19T18:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0021",
+        "amount": 880.96,
+        "currency": "USD",
+        "timestamp": "2026-11-02T09:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0022",
+        "amount": 313.07,
+        "currency": "USD",
+        "timestamp": "2026-11-08T02:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0023",
+        "amount": 602.97,
+        "currency": "USD",
+        "timestamp": "2026-11-04T06:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0024",
+        "amount": 288.67,
+        "currency": "USD",
+        "timestamp": "2026-11-14T19:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0025",
+        "amount": 599.48,
+        "currency": "USD",
+        "timestamp": "2026-10-13T17:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0026",
+        "amount": 449.49,
+        "currency": "USD",
+        "timestamp": "2026-10-15T18:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0027",
+        "amount": 905.79,
+        "currency": "USD",
+        "timestamp": "2026-11-06T01:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0028",
+        "amount": 243.66,
+        "currency": "USD",
+        "timestamp": "2026-10-02T06:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0029",
+        "amount": 752.04,
+        "currency": "USD",
+        "timestamp": "2026-10-13T12:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0030",
+        "amount": 388.3,
+        "currency": "USD",
+        "timestamp": "2026-10-27T23:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0031",
+        "amount": 698.4,
+        "currency": "USD",
+        "timestamp": "2026-11-18T03:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0032",
+        "amount": 1092.81,
+        "currency": "USD",
+        "timestamp": "2026-10-20T01:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0033",
+        "amount": 242.69,
+        "currency": "USD",
+        "timestamp": "2026-10-22T18:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0034",
+        "amount": 509.87,
+        "currency": "USD",
+        "timestamp": "2026-09-29T02:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0035",
+        "amount": 199.26,
+        "currency": "USD",
+        "timestamp": "2026-11-17T00:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0036",
+        "amount": 959.09,
+        "currency": "USD",
+        "timestamp": "2026-11-12T11:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0037",
+        "amount": 484.77,
+        "currency": "USD",
+        "timestamp": "2026-10-01T12:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0038",
+        "amount": 781.97,
+        "currency": "USD",
+        "timestamp": "2026-10-31T10:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0039",
+        "amount": 341.84,
+        "currency": "USD",
+        "timestamp": "2026-10-10T22:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0040",
+        "amount": 208.32,
+        "currency": "USD",
+        "timestamp": "2026-10-16T02:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0041",
+        "amount": 55.31,
+        "currency": "USD",
+        "timestamp": "2026-10-20T19:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0042",
+        "amount": 303.28,
+        "currency": "USD",
+        "timestamp": "2026-11-15T07:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0043",
+        "amount": 687.53,
+        "currency": "USD",
+        "timestamp": "2026-10-24T01:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0044",
+        "amount": 219.91,
+        "currency": "USD",
+        "timestamp": "2026-11-16T03:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0045",
+        "amount": 557.35,
+        "currency": "USD",
+        "timestamp": "2026-09-22T19:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0046",
+        "amount": 681.88,
+        "currency": "USD",
+        "timestamp": "2026-11-02T12:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0047",
+        "amount": 922.15,
+        "currency": "USD",
+        "timestamp": "2026-09-24T15:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0048",
+        "amount": 1047.41,
+        "currency": "USD",
+        "timestamp": "2026-11-05T07:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0049",
+        "amount": 726.67,
+        "currency": "USD",
+        "timestamp": "2026-10-07T20:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0050",
+        "amount": 239.14,
+        "currency": "USD",
+        "timestamp": "2026-10-22T20:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0051",
+        "amount": 444.73,
+        "currency": "USD",
+        "timestamp": "2026-11-14T13:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0052",
+        "amount": 422.31,
+        "currency": "USD",
+        "timestamp": "2026-09-26T23:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0053",
+        "amount": 60.32,
+        "currency": "USD",
+        "timestamp": "2026-10-25T11:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0054",
+        "amount": 1083.16,
+        "currency": "USD",
+        "timestamp": "2026-11-12T16:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0055",
+        "amount": 655.27,
+        "currency": "USD",
+        "timestamp": "2026-11-16T22:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0056",
+        "amount": 266.39,
+        "currency": "USD",
+        "timestamp": "2026-10-03T03:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0057",
+        "amount": 613.62,
+        "currency": "USD",
+        "timestamp": "2026-09-24T06:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0058",
+        "amount": 695.29,
+        "currency": "USD",
+        "timestamp": "2026-11-09T19:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0059",
+        "amount": 584.89,
+        "currency": "USD",
+        "timestamp": "2026-09-28T01:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0060",
+        "amount": 886.18,
+        "currency": "USD",
+        "timestamp": "2026-11-01T12:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0061",
+        "amount": 193.63,
+        "currency": "USD",
+        "timestamp": "2026-10-21T11:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0062",
+        "amount": 1082.07,
+        "currency": "USD",
+        "timestamp": "2026-09-25T00:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0063",
+        "amount": 364.31,
+        "currency": "USD",
+        "timestamp": "2026-11-03T04:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0064",
+        "amount": 566.49,
+        "currency": "USD",
+        "timestamp": "2026-10-20T00:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0065",
+        "amount": 480.85,
+        "currency": "USD",
+        "timestamp": "2026-10-02T11:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0066",
+        "amount": 303.45,
+        "currency": "USD",
+        "timestamp": "2026-10-14T16:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0067",
+        "amount": 1143.09,
+        "currency": "USD",
+        "timestamp": "2026-10-20T06:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0068",
+        "amount": 1206.56,
+        "currency": "USD",
+        "timestamp": "2026-11-10T13:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0069",
+        "amount": 1094.63,
+        "currency": "USD",
+        "timestamp": "2026-09-26T01:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0070",
+        "amount": 521.32,
+        "currency": "USD",
+        "timestamp": "2026-11-20T00:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0071",
+        "amount": 433.12,
+        "currency": "USD",
+        "timestamp": "2026-09-30T20:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0072",
+        "amount": 1067.64,
+        "currency": "USD",
+        "timestamp": "2026-09-26T18:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0073",
+        "amount": 1092.39,
+        "currency": "USD",
+        "timestamp": "2026-10-05T13:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0074",
+        "amount": 1152.35,
+        "currency": "USD",
+        "timestamp": "2026-10-10T07:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0075",
+        "amount": 884.31,
+        "currency": "USD",
+        "timestamp": "2026-10-02T08:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0076",
+        "amount": 71.8,
+        "currency": "USD",
+        "timestamp": "2026-11-01T04:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0077",
+        "amount": 316.58,
+        "currency": "USD",
+        "timestamp": "2026-10-24T00:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0078",
+        "amount": 112.53,
+        "currency": "USD",
+        "timestamp": "2026-11-09T23:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0079",
+        "amount": 191.75,
+        "currency": "USD",
+        "timestamp": "2026-10-19T10:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0080",
+        "amount": 1125.15,
+        "currency": "USD",
+        "timestamp": "2026-10-09T04:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0081",
+        "amount": 560.54,
+        "currency": "USD",
+        "timestamp": "2026-11-10T02:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0082",
+        "amount": 323.87,
+        "currency": "USD",
+        "timestamp": "2026-10-23T06:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0083",
+        "amount": 485.98,
+        "currency": "USD",
+        "timestamp": "2026-11-13T21:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0084",
+        "amount": 1222.76,
+        "currency": "USD",
+        "timestamp": "2026-11-02T04:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0085",
+        "amount": 976.21,
+        "currency": "USD",
+        "timestamp": "2026-10-14T07:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0086",
+        "amount": 973.04,
+        "currency": "USD",
+        "timestamp": "2026-09-27T19:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0087",
+        "amount": 781.8,
+        "currency": "USD",
+        "timestamp": "2026-10-10T22:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0088",
+        "amount": 813.23,
+        "currency": "USD",
+        "timestamp": "2026-09-23T08:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0089",
+        "amount": 126.31,
+        "currency": "USD",
+        "timestamp": "2026-10-28T00:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0090",
+        "amount": 178.22,
+        "currency": "USD",
+        "timestamp": "2026-11-08T22:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0091",
+        "amount": 1040.63,
+        "currency": "USD",
+        "timestamp": "2026-09-22T20:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0092",
+        "amount": 1008.23,
+        "currency": "USD",
+        "timestamp": "2026-09-25T18:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0093",
+        "amount": 909.41,
+        "currency": "USD",
+        "timestamp": "2026-11-05T07:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0094",
+        "amount": 32.19,
+        "currency": "USD",
+        "timestamp": "2026-09-30T16:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0095",
+        "amount": 338.77,
+        "currency": "USD",
+        "timestamp": "2026-10-07T07:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0096",
+        "amount": 45.91,
+        "currency": "USD",
+        "timestamp": "2026-11-05T13:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0097",
+        "amount": 799.72,
+        "currency": "USD",
+        "timestamp": "2026-10-10T02:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0098",
+        "amount": 71.0,
+        "currency": "USD",
+        "timestamp": "2026-11-13T00:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0099",
+        "amount": 1110.77,
+        "currency": "USD",
+        "timestamp": "2026-11-13T21:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0100",
+        "amount": 1183.28,
+        "currency": "USD",
+        "timestamp": "2026-10-08T06:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0101",
+        "amount": 823.83,
+        "currency": "USD",
+        "timestamp": "2026-11-10T15:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0102",
+        "amount": 472.6,
+        "currency": "USD",
+        "timestamp": "2026-11-17T06:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0103",
+        "amount": 468.66,
+        "currency": "USD",
+        "timestamp": "2026-11-13T07:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0104",
+        "amount": 1210.74,
+        "currency": "USD",
+        "timestamp": "2026-11-02T22:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0105",
+        "amount": 752.48,
+        "currency": "USD",
+        "timestamp": "2026-10-09T08:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0106",
+        "amount": 268.43,
+        "currency": "USD",
+        "timestamp": "2026-11-11T10:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0107",
+        "amount": 420.77,
+        "currency": "USD",
+        "timestamp": "2026-09-28T21:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0108",
+        "amount": 1234.6,
+        "currency": "USD",
+        "timestamp": "2026-09-27T00:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0109",
+        "amount": 177.78,
+        "currency": "USD",
+        "timestamp": "2026-10-09T04:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0110",
+        "amount": 342.73,
+        "currency": "USD",
+        "timestamp": "2026-11-18T23:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0111",
+        "amount": 603.16,
+        "currency": "USD",
+        "timestamp": "2026-10-04T02:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0112",
+        "amount": 288.61,
+        "currency": "USD",
+        "timestamp": "2026-10-22T12:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0113",
+        "amount": 580.68,
+        "currency": "USD",
+        "timestamp": "2026-10-17T19:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0114",
+        "amount": 148.33,
+        "currency": "USD",
+        "timestamp": "2026-10-23T07:09:14.488772+00:00",
+        "channel": "POS",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0115",
+        "amount": 198.19,
+        "currency": "USD",
+        "timestamp": "2026-10-30T09:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0116",
+        "amount": 894.51,
+        "currency": "USD",
+        "timestamp": "2026-10-13T11:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0117",
+        "amount": 762.7,
+        "currency": "USD",
+        "timestamp": "2026-10-21T12:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0118",
+        "amount": 905.24,
+        "currency": "USD",
+        "timestamp": "2026-09-24T11:09:14.488772+00:00",
+        "channel": "MOBILE_APP",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_LEGIT_0119",
+        "amount": 1036.86,
+        "currency": "USD",
+        "timestamp": "2026-10-24T18:09:14.488772+00:00",
+        "channel": "WEB_PORTAL",
+        "status": "COMPLETED",
+        "is_fraud": false,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_CYC_01",
+        "amount": 8000.0,
+        "currency": "USD",
+        "timestamp": "2026-11-20T23:09:14.488772+00:00",
+        "channel": "WIRE_TRANSFER",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_CYC_02",
+        "amount": 7950.0,
+        "currency": "USD",
+        "timestamp": "2026-11-21T01:09:14.488772+00:00",
+        "channel": "WIRE_TRANSFER",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_CYC_03",
+        "amount": 7900.0,
+        "currency": "USD",
+        "timestamp": "2026-11-21T03:09:14.488772+00:00",
+        "channel": "WIRE_TRANSFER",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_MULE_IN_1",
+        "amount": 975.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-20T16:09:14.488772+00:00",
+        "channel": "FASTER_PAYMENTS",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_MULE_IN_2",
+        "amount": 1000.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-20T17:09:14.488772+00:00",
+        "channel": "FASTER_PAYMENTS",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_MULE_IN_3",
+        "amount": 1025.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-20T18:09:14.488772+00:00",
+        "channel": "FASTER_PAYMENTS",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_MULE_IN_4",
+        "amount": 1050.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-20T19:09:14.488772+00:00",
+        "channel": "FASTER_PAYMENTS",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_MULE_IN_5",
+        "amount": 1075.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-20T20:09:14.488772+00:00",
+        "channel": "FASTER_PAYMENTS",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_MULE_IN_6",
+        "amount": 1100.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-20T21:09:14.488772+00:00",
+        "channel": "FASTER_PAYMENTS",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_MULE_OUT_DRAIN_TOTAL",
+        "amount": 5976.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-21T03:09:14.488772+00:00",
+        "channel": "CRYPTO_CASHOUT",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_RING_INTERNAL_01",
+        "amount": 3350.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-19T02:09:14.488772+00:00",
+        "channel": "INSTANT_SEPA",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_RING_INTERNAL_02",
+        "amount": 3500.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-18T23:09:14.488772+00:00",
+        "channel": "INSTANT_SEPA",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_RING_INTERNAL_03",
+        "amount": 3650.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-18T20:09:14.488772+00:00",
+        "channel": "INSTANT_SEPA",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_RING_INTERNAL_04",
+        "amount": 3800.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-18T17:09:14.488772+00:00",
+        "channel": "INSTANT_SEPA",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_RING_INTERNAL_05",
+        "amount": 3950.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-18T14:09:14.488772+00:00",
+        "channel": "INSTANT_SEPA",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_RING_INTERNAL_06",
+        "amount": 4100.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-18T11:09:14.488772+00:00",
+        "channel": "INSTANT_SEPA",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      },
+      {
+        "id": "TXN_RING_INTERNAL_07",
+        "amount": 4250.0,
+        "currency": "EUR",
+        "timestamp": "2026-11-18T08:09:14.488772+00:00",
+        "channel": "INSTANT_SEPA",
+        "status": "COMPLETED",
+        "is_fraud": true,
+        "is_synthetic": true
+      }
+    ],
+    "Device": [
+      {
+        "id": "DEV_LEGIT_0001",
+        "device_fingerprint": "8595c3241b3338d768cd51ca5938586f",
+        "device_type": "Samsung Galaxy S24",
+        "os": "iOS 17.4",
+        "is_rooted": false,
+        "first_seen": "2024-12-11T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0002",
+        "device_fingerprint": "ebc9c628a8057b6c2fcf90708df5d8cb",
+        "device_type": "iPhone 15",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2025-07-26T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0003",
+        "device_fingerprint": "9cd52e58dcfc7bee1bfae889e674e81b",
+        "device_type": "Windows 11 PC",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2025-06-23T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0004",
+        "device_fingerprint": "af7f3e6b8210c05ab74715645457679c",
+        "device_type": "MacBook Pro",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2024-08-08T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0005",
+        "device_fingerprint": "9abb08b2f45a28dfa45524bc45d5ec30",
+        "device_type": "Samsung Galaxy S24",
+        "os": "iOS 17.4",
+        "is_rooted": false,
+        "first_seen": "2026-05-28T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0006",
+        "device_fingerprint": "8bab06b75ea1b6d9d5d6ebb813d2ee54",
+        "device_type": "Windows 11 PC",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2026-07-08T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0007",
+        "device_fingerprint": "e5ab855c3cb896d1f68cf085cdf0cba0",
+        "device_type": "Samsung Galaxy S24",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2026-03-02T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0008",
+        "device_fingerprint": "f35b03ca090bb14977192f93aa2d3838",
+        "device_type": "iPhone 15",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2025-12-24T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0009",
+        "device_fingerprint": "db18839c0a0b0635e6df9b1cdad7557f",
+        "device_type": "Windows 11 PC",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2026-02-25T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0010",
+        "device_fingerprint": "faf5e1241bcf964a87a7251cfee3c037",
+        "device_type": "Samsung Galaxy S24",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2024-08-27T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0011",
+        "device_fingerprint": "ce664723fe8f1015d5cb78bf65cacd0b",
+        "device_type": "iPhone 15",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2024-08-20T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0012",
+        "device_fingerprint": "0615f894aaeb04b0b29c8055d04c065d",
+        "device_type": "iPhone 15",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2026-01-14T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0013",
+        "device_fingerprint": "7d1390c0b8c64ce2a653d0b15edaf397",
+        "device_type": "Samsung Galaxy S24",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2026-09-28T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0014",
+        "device_fingerprint": "588e294e486db83026ae052c1e77d2d6",
+        "device_type": "iPhone 15",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2024-07-18T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0015",
+        "device_fingerprint": "ba12e9fa5413ef744a095aeea934685c",
+        "device_type": "Samsung Galaxy S24",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2026-01-21T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0016",
+        "device_fingerprint": "9639f74c850972746c15921b637f534b",
+        "device_type": "Windows 11 PC",
+        "os": "iOS 17.4",
+        "is_rooted": false,
+        "first_seen": "2025-04-08T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0017",
+        "device_fingerprint": "f963e5fb0b92852a68ef6f57639f7bce",
+        "device_type": "iPhone 15",
+        "os": "iOS 17.4",
+        "is_rooted": false,
+        "first_seen": "2025-10-12T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0018",
+        "device_fingerprint": "194ebdbcd172a5d9d065206356c71ac5",
+        "device_type": "Samsung Galaxy S24",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2024-05-03T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0019",
+        "device_fingerprint": "6a7aeef5f45f7ab829b57c433d87d86f",
+        "device_type": "Windows 11 PC",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2024-06-24T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0020",
+        "device_fingerprint": "f346b9ddcfdd471dcf82810cf60585bc",
+        "device_type": "Samsung Galaxy S24",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2024-11-24T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0021",
+        "device_fingerprint": "2734b32faf7e12838d616da6bdfd3e51",
+        "device_type": "iPhone 15",
+        "os": "iOS 17.4",
+        "is_rooted": false,
+        "first_seen": "2025-07-25T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0022",
+        "device_fingerprint": "429c7fe8a46363070689efe47b09825e",
+        "device_type": "Samsung Galaxy S24",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2024-08-20T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0023",
+        "device_fingerprint": "fca3b5fd03f4f400a51d6ce6d55ff10e",
+        "device_type": "Windows 11 PC",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2026-09-25T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0024",
+        "device_fingerprint": "be0748f8618d1c61ff421b6dbe1c8ca0",
+        "device_type": "iPhone 15",
+        "os": "iOS 17.4",
+        "is_rooted": false,
+        "first_seen": "2026-02-18T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0025",
+        "device_fingerprint": "f18e8e26e572d89e3a17b5d12edb6141",
+        "device_type": "iPhone 15",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2025-04-27T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0026",
+        "device_fingerprint": "8a356973a80f1c81187e42a1fe8c09c0",
+        "device_type": "Samsung Galaxy S24",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2024-11-24T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0027",
+        "device_fingerprint": "803a863b748053f9f48a8679edb404f7",
+        "device_type": "Windows 11 PC",
+        "os": "iOS 17.4",
+        "is_rooted": false,
+        "first_seen": "2024-12-02T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0028",
+        "device_fingerprint": "2150bd90012ab6ccd60a97ce36ccb1ac",
+        "device_type": "MacBook Pro",
+        "os": "iOS 17.4",
+        "is_rooted": false,
+        "first_seen": "2026-01-03T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0029",
+        "device_fingerprint": "3c3536c630441d77e8e1a60b8f70faf0",
+        "device_type": "Samsung Galaxy S24",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2026-01-01T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0030",
+        "device_fingerprint": "0764349837af5adb7f6fa800b376f8e2",
+        "device_type": "iPhone 15",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2024-03-10T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0031",
+        "device_fingerprint": "426e6f35d6acb88a3642b9ff3ffe9456",
+        "device_type": "Samsung Galaxy S24",
+        "os": "iOS 17.4",
+        "is_rooted": false,
+        "first_seen": "2024-08-26T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0032",
+        "device_fingerprint": "2addbbf284acf249e22a4735f8c36965",
+        "device_type": "Samsung Galaxy S24",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2026-05-21T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0033",
+        "device_fingerprint": "e41a7c1e2f7838d940cc0bf01891533a",
+        "device_type": "Samsung Galaxy S24",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2024-04-04T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0034",
+        "device_fingerprint": "0991c7cd4f57ae43d735c728d12e5f8d",
+        "device_type": "MacBook Pro",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2024-09-02T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0035",
+        "device_fingerprint": "cad699403b3d00fd614a826a255090bc",
+        "device_type": "MacBook Pro",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2024-05-02T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0036",
+        "device_fingerprint": "f1b30114b05b67b0ec57f446f3937451",
+        "device_type": "MacBook Pro",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2026-03-14T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0037",
+        "device_fingerprint": "4a137294913a806177ebdd7b4d96b780",
+        "device_type": "iPhone 15",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2026-05-28T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0038",
+        "device_fingerprint": "3b2a91e3f9fb1f3003e7095334d2a10e",
+        "device_type": "iPhone 15",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2025-01-15T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0039",
+        "device_fingerprint": "cff24b5f86bb5dd7d36acebc918329b8",
+        "device_type": "MacBook Pro",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2025-07-17T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0040",
+        "device_fingerprint": "7afa2adb00253959d9df87e75a32f434",
+        "device_type": "MacBook Pro",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2025-11-27T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0041",
+        "device_fingerprint": "11d1af5888a8fe583ed8f39b58e3b84f",
+        "device_type": "Windows 11 PC",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2025-12-11T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0042",
+        "device_fingerprint": "71375ccee99de65a6787e0a8817d0f06",
+        "device_type": "Samsung Galaxy S24",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2024-11-19T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0043",
+        "device_fingerprint": "f8e48def63b1a45a75f68690acae503a",
+        "device_type": "Windows 11 PC",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2026-09-05T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0044",
+        "device_fingerprint": "a7e8bc097ef91184e6c6504571d8147f",
+        "device_type": "Samsung Galaxy S24",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2026-01-23T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0045",
+        "device_fingerprint": "fe924a2084aede92bb11009d3c7a10d9",
+        "device_type": "MacBook Pro",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2025-03-10T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0046",
+        "device_fingerprint": "fc1ae22468458ff0b95502df8ed35011",
+        "device_type": "MacBook Pro",
+        "os": "Android 14",
+        "is_rooted": false,
+        "first_seen": "2025-07-01T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0047",
+        "device_fingerprint": "7b3643054ba803a56c0b0f5ca25db919",
+        "device_type": "MacBook Pro",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2026-01-25T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0048",
+        "device_fingerprint": "55b813e6b0c6a7878204efecfe3d4c7d",
+        "device_type": "Windows 11 PC",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2026-04-23T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0049",
+        "device_fingerprint": "80ecf5252b428f56daa770a51e94bf67",
+        "device_type": "Windows 11 PC",
+        "os": "Windows 11",
+        "is_rooted": false,
+        "first_seen": "2026-07-31T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_LEGIT_0050",
+        "device_fingerprint": "9860c00da5ee17ebb16cbc29bd70b4f8",
+        "device_type": "Samsung Galaxy S24",
+        "os": "macOS 14",
+        "is_rooted": false,
+        "first_seen": "2024-08-20T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_FRAUD_ROOTED_999",
+        "device_fingerprint": "FRAUD_HARDWARE_ID_FA892B10",
+        "device_type": "OnePlus 9 (Rooted)",
+        "os": "Android 12 (Magisk Root)",
+        "is_rooted": true,
+        "first_seen": "2026-11-06T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_RING_EMULATOR_01",
+        "device_fingerprint": "EMULATOR_NOX_UUID_99",
+        "device_type": "Nox App Player (PC)",
+        "os": "Android 9 (Emulated)",
+        "is_rooted": true,
+        "first_seen": "2026-11-01T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "id": "DEV_RING_EMULATOR_02",
+        "device_fingerprint": "EMULATOR_BLUESTACKS_UUID_01",
+        "device_type": "BlueStacks 5 (PC)",
+        "os": "Android 11 (Emulated)",
+        "is_rooted": true,
+        "first_seen": "2026-11-01T05:09:14.488772+00:00",
+        "last_seen": "2026-11-21T05:09:14.488772+00:00",
+        "is_synthetic": true
+      }
+    ],
+    "IP": [
+      {
+        "id": "IP_LEGIT_0001",
+        "ip_address": "8.108.176.251",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Comcast Cable",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0002",
+        "ip_address": "109.98.176.247",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0003",
+        "ip_address": "50.195.110.208",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0004",
+        "ip_address": "55.177.11.130",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0005",
+        "ip_address": "183.84.92.159",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0006",
+        "ip_address": "137.36.206.224",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "AT&T Internet",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0007",
+        "ip_address": "71.4.125.205",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0008",
+        "ip_address": "81.19.169.242",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "AT&T Internet",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0009",
+        "ip_address": "104.2.87.173",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0010",
+        "ip_address": "192.208.24.235",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0011",
+        "ip_address": "151.230.31.28",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0012",
+        "ip_address": "142.166.251.117",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0013",
+        "ip_address": "29.6.162.158",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0014",
+        "ip_address": "38.254.67.137",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0015",
+        "ip_address": "70.68.34.249",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0016",
+        "ip_address": "104.8.212.18",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0017",
+        "ip_address": "138.19.96.185",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Comcast Cable",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0018",
+        "ip_address": "69.63.55.85",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0019",
+        "ip_address": "134.102.23.197",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Comcast Cable",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0020",
+        "ip_address": "174.107.142.27",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0021",
+        "ip_address": "182.131.222.129",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Comcast Cable",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0022",
+        "ip_address": "16.79.54.212",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0023",
+        "ip_address": "34.141.163.57",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0024",
+        "ip_address": "221.44.193.21",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0025",
+        "ip_address": "49.212.161.234",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Comcast Cable",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0026",
+        "ip_address": "196.39.44.229",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0027",
+        "ip_address": "128.27.181.184",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0028",
+        "ip_address": "2.196.113.186",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Comcast Cable",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0029",
+        "ip_address": "158.72.174.176",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0030",
+        "ip_address": "18.84.155.222",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "AT&T Internet",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0031",
+        "ip_address": "157.187.47.117",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0032",
+        "ip_address": "189.167.220.59",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "AT&T Internet",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0033",
+        "ip_address": "82.73.94.188",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Comcast Cable",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0034",
+        "ip_address": "90.22.27.174",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0035",
+        "ip_address": "169.107.68.250",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Comcast Cable",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0036",
+        "ip_address": "153.224.83.7",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "AT&T Internet",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0037",
+        "ip_address": "122.158.107.19",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "AT&T Internet",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0038",
+        "ip_address": "86.101.192.16",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0039",
+        "ip_address": "77.243.33.142",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0040",
+        "ip_address": "178.110.144.40",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Comcast Cable",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0041",
+        "ip_address": "128.207.74.243",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0042",
+        "ip_address": "148.160.163.96",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Verizon Fios",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0043",
+        "ip_address": "63.52.4.167",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0044",
+        "ip_address": "47.97.119.162",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0045",
+        "ip_address": "53.43.175.70",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0046",
+        "ip_address": "125.33.202.105",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0047",
+        "ip_address": "82.178.93.227",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Comcast Cable",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0048",
+        "ip_address": "18.23.75.28",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0049",
+        "ip_address": "60.85.138.123",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "AT&T Internet",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_LEGIT_0050",
+        "ip_address": "64.43.214.206",
+        "country": "US",
+        "is_vpn": false,
+        "is_tor": false,
+        "isp": "Charter Spectrum",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_FRAUD_VPN_999",
+        "ip_address": "198.51.100.77",
+        "country": "NL",
+        "is_vpn": true,
+        "is_tor": false,
+        "isp": "M247 Ltd VPN Hosting",
+        "is_synthetic": true
+      },
+      {
+        "id": "IP_RING_TOR_EXIT_01",
+        "ip_address": "185.220.101.5",
+        "country": "DE",
+        "is_vpn": false,
+        "is_tor": true,
+        "isp": "Tor Exit Relay Network",
+        "is_synthetic": true
+      }
+    ],
+    "Phone": [
+      {
+        "id": "PHONE_LEGIT_0001",
+        "phone_number": "+1-210-343-3218x1960",
+        "carrier": "AT&T",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0002",
+        "phone_number": "+1-438-863-7940",
+        "carrier": "AT&T",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0003",
+        "phone_number": "916-315-5940",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0004",
+        "phone_number": "+1-695-993-1034x1316",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0005",
+        "phone_number": "(534)719-2832x764",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0006",
+        "phone_number": "9568413953",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0007",
+        "phone_number": "423-988-4969x653",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0008",
+        "phone_number": "(626)291-6697",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0009",
+        "phone_number": "001-551-446-2704x82814",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0010",
+        "phone_number": "+1-357-901-5430x391",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0011",
+        "phone_number": "(578)624-8963",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0012",
+        "phone_number": "587.213.3150x983",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0013",
+        "phone_number": "405-918-3473",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0014",
+        "phone_number": "311.265.6670",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0015",
+        "phone_number": "933.587.2624",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0016",
+        "phone_number": "5808132677",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0017",
+        "phone_number": "(247)746-8723x4309",
+        "carrier": "AT&T",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0018",
+        "phone_number": "3815219136",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0019",
+        "phone_number": "(799)385-4353x46247",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0020",
+        "phone_number": "783-684-2513",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0021",
+        "phone_number": "+1-680-684-1241x182",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0022",
+        "phone_number": "+1-448-974-0164x00524",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0023",
+        "phone_number": "812-480-5982",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0024",
+        "phone_number": "(833)215-8692x322",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0025",
+        "phone_number": "+1-534-221-6073x37543",
+        "carrier": "AT&T",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0026",
+        "phone_number": "645-486-8501",
+        "carrier": "AT&T",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0027",
+        "phone_number": "896-555-6981",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0028",
+        "phone_number": "783.856.1595x14846",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0029",
+        "phone_number": "(762)999-4680x44369",
+        "carrier": "AT&T",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0030",
+        "phone_number": "001-221-248-9513x4332",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0031",
+        "phone_number": "569.436.7632x016",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0032",
+        "phone_number": "7839172788",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0033",
+        "phone_number": "+1-972-577-4348",
+        "carrier": "AT&T",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0034",
+        "phone_number": "845.458.1223",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0035",
+        "phone_number": "787-660-3669x09670",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0036",
+        "phone_number": "+1-289-837-3467",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0037",
+        "phone_number": "001-427-929-8069x9016",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0038",
+        "phone_number": "975.256.4641",
+        "carrier": "AT&T",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0039",
+        "phone_number": "510.403.3092",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0040",
+        "phone_number": "645.829.9124x190",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0041",
+        "phone_number": "001-831-749-1905",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0042",
+        "phone_number": "(971)865-7262x84987",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0043",
+        "phone_number": "714.273.7996",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0044",
+        "phone_number": "554.354.9480",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0045",
+        "phone_number": "001-777-970-1436x349",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0046",
+        "phone_number": "(574)544-3135x182",
+        "carrier": "Vodafone",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0047",
+        "phone_number": "434-635-2408",
+        "carrier": "T-Mobile",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0048",
+        "phone_number": "001-227-610-9477x752",
+        "carrier": "AT&T",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0049",
+        "phone_number": "(871)590-2294x1318",
+        "carrier": "Verizon",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_LEGIT_0050",
+        "phone_number": "496-549-9091x3341",
+        "carrier": "AT&T",
+        "is_prepaid": false,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_RING_BURNER_01",
+        "phone_number": "+12025550143",
+        "carrier": "Mint Mobile (Prepaid)",
+        "is_prepaid": true,
+        "country_code": "+1",
+        "is_synthetic": true
+      },
+      {
+        "id": "PHONE_RING_BURNER_02",
+        "phone_number": "+12025550189",
+        "carrier": "Lycamobile (Prepaid)",
+        "is_prepaid": true,
+        "country_code": "+1",
+        "is_synthetic": true
+      }
+    ]
+  },
+  "edges": {
+    "USES_DEVICE": [
+      {
+        "from_id": "ACC_LEGIT_0001",
+        "to_id": "DEV_LEGIT_0001",
+        "first_used": "2024-12-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 299,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0002",
+        "to_id": "DEV_LEGIT_0002",
+        "first_used": "2025-07-26T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 299,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0003",
+        "to_id": "DEV_LEGIT_0003",
+        "first_used": "2025-06-23T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 162,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0004",
+        "to_id": "DEV_LEGIT_0004",
+        "first_used": "2024-08-08T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 42,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0005",
+        "to_id": "DEV_LEGIT_0005",
+        "first_used": "2026-05-28T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 43,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0006",
+        "to_id": "DEV_LEGIT_0006",
+        "first_used": "2026-07-08T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 103,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0007",
+        "to_id": "DEV_LEGIT_0007",
+        "first_used": "2026-03-02T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 103,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0008",
+        "to_id": "DEV_LEGIT_0008",
+        "first_used": "2025-12-24T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 225,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0009",
+        "to_id": "DEV_LEGIT_0009",
+        "first_used": "2026-02-25T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 155,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0010",
+        "to_id": "DEV_LEGIT_0010",
+        "first_used": "2024-08-27T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 280,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0011",
+        "to_id": "DEV_LEGIT_0011",
+        "first_used": "2024-08-20T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 215,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0012",
+        "to_id": "DEV_LEGIT_0012",
+        "first_used": "2026-01-14T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 242,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0013",
+        "to_id": "DEV_LEGIT_0013",
+        "first_used": "2026-09-28T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 211,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0014",
+        "to_id": "DEV_LEGIT_0014",
+        "first_used": "2024-07-18T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 177,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0015",
+        "to_id": "DEV_LEGIT_0015",
+        "first_used": "2026-01-21T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 263,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0016",
+        "to_id": "DEV_LEGIT_0016",
+        "first_used": "2025-04-08T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 146,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0017",
+        "to_id": "DEV_LEGIT_0017",
+        "first_used": "2025-10-12T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 137,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0018",
+        "to_id": "DEV_LEGIT_0018",
+        "first_used": "2024-05-03T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 262,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0019",
+        "to_id": "DEV_LEGIT_0019",
+        "first_used": "2024-06-24T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 259,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0020",
+        "to_id": "DEV_LEGIT_0020",
+        "first_used": "2024-11-24T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 117,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0021",
+        "to_id": "DEV_LEGIT_0021",
+        "first_used": "2025-07-25T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 296,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0022",
+        "to_id": "DEV_LEGIT_0022",
+        "first_used": "2024-08-20T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 50,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0023",
+        "to_id": "DEV_LEGIT_0023",
+        "first_used": "2026-09-25T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 99,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0024",
+        "to_id": "DEV_LEGIT_0024",
+        "first_used": "2026-02-18T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 264,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0025",
+        "to_id": "DEV_LEGIT_0025",
+        "first_used": "2025-04-27T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 40,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0026",
+        "to_id": "DEV_LEGIT_0026",
+        "first_used": "2024-11-24T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 222,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0027",
+        "to_id": "DEV_LEGIT_0027",
+        "first_used": "2024-12-02T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 57,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0028",
+        "to_id": "DEV_LEGIT_0028",
+        "first_used": "2026-01-03T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 173,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0029",
+        "to_id": "DEV_LEGIT_0029",
+        "first_used": "2026-01-01T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 278,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0030",
+        "to_id": "DEV_LEGIT_0030",
+        "first_used": "2024-03-10T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 86,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0031",
+        "to_id": "DEV_LEGIT_0031",
+        "first_used": "2024-08-26T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 209,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0032",
+        "to_id": "DEV_LEGIT_0032",
+        "first_used": "2026-05-21T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 72,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0033",
+        "to_id": "DEV_LEGIT_0033",
+        "first_used": "2024-04-04T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 231,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0034",
+        "to_id": "DEV_LEGIT_0034",
+        "first_used": "2024-09-02T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 75,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0035",
+        "to_id": "DEV_LEGIT_0035",
+        "first_used": "2024-05-02T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 134,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0036",
+        "to_id": "DEV_LEGIT_0036",
+        "first_used": "2026-03-14T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 294,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0037",
+        "to_id": "DEV_LEGIT_0037",
+        "first_used": "2026-05-28T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 196,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0038",
+        "to_id": "DEV_LEGIT_0038",
+        "first_used": "2025-01-15T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 20,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0039",
+        "to_id": "DEV_LEGIT_0039",
+        "first_used": "2025-07-17T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 187,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0040",
+        "to_id": "DEV_LEGIT_0040",
+        "first_used": "2025-11-27T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 300,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0041",
+        "to_id": "DEV_LEGIT_0041",
+        "first_used": "2025-12-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 129,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0042",
+        "to_id": "DEV_LEGIT_0042",
+        "first_used": "2024-11-19T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 135,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0043",
+        "to_id": "DEV_LEGIT_0043",
+        "first_used": "2026-09-05T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 216,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0044",
+        "to_id": "DEV_LEGIT_0044",
+        "first_used": "2026-01-23T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 285,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0045",
+        "to_id": "DEV_LEGIT_0045",
+        "first_used": "2025-03-10T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 278,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0046",
+        "to_id": "DEV_LEGIT_0046",
+        "first_used": "2025-07-01T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 161,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0047",
+        "to_id": "DEV_LEGIT_0047",
+        "first_used": "2026-01-25T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 183,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0048",
+        "to_id": "DEV_LEGIT_0048",
+        "first_used": "2026-04-23T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 189,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0049",
+        "to_id": "DEV_LEGIT_0049",
+        "first_used": "2026-07-31T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 23,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0050",
+        "to_id": "DEV_LEGIT_0050",
+        "first_used": "2024-08-20T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 243,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_FRAUD_SHDEV_01",
+        "to_id": "DEV_FRAUD_ROOTED_999",
+        "first_used": "2026-11-16T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 28,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_FRAUD_SHDEV_02",
+        "to_id": "DEV_FRAUD_ROOTED_999",
+        "first_used": "2026-11-16T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 56,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_FRAUD_SHDEV_03",
+        "to_id": "DEV_FRAUD_ROOTED_999",
+        "first_used": "2026-11-16T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 84,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_LEAD",
+        "to_id": "DEV_RING_EMULATOR_01",
+        "first_used": "2026-11-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 45,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M1",
+        "to_id": "DEV_RING_EMULATOR_01",
+        "first_used": "2026-11-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 45,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M2",
+        "to_id": "DEV_RING_EMULATOR_01",
+        "first_used": "2026-11-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 45,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M3",
+        "to_id": "DEV_RING_EMULATOR_02",
+        "first_used": "2026-11-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 45,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M4",
+        "to_id": "DEV_RING_EMULATOR_02",
+        "first_used": "2026-11-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "login_count": 45,
+        "is_synthetic": true
+      }
+    ],
+    "USES_IP": [
+      {
+        "from_id": "ACC_LEGIT_0001",
+        "to_id": "IP_LEGIT_0001",
+        "first_used": "2024-12-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 654,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0002",
+        "to_id": "IP_LEGIT_0002",
+        "first_used": "2025-07-26T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 275,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0003",
+        "to_id": "IP_LEGIT_0003",
+        "first_used": "2025-06-23T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 270,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0004",
+        "to_id": "IP_LEGIT_0004",
+        "first_used": "2024-08-08T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 599,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0005",
+        "to_id": "IP_LEGIT_0005",
+        "first_used": "2026-05-28T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 346,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0006",
+        "to_id": "IP_LEGIT_0006",
+        "first_used": "2026-07-08T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 413,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0007",
+        "to_id": "IP_LEGIT_0007",
+        "first_used": "2026-03-02T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 438,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0008",
+        "to_id": "IP_LEGIT_0008",
+        "first_used": "2025-12-24T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 117,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0009",
+        "to_id": "IP_LEGIT_0009",
+        "first_used": "2026-02-25T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 302,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0010",
+        "to_id": "IP_LEGIT_0010",
+        "first_used": "2024-08-27T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 143,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0011",
+        "to_id": "IP_LEGIT_0011",
+        "first_used": "2024-08-20T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 591,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0012",
+        "to_id": "IP_LEGIT_0012",
+        "first_used": "2026-01-14T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 514,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0013",
+        "to_id": "IP_LEGIT_0013",
+        "first_used": "2026-09-28T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 602,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0014",
+        "to_id": "IP_LEGIT_0014",
+        "first_used": "2024-07-18T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 109,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0015",
+        "to_id": "IP_LEGIT_0015",
+        "first_used": "2026-01-21T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 321,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0016",
+        "to_id": "IP_LEGIT_0016",
+        "first_used": "2025-04-08T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 115,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0017",
+        "to_id": "IP_LEGIT_0017",
+        "first_used": "2025-10-12T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 82,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0018",
+        "to_id": "IP_LEGIT_0018",
+        "first_used": "2024-05-03T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 534,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0019",
+        "to_id": "IP_LEGIT_0019",
+        "first_used": "2024-06-24T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 739,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0020",
+        "to_id": "IP_LEGIT_0020",
+        "first_used": "2024-11-24T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 193,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0021",
+        "to_id": "IP_LEGIT_0021",
+        "first_used": "2025-07-25T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 145,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0022",
+        "to_id": "IP_LEGIT_0022",
+        "first_used": "2024-08-20T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 438,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0023",
+        "to_id": "IP_LEGIT_0023",
+        "first_used": "2026-09-25T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 353,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0024",
+        "to_id": "IP_LEGIT_0024",
+        "first_used": "2026-02-18T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 108,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0025",
+        "to_id": "IP_LEGIT_0025",
+        "first_used": "2025-04-27T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 479,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0026",
+        "to_id": "IP_LEGIT_0026",
+        "first_used": "2024-11-24T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 737,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0027",
+        "to_id": "IP_LEGIT_0027",
+        "first_used": "2024-12-02T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 568,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0028",
+        "to_id": "IP_LEGIT_0028",
+        "first_used": "2026-01-03T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 187,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0029",
+        "to_id": "IP_LEGIT_0029",
+        "first_used": "2026-01-01T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 307,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0030",
+        "to_id": "IP_LEGIT_0030",
+        "first_used": "2024-03-10T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 215,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0031",
+        "to_id": "IP_LEGIT_0031",
+        "first_used": "2024-08-26T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 490,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0032",
+        "to_id": "IP_LEGIT_0032",
+        "first_used": "2026-05-21T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 623,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0033",
+        "to_id": "IP_LEGIT_0033",
+        "first_used": "2024-04-04T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 233,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0034",
+        "to_id": "IP_LEGIT_0034",
+        "first_used": "2024-09-02T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 89,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0035",
+        "to_id": "IP_LEGIT_0035",
+        "first_used": "2024-05-02T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 725,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0036",
+        "to_id": "IP_LEGIT_0036",
+        "first_used": "2026-03-14T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 78,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0037",
+        "to_id": "IP_LEGIT_0037",
+        "first_used": "2026-05-28T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 496,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0038",
+        "to_id": "IP_LEGIT_0038",
+        "first_used": "2025-01-15T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 422,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0039",
+        "to_id": "IP_LEGIT_0039",
+        "first_used": "2025-07-17T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 763,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0040",
+        "to_id": "IP_LEGIT_0040",
+        "first_used": "2025-11-27T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 361,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0041",
+        "to_id": "IP_LEGIT_0041",
+        "first_used": "2025-12-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 223,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0042",
+        "to_id": "IP_LEGIT_0042",
+        "first_used": "2024-11-19T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 200,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0043",
+        "to_id": "IP_LEGIT_0043",
+        "first_used": "2026-09-05T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 459,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0044",
+        "to_id": "IP_LEGIT_0044",
+        "first_used": "2026-01-23T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 101,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0045",
+        "to_id": "IP_LEGIT_0045",
+        "first_used": "2025-03-10T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 611,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0046",
+        "to_id": "IP_LEGIT_0046",
+        "first_used": "2025-07-01T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 691,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0047",
+        "to_id": "IP_LEGIT_0047",
+        "first_used": "2026-01-25T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 191,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0048",
+        "to_id": "IP_LEGIT_0048",
+        "first_used": "2026-04-23T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 475,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0049",
+        "to_id": "IP_LEGIT_0049",
+        "first_used": "2026-07-31T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 355,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0050",
+        "to_id": "IP_LEGIT_0050",
+        "first_used": "2024-08-20T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 79,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_FRAUD_SHDEV_01",
+        "to_id": "IP_FRAUD_VPN_999",
+        "first_used": "2026-11-16T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 84,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_FRAUD_SHDEV_02",
+        "to_id": "IP_FRAUD_VPN_999",
+        "first_used": "2026-11-16T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 168,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_FRAUD_SHDEV_03",
+        "to_id": "IP_FRAUD_VPN_999",
+        "first_used": "2026-11-16T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 252,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_LEAD",
+        "to_id": "IP_RING_TOR_EXIT_01",
+        "first_used": "2026-11-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 120,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M1",
+        "to_id": "IP_RING_TOR_EXIT_01",
+        "first_used": "2026-11-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 120,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M2",
+        "to_id": "IP_RING_TOR_EXIT_01",
+        "first_used": "2026-11-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 120,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M3",
+        "to_id": "IP_RING_TOR_EXIT_01",
+        "first_used": "2026-11-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 120,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M4",
+        "to_id": "IP_RING_TOR_EXIT_01",
+        "first_used": "2026-11-11T05:09:14.488772+00:00",
+        "last_used": "2026-11-21T05:09:14.488772+00:00",
+        "request_count": 120,
+        "is_synthetic": true
+      }
+    ],
+    "HAS_PHONE": [
+      {
+        "from_id": "ACC_LEGIT_0001",
+        "to_id": "PHONE_LEGIT_0001",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0002",
+        "to_id": "PHONE_LEGIT_0002",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0003",
+        "to_id": "PHONE_LEGIT_0003",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0004",
+        "to_id": "PHONE_LEGIT_0004",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0005",
+        "to_id": "PHONE_LEGIT_0005",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0006",
+        "to_id": "PHONE_LEGIT_0006",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0007",
+        "to_id": "PHONE_LEGIT_0007",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0008",
+        "to_id": "PHONE_LEGIT_0008",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0009",
+        "to_id": "PHONE_LEGIT_0009",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0010",
+        "to_id": "PHONE_LEGIT_0010",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0011",
+        "to_id": "PHONE_LEGIT_0011",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0012",
+        "to_id": "PHONE_LEGIT_0012",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0013",
+        "to_id": "PHONE_LEGIT_0013",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0014",
+        "to_id": "PHONE_LEGIT_0014",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0015",
+        "to_id": "PHONE_LEGIT_0015",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0016",
+        "to_id": "PHONE_LEGIT_0016",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0017",
+        "to_id": "PHONE_LEGIT_0017",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0018",
+        "to_id": "PHONE_LEGIT_0018",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0019",
+        "to_id": "PHONE_LEGIT_0019",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0020",
+        "to_id": "PHONE_LEGIT_0020",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0021",
+        "to_id": "PHONE_LEGIT_0021",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0022",
+        "to_id": "PHONE_LEGIT_0022",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0023",
+        "to_id": "PHONE_LEGIT_0023",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0024",
+        "to_id": "PHONE_LEGIT_0024",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0025",
+        "to_id": "PHONE_LEGIT_0025",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0026",
+        "to_id": "PHONE_LEGIT_0026",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0027",
+        "to_id": "PHONE_LEGIT_0027",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0028",
+        "to_id": "PHONE_LEGIT_0028",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0029",
+        "to_id": "PHONE_LEGIT_0029",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0030",
+        "to_id": "PHONE_LEGIT_0030",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0031",
+        "to_id": "PHONE_LEGIT_0031",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0032",
+        "to_id": "PHONE_LEGIT_0032",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0033",
+        "to_id": "PHONE_LEGIT_0033",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0034",
+        "to_id": "PHONE_LEGIT_0034",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0035",
+        "to_id": "PHONE_LEGIT_0035",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0036",
+        "to_id": "PHONE_LEGIT_0036",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0037",
+        "to_id": "PHONE_LEGIT_0037",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0038",
+        "to_id": "PHONE_LEGIT_0038",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0039",
+        "to_id": "PHONE_LEGIT_0039",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0040",
+        "to_id": "PHONE_LEGIT_0040",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0041",
+        "to_id": "PHONE_LEGIT_0041",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0042",
+        "to_id": "PHONE_LEGIT_0042",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0043",
+        "to_id": "PHONE_LEGIT_0043",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0044",
+        "to_id": "PHONE_LEGIT_0044",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0045",
+        "to_id": "PHONE_LEGIT_0045",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0046",
+        "to_id": "PHONE_LEGIT_0046",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0047",
+        "to_id": "PHONE_LEGIT_0047",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0048",
+        "to_id": "PHONE_LEGIT_0048",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0049",
+        "to_id": "PHONE_LEGIT_0049",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0050",
+        "to_id": "PHONE_LEGIT_0050",
+        "is_primary": true,
+        "verified": true,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_LEAD",
+        "to_id": "PHONE_RING_BURNER_01",
+        "is_primary": true,
+        "verified": false,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M1",
+        "to_id": "PHONE_RING_BURNER_02",
+        "is_primary": true,
+        "verified": false,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M2",
+        "to_id": "PHONE_RING_BURNER_01",
+        "is_primary": true,
+        "verified": false,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M3",
+        "to_id": "PHONE_RING_BURNER_02",
+        "is_primary": true,
+        "verified": false,
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M4",
+        "to_id": "PHONE_RING_BURNER_01",
+        "is_primary": true,
+        "verified": false,
+        "is_synthetic": true
+      }
+    ],
+    "SENDS": [
+      {
+        "from_id": "ACC_LEGIT_0025",
+        "to_id": "TXN_LEGIT_0001",
+        "timestamp": "2026-10-08T07:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0030",
+        "to_id": "TXN_LEGIT_0002",
+        "timestamp": "2026-10-11T11:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0037",
+        "to_id": "TXN_LEGIT_0003",
+        "timestamp": "2026-11-19T02:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0012",
+        "to_id": "TXN_LEGIT_0004",
+        "timestamp": "2026-11-03T16:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0022",
+        "to_id": "TXN_LEGIT_0005",
+        "timestamp": "2026-09-24T16:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0006",
+        "to_id": "TXN_LEGIT_0006",
+        "timestamp": "2026-11-18T11:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0042",
+        "to_id": "TXN_LEGIT_0007",
+        "timestamp": "2026-10-01T08:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0013",
+        "to_id": "TXN_LEGIT_0008",
+        "timestamp": "2026-10-12T00:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0037",
+        "to_id": "TXN_LEGIT_0009",
+        "timestamp": "2026-10-21T06:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0039",
+        "to_id": "TXN_LEGIT_0010",
+        "timestamp": "2026-10-03T06:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0007",
+        "to_id": "TXN_LEGIT_0011",
+        "timestamp": "2026-11-18T19:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0046",
+        "to_id": "TXN_LEGIT_0012",
+        "timestamp": "2026-11-15T10:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0007",
+        "to_id": "TXN_LEGIT_0013",
+        "timestamp": "2026-10-01T19:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0037",
+        "to_id": "TXN_LEGIT_0014",
+        "timestamp": "2026-10-28T11:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0033",
+        "to_id": "TXN_LEGIT_0015",
+        "timestamp": "2026-10-30T04:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0028",
+        "to_id": "TXN_LEGIT_0016",
+        "timestamp": "2026-10-10T14:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0047",
+        "to_id": "TXN_LEGIT_0017",
+        "timestamp": "2026-10-09T20:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0030",
+        "to_id": "TXN_LEGIT_0018",
+        "timestamp": "2026-09-28T10:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0018",
+        "to_id": "TXN_LEGIT_0019",
+        "timestamp": "2026-11-04T14:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0022",
+        "to_id": "TXN_LEGIT_0020",
+        "timestamp": "2026-10-19T18:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0017",
+        "to_id": "TXN_LEGIT_0021",
+        "timestamp": "2026-11-02T09:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0001",
+        "to_id": "TXN_LEGIT_0022",
+        "timestamp": "2026-11-08T02:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0036",
+        "to_id": "TXN_LEGIT_0023",
+        "timestamp": "2026-11-04T06:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0029",
+        "to_id": "TXN_LEGIT_0024",
+        "timestamp": "2026-11-14T19:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0020",
+        "to_id": "TXN_LEGIT_0025",
+        "timestamp": "2026-10-13T17:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0028",
+        "to_id": "TXN_LEGIT_0026",
+        "timestamp": "2026-10-15T18:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0020",
+        "to_id": "TXN_LEGIT_0027",
+        "timestamp": "2026-11-06T01:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0048",
+        "to_id": "TXN_LEGIT_0028",
+        "timestamp": "2026-10-02T06:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0018",
+        "to_id": "TXN_LEGIT_0029",
+        "timestamp": "2026-10-13T12:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0019",
+        "to_id": "TXN_LEGIT_0030",
+        "timestamp": "2026-10-27T23:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0009",
+        "to_id": "TXN_LEGIT_0031",
+        "timestamp": "2026-11-18T03:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0041",
+        "to_id": "TXN_LEGIT_0032",
+        "timestamp": "2026-10-20T01:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0031",
+        "to_id": "TXN_LEGIT_0033",
+        "timestamp": "2026-10-22T18:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0031",
+        "to_id": "TXN_LEGIT_0034",
+        "timestamp": "2026-09-29T02:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0041",
+        "to_id": "TXN_LEGIT_0035",
+        "timestamp": "2026-11-17T00:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0006",
+        "to_id": "TXN_LEGIT_0036",
+        "timestamp": "2026-11-12T11:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0040",
+        "to_id": "TXN_LEGIT_0037",
+        "timestamp": "2026-10-01T12:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0038",
+        "to_id": "TXN_LEGIT_0038",
+        "timestamp": "2026-10-31T10:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0049",
+        "to_id": "TXN_LEGIT_0039",
+        "timestamp": "2026-10-10T22:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0016",
+        "to_id": "TXN_LEGIT_0040",
+        "timestamp": "2026-10-16T02:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0045",
+        "to_id": "TXN_LEGIT_0041",
+        "timestamp": "2026-10-20T19:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0045",
+        "to_id": "TXN_LEGIT_0042",
+        "timestamp": "2026-11-15T07:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0043",
+        "to_id": "TXN_LEGIT_0043",
+        "timestamp": "2026-10-24T01:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0018",
+        "to_id": "TXN_LEGIT_0044",
+        "timestamp": "2026-11-16T03:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0048",
+        "to_id": "TXN_LEGIT_0045",
+        "timestamp": "2026-09-22T19:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0045",
+        "to_id": "TXN_LEGIT_0046",
+        "timestamp": "2026-11-02T12:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0039",
+        "to_id": "TXN_LEGIT_0047",
+        "timestamp": "2026-09-24T15:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0002",
+        "to_id": "TXN_LEGIT_0048",
+        "timestamp": "2026-11-05T07:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0002",
+        "to_id": "TXN_LEGIT_0049",
+        "timestamp": "2026-10-07T20:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0034",
+        "to_id": "TXN_LEGIT_0050",
+        "timestamp": "2026-10-22T20:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0041",
+        "to_id": "TXN_LEGIT_0051",
+        "timestamp": "2026-11-14T13:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0043",
+        "to_id": "TXN_LEGIT_0052",
+        "timestamp": "2026-09-26T23:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0019",
+        "to_id": "TXN_LEGIT_0053",
+        "timestamp": "2026-10-25T11:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0017",
+        "to_id": "TXN_LEGIT_0054",
+        "timestamp": "2026-11-12T16:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0030",
+        "to_id": "TXN_LEGIT_0055",
+        "timestamp": "2026-11-16T22:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0041",
+        "to_id": "TXN_LEGIT_0056",
+        "timestamp": "2026-10-03T03:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0019",
+        "to_id": "TXN_LEGIT_0057",
+        "timestamp": "2026-09-24T06:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0016",
+        "to_id": "TXN_LEGIT_0058",
+        "timestamp": "2026-11-09T19:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0006",
+        "to_id": "TXN_LEGIT_0059",
+        "timestamp": "2026-09-28T01:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0032",
+        "to_id": "TXN_LEGIT_0060",
+        "timestamp": "2026-11-01T12:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0031",
+        "to_id": "TXN_LEGIT_0061",
+        "timestamp": "2026-10-21T11:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0033",
+        "to_id": "TXN_LEGIT_0062",
+        "timestamp": "2026-09-25T00:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0022",
+        "to_id": "TXN_LEGIT_0063",
+        "timestamp": "2026-11-03T04:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0038",
+        "to_id": "TXN_LEGIT_0064",
+        "timestamp": "2026-10-20T00:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0022",
+        "to_id": "TXN_LEGIT_0065",
+        "timestamp": "2026-10-02T11:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0045",
+        "to_id": "TXN_LEGIT_0066",
+        "timestamp": "2026-10-14T16:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0021",
+        "to_id": "TXN_LEGIT_0067",
+        "timestamp": "2026-10-20T06:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0043",
+        "to_id": "TXN_LEGIT_0068",
+        "timestamp": "2026-11-10T13:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0038",
+        "to_id": "TXN_LEGIT_0069",
+        "timestamp": "2026-09-26T01:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0034",
+        "to_id": "TXN_LEGIT_0070",
+        "timestamp": "2026-11-20T00:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0005",
+        "to_id": "TXN_LEGIT_0071",
+        "timestamp": "2026-09-30T20:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0042",
+        "to_id": "TXN_LEGIT_0072",
+        "timestamp": "2026-09-26T18:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0021",
+        "to_id": "TXN_LEGIT_0073",
+        "timestamp": "2026-10-05T13:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0005",
+        "to_id": "TXN_LEGIT_0074",
+        "timestamp": "2026-10-10T07:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0028",
+        "to_id": "TXN_LEGIT_0075",
+        "timestamp": "2026-10-02T08:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0011",
+        "to_id": "TXN_LEGIT_0076",
+        "timestamp": "2026-11-01T04:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0023",
+        "to_id": "TXN_LEGIT_0077",
+        "timestamp": "2026-10-24T00:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0044",
+        "to_id": "TXN_LEGIT_0078",
+        "timestamp": "2026-11-09T23:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0044",
+        "to_id": "TXN_LEGIT_0079",
+        "timestamp": "2026-10-19T10:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0030",
+        "to_id": "TXN_LEGIT_0080",
+        "timestamp": "2026-10-09T04:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0044",
+        "to_id": "TXN_LEGIT_0081",
+        "timestamp": "2026-11-10T02:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0020",
+        "to_id": "TXN_LEGIT_0082",
+        "timestamp": "2026-10-23T06:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0025",
+        "to_id": "TXN_LEGIT_0083",
+        "timestamp": "2026-11-13T21:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0019",
+        "to_id": "TXN_LEGIT_0084",
+        "timestamp": "2026-11-02T04:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0018",
+        "to_id": "TXN_LEGIT_0085",
+        "timestamp": "2026-10-14T07:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0048",
+        "to_id": "TXN_LEGIT_0086",
+        "timestamp": "2026-09-27T19:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0023",
+        "to_id": "TXN_LEGIT_0087",
+        "timestamp": "2026-10-10T22:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0041",
+        "to_id": "TXN_LEGIT_0088",
+        "timestamp": "2026-09-23T08:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0003",
+        "to_id": "TXN_LEGIT_0089",
+        "timestamp": "2026-10-28T00:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0048",
+        "to_id": "TXN_LEGIT_0090",
+        "timestamp": "2026-11-08T22:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0034",
+        "to_id": "TXN_LEGIT_0091",
+        "timestamp": "2026-09-22T20:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0019",
+        "to_id": "TXN_LEGIT_0092",
+        "timestamp": "2026-09-25T18:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0010",
+        "to_id": "TXN_LEGIT_0093",
+        "timestamp": "2026-11-05T07:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0024",
+        "to_id": "TXN_LEGIT_0094",
+        "timestamp": "2026-09-30T16:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0030",
+        "to_id": "TXN_LEGIT_0095",
+        "timestamp": "2026-10-07T07:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0007",
+        "to_id": "TXN_LEGIT_0096",
+        "timestamp": "2026-11-05T13:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0040",
+        "to_id": "TXN_LEGIT_0097",
+        "timestamp": "2026-10-10T02:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0042",
+        "to_id": "TXN_LEGIT_0098",
+        "timestamp": "2026-11-13T00:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0032",
+        "to_id": "TXN_LEGIT_0099",
+        "timestamp": "2026-11-13T21:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0030",
+        "to_id": "TXN_LEGIT_0100",
+        "timestamp": "2026-10-08T06:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0048",
+        "to_id": "TXN_LEGIT_0101",
+        "timestamp": "2026-11-10T15:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0027",
+        "to_id": "TXN_LEGIT_0102",
+        "timestamp": "2026-11-17T06:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0016",
+        "to_id": "TXN_LEGIT_0103",
+        "timestamp": "2026-11-13T07:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0004",
+        "to_id": "TXN_LEGIT_0104",
+        "timestamp": "2026-11-02T22:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0043",
+        "to_id": "TXN_LEGIT_0105",
+        "timestamp": "2026-10-09T08:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0022",
+        "to_id": "TXN_LEGIT_0106",
+        "timestamp": "2026-11-11T10:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0038",
+        "to_id": "TXN_LEGIT_0107",
+        "timestamp": "2026-09-28T21:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0001",
+        "to_id": "TXN_LEGIT_0108",
+        "timestamp": "2026-09-27T00:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0012",
+        "to_id": "TXN_LEGIT_0109",
+        "timestamp": "2026-10-09T04:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0038",
+        "to_id": "TXN_LEGIT_0110",
+        "timestamp": "2026-11-18T23:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0034",
+        "to_id": "TXN_LEGIT_0111",
+        "timestamp": "2026-10-04T02:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0038",
+        "to_id": "TXN_LEGIT_0112",
+        "timestamp": "2026-10-22T12:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0047",
+        "to_id": "TXN_LEGIT_0113",
+        "timestamp": "2026-10-17T19:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0031",
+        "to_id": "TXN_LEGIT_0114",
+        "timestamp": "2026-10-23T07:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0005",
+        "to_id": "TXN_LEGIT_0115",
+        "timestamp": "2026-10-30T09:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0040",
+        "to_id": "TXN_LEGIT_0116",
+        "timestamp": "2026-10-13T11:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0034",
+        "to_id": "TXN_LEGIT_0117",
+        "timestamp": "2026-10-21T12:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0042",
+        "to_id": "TXN_LEGIT_0118",
+        "timestamp": "2026-09-24T11:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_LEGIT_0029",
+        "to_id": "TXN_LEGIT_0119",
+        "timestamp": "2026-10-24T18:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_CYC_A",
+        "to_id": "TXN_CYC_01",
+        "timestamp": "2026-11-20T23:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_CYC_B",
+        "to_id": "TXN_CYC_02",
+        "timestamp": "2026-11-21T01:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_CYC_C",
+        "to_id": "TXN_CYC_03",
+        "timestamp": "2026-11-21T03:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_VICTIM_P3_1",
+        "to_id": "TXN_MULE_IN_1",
+        "timestamp": "2026-11-20T16:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_VICTIM_P3_2",
+        "to_id": "TXN_MULE_IN_2",
+        "timestamp": "2026-11-20T17:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_VICTIM_P3_3",
+        "to_id": "TXN_MULE_IN_3",
+        "timestamp": "2026-11-20T18:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_VICTIM_P3_4",
+        "to_id": "TXN_MULE_IN_4",
+        "timestamp": "2026-11-20T19:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_VICTIM_P3_5",
+        "to_id": "TXN_MULE_IN_5",
+        "timestamp": "2026-11-20T20:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_VICTIM_P3_6",
+        "to_id": "TXN_MULE_IN_6",
+        "timestamp": "2026-11-20T21:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_MULE_MAIN",
+        "to_id": "TXN_MULE_OUT_DRAIN_TOTAL",
+        "timestamp": "2026-11-21T03:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M1",
+        "to_id": "TXN_RING_INTERNAL_01",
+        "timestamp": "2026-11-19T02:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M2",
+        "to_id": "TXN_RING_INTERNAL_02",
+        "timestamp": "2026-11-18T23:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M3",
+        "to_id": "TXN_RING_INTERNAL_03",
+        "timestamp": "2026-11-18T20:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M4",
+        "to_id": "TXN_RING_INTERNAL_04",
+        "timestamp": "2026-11-18T17:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_LEAD",
+        "to_id": "TXN_RING_INTERNAL_05",
+        "timestamp": "2026-11-18T14:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M1",
+        "to_id": "TXN_RING_INTERNAL_06",
+        "timestamp": "2026-11-18T11:09:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "ACC_RING_M2",
+        "to_id": "TXN_RING_INTERNAL_07",
+        "timestamp": "2026-11-18T08:09:14.488772+00:00",
+        "is_synthetic": true
+      }
+    ],
+    "TO": [
+      {
+        "from_id": "TXN_LEGIT_0001",
+        "to_id": "ACC_LEGIT_0022",
+        "timestamp": "2026-10-08T07:09:17.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0002",
+        "to_id": "ACC_LEGIT_0009",
+        "timestamp": "2026-10-11T11:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0003",
+        "to_id": "ACC_LEGIT_0044",
+        "timestamp": "2026-11-19T02:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0004",
+        "to_id": "ACC_LEGIT_0004",
+        "timestamp": "2026-11-03T16:09:20.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0005",
+        "to_id": "ACC_LEGIT_0050",
+        "timestamp": "2026-09-24T16:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0006",
+        "to_id": "ACC_LEGIT_0032",
+        "timestamp": "2026-11-18T11:09:18.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0007",
+        "to_id": "ACC_LEGIT_0005",
+        "timestamp": "2026-10-01T08:09:18.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0008",
+        "to_id": "ACC_LEGIT_0002",
+        "timestamp": "2026-10-12T00:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0009",
+        "to_id": "ACC_LEGIT_0014",
+        "timestamp": "2026-10-21T06:09:17.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0010",
+        "to_id": "ACC_LEGIT_0040",
+        "timestamp": "2026-10-03T06:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0011",
+        "to_id": "ACC_LEGIT_0039",
+        "timestamp": "2026-11-18T19:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0012",
+        "to_id": "ACC_LEGIT_0013",
+        "timestamp": "2026-11-15T10:09:18.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0013",
+        "to_id": "ACC_LEGIT_0046",
+        "timestamp": "2026-10-01T19:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0014",
+        "to_id": "ACC_LEGIT_0003",
+        "timestamp": "2026-10-28T11:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0015",
+        "to_id": "ACC_LEGIT_0043",
+        "timestamp": "2026-10-30T04:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0016",
+        "to_id": "ACC_LEGIT_0024",
+        "timestamp": "2026-10-10T14:09:17.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0017",
+        "to_id": "ACC_LEGIT_0034",
+        "timestamp": "2026-10-09T20:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0018",
+        "to_id": "ACC_LEGIT_0028",
+        "timestamp": "2026-09-28T10:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0019",
+        "to_id": "ACC_LEGIT_0030",
+        "timestamp": "2026-11-04T14:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0020",
+        "to_id": "ACC_LEGIT_0002",
+        "timestamp": "2026-10-19T18:09:20.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0021",
+        "to_id": "ACC_LEGIT_0023",
+        "timestamp": "2026-11-02T09:09:23.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0022",
+        "to_id": "ACC_LEGIT_0035",
+        "timestamp": "2026-11-08T02:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0023",
+        "to_id": "ACC_LEGIT_0050",
+        "timestamp": "2026-11-04T06:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0024",
+        "to_id": "ACC_LEGIT_0002",
+        "timestamp": "2026-11-14T19:09:18.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0025",
+        "to_id": "ACC_LEGIT_0044",
+        "timestamp": "2026-10-13T17:09:20.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0026",
+        "to_id": "ACC_LEGIT_0049",
+        "timestamp": "2026-10-15T18:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0027",
+        "to_id": "ACC_LEGIT_0017",
+        "timestamp": "2026-11-06T01:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0028",
+        "to_id": "ACC_LEGIT_0035",
+        "timestamp": "2026-10-02T06:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0029",
+        "to_id": "ACC_LEGIT_0048",
+        "timestamp": "2026-10-13T12:09:18.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0030",
+        "to_id": "ACC_LEGIT_0015",
+        "timestamp": "2026-10-27T23:09:23.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0031",
+        "to_id": "ACC_LEGIT_0019",
+        "timestamp": "2026-11-18T03:09:17.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0032",
+        "to_id": "ACC_LEGIT_0050",
+        "timestamp": "2026-10-20T01:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0033",
+        "to_id": "ACC_LEGIT_0032",
+        "timestamp": "2026-10-22T18:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0034",
+        "to_id": "ACC_LEGIT_0008",
+        "timestamp": "2026-09-29T02:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0035",
+        "to_id": "ACC_LEGIT_0045",
+        "timestamp": "2026-11-17T00:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0036",
+        "to_id": "ACC_LEGIT_0017",
+        "timestamp": "2026-11-12T11:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0037",
+        "to_id": "ACC_LEGIT_0015",
+        "timestamp": "2026-10-01T12:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0038",
+        "to_id": "ACC_LEGIT_0028",
+        "timestamp": "2026-10-31T10:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0039",
+        "to_id": "ACC_LEGIT_0014",
+        "timestamp": "2026-10-10T22:09:17.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0040",
+        "to_id": "ACC_LEGIT_0012",
+        "timestamp": "2026-10-16T02:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0041",
+        "to_id": "ACC_LEGIT_0039",
+        "timestamp": "2026-10-20T19:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0042",
+        "to_id": "ACC_LEGIT_0030",
+        "timestamp": "2026-11-15T07:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0043",
+        "to_id": "ACC_LEGIT_0013",
+        "timestamp": "2026-10-24T01:09:17.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0044",
+        "to_id": "ACC_LEGIT_0010",
+        "timestamp": "2026-11-16T03:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0045",
+        "to_id": "ACC_LEGIT_0037",
+        "timestamp": "2026-09-22T19:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0046",
+        "to_id": "ACC_LEGIT_0026",
+        "timestamp": "2026-11-02T12:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0047",
+        "to_id": "ACC_LEGIT_0003",
+        "timestamp": "2026-09-24T15:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0048",
+        "to_id": "ACC_LEGIT_0007",
+        "timestamp": "2026-11-05T07:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0049",
+        "to_id": "ACC_LEGIT_0050",
+        "timestamp": "2026-10-07T20:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0050",
+        "to_id": "ACC_LEGIT_0043",
+        "timestamp": "2026-10-22T20:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0051",
+        "to_id": "ACC_LEGIT_0032",
+        "timestamp": "2026-11-14T13:09:20.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0052",
+        "to_id": "ACC_LEGIT_0007",
+        "timestamp": "2026-09-26T23:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0053",
+        "to_id": "ACC_LEGIT_0044",
+        "timestamp": "2026-10-25T11:09:20.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0054",
+        "to_id": "ACC_LEGIT_0022",
+        "timestamp": "2026-11-12T16:09:23.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0055",
+        "to_id": "ACC_LEGIT_0027",
+        "timestamp": "2026-11-16T22:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0056",
+        "to_id": "ACC_LEGIT_0029",
+        "timestamp": "2026-10-03T03:09:17.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0057",
+        "to_id": "ACC_LEGIT_0030",
+        "timestamp": "2026-09-24T06:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0058",
+        "to_id": "ACC_LEGIT_0047",
+        "timestamp": "2026-11-09T19:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0059",
+        "to_id": "ACC_LEGIT_0016",
+        "timestamp": "2026-09-28T01:09:17.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0060",
+        "to_id": "ACC_LEGIT_0047",
+        "timestamp": "2026-11-01T12:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0061",
+        "to_id": "ACC_LEGIT_0016",
+        "timestamp": "2026-10-21T11:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0062",
+        "to_id": "ACC_LEGIT_0049",
+        "timestamp": "2026-09-25T00:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0063",
+        "to_id": "ACC_LEGIT_0034",
+        "timestamp": "2026-11-03T04:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0064",
+        "to_id": "ACC_LEGIT_0044",
+        "timestamp": "2026-10-20T00:09:20.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0065",
+        "to_id": "ACC_LEGIT_0037",
+        "timestamp": "2026-10-02T11:09:18.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0066",
+        "to_id": "ACC_LEGIT_0016",
+        "timestamp": "2026-10-14T16:09:15.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0067",
+        "to_id": "ACC_LEGIT_0049",
+        "timestamp": "2026-10-20T06:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0068",
+        "to_id": "ACC_LEGIT_0042",
+        "timestamp": "2026-11-10T13:09:23.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0069",
+        "to_id": "ACC_LEGIT_0022",
+        "timestamp": "2026-09-26T01:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0070",
+        "to_id": "ACC_LEGIT_0030",
+        "timestamp": "2026-11-20T00:09:17.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0071",
+        "to_id": "ACC_LEGIT_0032",
+        "timestamp": "2026-09-30T20:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0072",
+        "to_id": "ACC_LEGIT_0006",
+        "timestamp": "2026-09-26T18:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0073",
+        "to_id": "ACC_LEGIT_0042",
+        "timestamp": "2026-10-05T13:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0074",
+        "to_id": "ACC_LEGIT_0017",
+        "timestamp": "2026-10-10T07:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0075",
+        "to_id": "ACC_LEGIT_0007",
+        "timestamp": "2026-10-02T08:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0076",
+        "to_id": "ACC_LEGIT_0046",
+        "timestamp": "2026-11-01T04:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0077",
+        "to_id": "ACC_LEGIT_0025",
+        "timestamp": "2026-10-24T00:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0078",
+        "to_id": "ACC_LEGIT_0012",
+        "timestamp": "2026-11-09T23:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0079",
+        "to_id": "ACC_LEGIT_0016",
+        "timestamp": "2026-10-19T10:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0080",
+        "to_id": "ACC_LEGIT_0017",
+        "timestamp": "2026-10-09T04:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0081",
+        "to_id": "ACC_LEGIT_0035",
+        "timestamp": "2026-11-10T02:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0082",
+        "to_id": "ACC_LEGIT_0042",
+        "timestamp": "2026-10-23T06:09:18.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0083",
+        "to_id": "ACC_LEGIT_0032",
+        "timestamp": "2026-11-13T21:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0084",
+        "to_id": "ACC_LEGIT_0046",
+        "timestamp": "2026-11-02T04:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0085",
+        "to_id": "ACC_LEGIT_0001",
+        "timestamp": "2026-10-14T07:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0086",
+        "to_id": "ACC_LEGIT_0032",
+        "timestamp": "2026-09-27T19:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0087",
+        "to_id": "ACC_LEGIT_0015",
+        "timestamp": "2026-10-10T22:09:17.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0088",
+        "to_id": "ACC_LEGIT_0007",
+        "timestamp": "2026-09-23T08:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0089",
+        "to_id": "ACC_LEGIT_0039",
+        "timestamp": "2026-10-28T00:09:20.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0090",
+        "to_id": "ACC_LEGIT_0027",
+        "timestamp": "2026-11-08T22:09:20.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0091",
+        "to_id": "ACC_LEGIT_0033",
+        "timestamp": "2026-09-22T20:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0092",
+        "to_id": "ACC_LEGIT_0049",
+        "timestamp": "2026-09-25T18:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0093",
+        "to_id": "ACC_LEGIT_0050",
+        "timestamp": "2026-11-05T07:09:23.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0094",
+        "to_id": "ACC_LEGIT_0006",
+        "timestamp": "2026-09-30T16:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0095",
+        "to_id": "ACC_LEGIT_0024",
+        "timestamp": "2026-10-07T07:09:20.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0096",
+        "to_id": "ACC_LEGIT_0045",
+        "timestamp": "2026-11-05T13:09:20.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0097",
+        "to_id": "ACC_LEGIT_0015",
+        "timestamp": "2026-10-10T02:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0098",
+        "to_id": "ACC_LEGIT_0027",
+        "timestamp": "2026-11-13T00:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0099",
+        "to_id": "ACC_LEGIT_0008",
+        "timestamp": "2026-11-13T21:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0100",
+        "to_id": "ACC_LEGIT_0024",
+        "timestamp": "2026-10-08T06:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0101",
+        "to_id": "ACC_LEGIT_0047",
+        "timestamp": "2026-11-10T15:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0102",
+        "to_id": "ACC_LEGIT_0018",
+        "timestamp": "2026-11-17T06:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0103",
+        "to_id": "ACC_LEGIT_0025",
+        "timestamp": "2026-11-13T07:09:20.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0104",
+        "to_id": "ACC_LEGIT_0027",
+        "timestamp": "2026-11-02T22:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0105",
+        "to_id": "ACC_LEGIT_0014",
+        "timestamp": "2026-10-09T08:09:15.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0106",
+        "to_id": "ACC_LEGIT_0016",
+        "timestamp": "2026-11-11T10:09:18.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0107",
+        "to_id": "ACC_LEGIT_0014",
+        "timestamp": "2026-09-28T21:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0108",
+        "to_id": "ACC_LEGIT_0019",
+        "timestamp": "2026-09-27T00:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0109",
+        "to_id": "ACC_LEGIT_0008",
+        "timestamp": "2026-10-09T04:09:18.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0110",
+        "to_id": "ACC_LEGIT_0021",
+        "timestamp": "2026-11-18T23:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0111",
+        "to_id": "ACC_LEGIT_0008",
+        "timestamp": "2026-10-04T02:09:23.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0112",
+        "to_id": "ACC_LEGIT_0007",
+        "timestamp": "2026-10-22T12:09:15.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0113",
+        "to_id": "ACC_LEGIT_0043",
+        "timestamp": "2026-10-17T19:09:15.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0114",
+        "to_id": "ACC_LEGIT_0026",
+        "timestamp": "2026-10-23T07:09:22.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0115",
+        "to_id": "ACC_LEGIT_0007",
+        "timestamp": "2026-10-30T09:09:19.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0116",
+        "to_id": "ACC_LEGIT_0042",
+        "timestamp": "2026-10-13T11:09:24.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0117",
+        "to_id": "ACC_LEGIT_0019",
+        "timestamp": "2026-10-21T12:09:16.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0118",
+        "to_id": "ACC_LEGIT_0043",
+        "timestamp": "2026-09-24T11:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_LEGIT_0119",
+        "to_id": "ACC_LEGIT_0015",
+        "timestamp": "2026-10-24T18:09:21.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_CYC_01",
+        "to_id": "ACC_CYC_B",
+        "timestamp": "2026-11-20T23:14:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_CYC_02",
+        "to_id": "ACC_CYC_C",
+        "timestamp": "2026-11-21T01:14:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_CYC_03",
+        "to_id": "ACC_CYC_A",
+        "timestamp": "2026-11-21T03:14:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_MULE_IN_1",
+        "to_id": "ACC_MULE_MAIN",
+        "timestamp": "2026-11-20T16:09:44.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_MULE_IN_2",
+        "to_id": "ACC_MULE_MAIN",
+        "timestamp": "2026-11-20T17:09:44.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_MULE_IN_3",
+        "to_id": "ACC_MULE_MAIN",
+        "timestamp": "2026-11-20T18:09:44.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_MULE_IN_4",
+        "to_id": "ACC_MULE_MAIN",
+        "timestamp": "2026-11-20T19:09:44.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_MULE_IN_5",
+        "to_id": "ACC_MULE_MAIN",
+        "timestamp": "2026-11-20T20:09:44.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_MULE_IN_6",
+        "to_id": "ACC_MULE_MAIN",
+        "timestamp": "2026-11-20T21:09:44.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_MULE_OUT_DRAIN_TOTAL",
+        "to_id": "ACC_MULE_OFFSHORE_DRAIN",
+        "timestamp": "2026-11-21T03:09:29.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_RING_INTERNAL_01",
+        "to_id": "ACC_RING_M2",
+        "timestamp": "2026-11-19T02:10:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_RING_INTERNAL_02",
+        "to_id": "ACC_RING_M3",
+        "timestamp": "2026-11-18T23:10:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_RING_INTERNAL_03",
+        "to_id": "ACC_RING_M4",
+        "timestamp": "2026-11-18T20:10:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_RING_INTERNAL_04",
+        "to_id": "ACC_RING_LEAD",
+        "timestamp": "2026-11-18T17:10:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_RING_INTERNAL_05",
+        "to_id": "ACC_RING_M1",
+        "timestamp": "2026-11-18T14:10:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_RING_INTERNAL_06",
+        "to_id": "ACC_RING_M2",
+        "timestamp": "2026-11-18T11:10:14.488772+00:00",
+        "is_synthetic": true
+      },
+      {
+        "from_id": "TXN_RING_INTERNAL_07",
+        "to_id": "ACC_RING_M3",
+        "timestamp": "2026-11-18T08:10:14.488772+00:00",
+        "is_synthetic": true
+      }
+    ]
+  },
+  "generated_at": "2026-11-21T05:09:14.488772+00:00",
+  "synthetic": true
+}

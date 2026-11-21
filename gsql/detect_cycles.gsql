@@ -1,0 +1,61 @@
+// ============================================================================
+// Query: detect_cycles
+// Description: Detects circular money flows starting from and returning to
+//              input_account (e.g. A -> B -> C -> A) up to max_depth transfers.
+// ============================================================================
+
+CREATE OR REPLACE QUERY detect_cycles(
+    VERTEX<Account> input_account,
+    INT max_depth = 4,
+    DOUBLE min_amount = 100.0
+) FOR GRAPH FraudNet {
+
+    TYPEDEF TUPLE<VERTEX<Account> target, DOUBLE amount, INT hops> PathHop;
+
+    ListAccum<STRING> @path;
+    ListAccum<DOUBLE> @amounts;
+    SumAccum<INT> @@cycles_detected = 0;
+    SetAccum<EDGE> @@cycle_edges;
+    SetAccum<VERTEX> @@cycle_vertices;
+
+    Start = {input_account};
+    Start = SELECT s FROM Start:s
+            POST-ACCUM s.@path += s.id;
+
+    CurrentAccounts = Start;
+
+    FOREACH step IN RANGE[1, max_depth] DO
+        // Traverse Account -> SENDS -> Transaction
+        OutTxns = SELECT t FROM CurrentAccounts:a -(SENDS:e)-> Transaction:t
+                  WHERE t.amount >= min_amount
+                  ACCUM
+                      t.@path = a.@path,
+                      t.@path += t.id,
+                      t.@amounts = a.@amounts,
+                      t.@amounts += t.amount,
+                      @@cycle_edges += e,
+                      @@cycle_vertices += t;
+
+        // Traverse Transaction -> TO -> Next Account
+        NextAccounts = SELECT next_a FROM OutTxns:t -(TO:e)-> Account:next_a
+                       ACCUM
+                           // Check if cycle returns to input_account
+                           IF next_a == input_account AND step >= 2 THEN
+                               @@cycles_detected += 1,
+                               @@cycle_edges += e,
+                               @@cycle_vertices += next_a
+                           ELSE IF NOT next_a.@path.contains(next_a.id) THEN
+                               next_a.@path = t.@path,
+                               next_a.@path += next_a.id,
+                               next_a.@amounts = t.@amounts,
+                               @@cycle_edges += e,
+                               @@cycle_vertices += next_a
+                           END;
+
+        CurrentAccounts = NextAccounts;
+    END;
+
+    PRINT @@cycles_detected AS cycles_count;
+    PRINT @@cycle_vertices;
+    PRINT @@cycle_edges;
+}

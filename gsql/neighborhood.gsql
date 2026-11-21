@@ -1,0 +1,72 @@
+// ============================================================================
+// Query: neighborhood
+// Description: Extracts 1-hop or 2-hop local subgraph around input_account
+//              including all Accounts, Transactions, Devices, IPs, and Phones.
+// ============================================================================
+
+CREATE OR REPLACE QUERY neighborhood(
+    VERTEX<Account> input_account,
+    INT depth = 2,
+    INT max_neighbors = 100
+) FOR GRAPH FraudNet {
+
+    SetAccum<VERTEX> @@subgraph_nodes;
+    SetAccum<EDGE> @@subgraph_edges;
+
+    Start = {input_account};
+    @@subgraph_nodes += input_account;
+
+    // 1-hop infrastructure
+    Dev1 = SELECT d FROM Start:s -(USES_DEVICE:e)-> Device:d
+           LIMIT max_neighbors
+           ACCUM @@subgraph_edges += e, @@subgraph_nodes += d;
+
+    Ip1 = SELECT i FROM Start:s -(USES_IP:e)-> IP:i
+          LIMIT max_neighbors
+          ACCUM @@subgraph_edges += e, @@subgraph_nodes += i;
+
+    Phone1 = SELECT p FROM Start:s -(HAS_PHONE:e)-> Phone:p
+             LIMIT max_neighbors
+             ACCUM @@subgraph_edges += e, @@subgraph_nodes += p;
+
+    // 1-hop outgoing transactions
+    TxOut = SELECT t FROM Start:s -(SENDS:e)-> Transaction:t
+            LIMIT max_neighbors
+            ACCUM @@subgraph_edges += e, @@subgraph_nodes += t;
+
+    // 1-hop incoming transactions
+    TxIn = SELECT t FROM Start:s -(RECEIVED_BY:e)-> Transaction:t
+           LIMIT max_neighbors
+           ACCUM @@subgraph_edges += e, @@subgraph_nodes += t;
+
+    // 2-hop: Outgoing recipients
+    Recipients = SELECT dst FROM TxOut:t -(TO:e)-> Account:dst
+                 LIMIT max_neighbors
+                 ACCUM @@subgraph_edges += e, @@subgraph_nodes += dst;
+
+    // 2-hop: Incoming senders
+    Senders = SELECT src FROM TxIn:t -(SENT_BY:e)-> Account:src
+              LIMIT max_neighbors
+              ACCUM @@subgraph_edges += e, @@subgraph_nodes += src;
+
+    // 2-hop: Peer accounts on shared devices/IPs/phones if depth >= 2
+    IF depth >= 2 THEN
+        PeerDev = SELECT a FROM Dev1 -(DEVICE_USED_BY:e)-> Account:a
+                  WHERE a != input_account
+                  LIMIT max_neighbors
+                  ACCUM @@subgraph_edges += e, @@subgraph_nodes += a;
+
+        PeerIp = SELECT a FROM Ip1 -(IP_USED_BY:e)-> Account:a
+                 WHERE a != input_account
+                 LIMIT max_neighbors
+                 ACCUM @@subgraph_edges += e, @@subgraph_nodes += a;
+
+        PeerPhone = SELECT a FROM Phone1 -(PHONE_OF:e)-> Account:a
+                    WHERE a != input_account
+                    LIMIT max_neighbors
+                    ACCUM @@subgraph_edges += e, @@subgraph_nodes += a;
+    END;
+
+    PRINT @@subgraph_nodes;
+    PRINT @@subgraph_edges;
+}

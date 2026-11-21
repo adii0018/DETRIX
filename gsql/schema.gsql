@@ -1,0 +1,97 @@
+// ============================================================================
+// DETRIX Fraud Detection Graph Schema
+// Graph Name: FraudNet
+// Vertices: Account, Transaction, Device, IP, Phone
+// Edges: USES_DEVICE, USES_IP, HAS_PHONE, SENDS, TO (with reverse edges)
+// ============================================================================
+
+CREATE VERTEX Account (
+    PRIMARY_ID id STRING,
+    account_number STRING,
+    kyc_status STRING,
+    account_age_days INT,
+    risk_score DOUBLE,
+    status STRING,
+    created_at DATETIME,
+    is_synthetic BOOL DEFAULT false
+) WITH STATS="OUTDEGREE";
+
+CREATE VERTEX Transaction (
+    PRIMARY_ID id STRING,
+    amount DOUBLE,
+    currency STRING,
+    timestamp DATETIME,
+    channel STRING,
+    status STRING,
+    is_fraud BOOL DEFAULT false,
+    is_synthetic BOOL DEFAULT false
+) WITH STATS="OUTDEGREE";
+
+CREATE VERTEX Device (
+    PRIMARY_ID id STRING,
+    device_fingerprint STRING,
+    device_type STRING,
+    os STRING,
+    is_rooted BOOL DEFAULT false,
+    first_seen DATETIME,
+    last_seen DATETIME,
+    is_synthetic BOOL DEFAULT false
+) WITH STATS="OUTDEGREE";
+
+CREATE VERTEX IP (
+    PRIMARY_ID id STRING,
+    ip_address STRING,
+    country STRING,
+    is_vpn BOOL DEFAULT false,
+    is_tor BOOL DEFAULT false,
+    isp STRING,
+    is_synthetic BOOL DEFAULT false
+) WITH STATS="OUTDEGREE";
+
+CREATE VERTEX Phone (
+    PRIMARY_ID id STRING,
+    phone_number STRING,
+    carrier STRING,
+    is_prepaid BOOL DEFAULT false,
+    country_code STRING,
+    is_synthetic BOOL DEFAULT false
+) WITH STATS="OUTDEGREE";
+
+CREATE DIRECTED EDGE USES_DEVICE (
+    FROM Account, TO Device,
+    first_used DATETIME,
+    last_used DATETIME,
+    login_count INT
+) WITH REVERSE_EDGE="DEVICE_USED_BY";
+
+CREATE DIRECTED EDGE USES_IP (
+    FROM Account, TO IP,
+    first_used DATETIME,
+    last_used DATETIME,
+    request_count INT
+) WITH REVERSE_EDGE="IP_USED_BY";
+
+CREATE DIRECTED EDGE HAS_PHONE (
+    FROM Account, TO Phone,
+    is_primary BOOL,
+    verified BOOL
+) WITH REVERSE_EDGE="PHONE_OF";
+
+CREATE DIRECTED EDGE SENDS (
+    FROM Account, TO Transaction,
+    timestamp DATETIME
+) WITH REVERSE_EDGE="SENT_BY";
+
+CREATE DIRECTED EDGE TO (
+    FROM Transaction, TO Account,
+    timestamp DATETIME
+) WITH REVERSE_EDGE="RECEIVED_BY";
+
+CREATE GRAPH FraudNet (
+    Account, Transaction, Device, IP, Phone,
+    USES_DEVICE, DEVICE_USED_BY,
+    USES_IP, IP_USED_BY,
+    HAS_PHONE, PHONE_OF,
+    SENDS, SENT_BY,
+    TO, RECEIVED_BY
+);

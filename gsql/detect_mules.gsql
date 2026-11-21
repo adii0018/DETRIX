@@ -1,0 +1,87 @@
+// ============================================================================
+// Query: detect_mules
+// Description: Detects mule behavior: rapid fan-in from multiple source accounts
+//              followed by quick fan-out / fund dispersal within a time window.
+// ============================================================================
+
+CREATE OR REPLACE QUERY detect_mules(
+    VERTEX<Account> input_account,
+    INT window_hours = 48,
+    INT min_in_txns = 3,
+    DOUBLE velocity_ratio_threshold = 0.80
+) FOR GRAPH FraudNet {
+
+    SumAccum<INT> @@fan_in_count = 0;
+    SumAccum<INT> @@fan_out_count = 0;
+    SumAccum<DOUBLE> @@total_in_amount = 0.0;
+    SumAccum<DOUBLE> @@total_out_amount = 0.0;
+    SetAccum<VERTEX<Account>> @@in_senders;
+    SetAccum<VERTEX<Account>> @@out_recipients;
+    SetAccum<EDGE> @@mule_edges;
+    SetAccum<VERTEX> @@mule_nodes;
+
+    MinAccum<DATETIME> @@first_in_time;
+    MaxAccum<DATETIME> @@last_in_time;
+    MinAccum<DATETIME> @@first_out_time;
+    MaxAccum<DATETIME> @@last_out_time;
+
+    Start = {input_account};
+    @@mule_nodes += input_account;
+
+    // Phase 1: Inbound transactions (RECEIVED_BY)
+    InTxns = SELECT t FROM Start:s -(RECEIVED_BY:e1)- Transaction:t
+             ACCUM
+                 @@mule_edges += e1,
+                 @@mule_nodes += t,
+                 @@fan_in_count += 1,
+                 @@total_in_amount += t.amount,
+                 @@first_in_time += t.timestamp,
+                 @@last_in_time += t.timestamp;
+
+    // Source accounts sending to InTxns
+    Senders = SELECT src FROM InTxns:t -(SENT_BY:e2)- Account:src
+              ACCUM
+                  @@mule_edges += e2,
+                  @@mule_nodes += src,
+                  @@in_senders += src;
+
+    // Phase 2: Outbound transactions (SENDS)
+    OutTxns = SELECT t FROM Start:s -(SENDS:e3)- Transaction:t
+              ACCUM
+                  @@mule_edges += e3,
+                  @@mule_nodes += t,
+                  @@fan_out_count += 1,
+                  @@total_out_amount += t.amount,
+                  @@first_out_time += t.timestamp,
+                  @@last_out_time += t.timestamp;
+
+    // Destination accounts receiving from OutTxns
+    Recipients = SELECT dst FROM OutTxns:t -(TO:e4)- Account:dst
+                 ACCUM
+                     @@mule_edges += e4,
+                     @@mule_nodes += dst,
+                     @@out_recipients += dst;
+
+    DOUBLE velocity_ratio = 0.0;
+    IF @@total_in_amount > 0.0 THEN
+        velocity_ratio = @@total_out_amount / @@total_in_amount;
+    END;
+
+    BOOL is_mule_pattern = false;
+    IF @@fan_in_count >= min_in_txns AND velocity_ratio >= velocity_ratio_threshold THEN
+        is_mule_pattern = true;
+    END;
+
+    PRINT is_mule_pattern AS is_mule_pattern;
+    PRINT @@fan_in_count AS fan_in_count;
+    PRINT @@fan_out_count AS fan_out_count;
+    PRINT @@in_senders.size() AS unique_senders_count;
+    PRINT @@out_recipients.size() AS unique_recipients_count;
+    PRINT @@total_in_amount AS total_in_amount;
+    PRINT @@total_out_amount AS total_out_amount;
+    PRINT velocity_ratio AS velocity_ratio;
+    PRINT @@first_in_time AS first_in_time;
+    PRINT @@last_out_time AS last_out_time;
+    PRINT @@mule_nodes;
+    PRINT @@mule_edges;
+}

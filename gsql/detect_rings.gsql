@@ -1,0 +1,71 @@
+// ============================================================================
+// Query: detect_rings
+// Description: Detects organized fraud rings: tightly-connected clusters
+//              sharing multiple identity anchors and executing internal transfers.
+// ============================================================================
+
+CREATE OR REPLACE QUERY detect_rings(
+    VERTEX<Account> input_account,
+    INT max_hops = 2
+) FOR GRAPH FraudNet {
+
+    SetAccum<VERTEX> @@ring_nodes;
+    SetAccum<EDGE> @@ring_edges;
+    SetAccum<VERTEX<Account>> @@ring_accounts;
+    SumAccum<INT> @@internal_txns_count = 0;
+    SumAccum<DOUBLE> @@internal_txns_volume = 0.0;
+
+    Start = {input_account};
+    @@ring_nodes += input_account;
+    @@ring_accounts += input_account;
+
+    // 1. Traverse to connected infrastructure: Devices, IPs, Phones
+    InfraDevices = SELECT d FROM Start -(USES_DEVICE:e)-> Device:d
+                   ACCUM @@ring_edges += e, @@ring_nodes += d;
+
+    InfraIPs = SELECT i FROM Start -(USES_IP:e)-> IP:i
+               ACCUM @@ring_edges += e, @@ring_nodes += i;
+
+    InfraPhones = SELECT p FROM Start -(HAS_PHONE:e)-> Phone:p
+                  ACCUM @@ring_edges += e, @@ring_nodes += p;
+
+    // 2. Discover co-linked accounts sharing this infrastructure
+    ConnectedAccountsDev =
+        SELECT a FROM InfraDevices -(DEVICE_USED_BY:e)-> Account:a
+        ACCUM @@ring_edges += e, @@ring_nodes += a, @@ring_accounts += a;
+
+    ConnectedAccountsIp =
+        SELECT a FROM InfraIPs -(IP_USED_BY:e)-> Account:a
+        ACCUM @@ring_edges += e, @@ring_nodes += a, @@ring_accounts += a;
+
+    ConnectedAccountsPhone =
+        SELECT a FROM InfraPhones -(PHONE_OF:e)-> Account:a
+        ACCUM @@ring_edges += e, @@ring_nodes += a, @@ring_accounts += a;
+
+    AllRingAccounts = {@@ring_accounts};
+
+    // 3. Discover internal money transfers strictly among ring members
+    RingInternalTxns =
+        SELECT t FROM AllRingAccounts:src -(SENDS:e1)-> Transaction:t -(TO:e2)-> AllRingAccounts:dst
+        WHERE src != dst
+        ACCUM
+            @@ring_edges += e1,
+            @@ring_edges += e2,
+            @@ring_nodes += t,
+            @@internal_txns_count += 1,
+            @@internal_txns_volume += t.amount;
+
+    INT total_members = @@ring_accounts.size();
+    BOOL is_ring = false;
+    IF total_members >= 3 THEN
+        is_ring = true;
+    END;
+
+    PRINT is_ring AS is_fraud_ring;
+    PRINT total_members AS ring_member_count;
+    PRINT @@internal_txns_count AS internal_transfers_count;
+    PRINT @@internal_txns_volume AS internal_transfers_volume;
+    PRINT @@ring_accounts;
+    PRINT @@ring_nodes;
+    PRINT @@ring_edges;
+}

@@ -1,0 +1,67 @@
+// ============================================================================
+// Query: detect_shared_entities
+// Description: Identifies accounts sharing infrastructure (Device, IP, Phone)
+//              with the target account up to max_depth hops.
+// ============================================================================
+
+CREATE OR REPLACE QUERY detect_shared_entities(
+    VERTEX<Account> input_account,
+    INT max_depth = 2
+) FOR GRAPH FraudNet {
+
+    SumAccum<INT> @shared_device_count = 0;
+    SumAccum<INT> @shared_ip_count = 0;
+    SumAccum<INT> @shared_phone_count = 0;
+
+    SetAccum<VERTEX> @@shared_entities;
+    SetAccum<EDGE> @@connecting_edges;
+
+    Start = {input_account};
+
+    // Step 1: Hop to Device, IP, Phone from Start Account
+    Devs = SELECT d FROM Start:s -(USES_DEVICE:e)-> Device:d
+           ACCUM @@connecting_edges += e, @@shared_entities += d;
+
+    Ips = SELECT i FROM Start:s -(USES_IP:e)-> IP:i
+          ACCUM @@connecting_edges += e, @@shared_entities += i;
+
+    Phones = SELECT p FROM Start:s -(HAS_PHONE:e)-> Phone:p
+             ACCUM @@connecting_edges += e, @@shared_entities += p;
+
+    // Step 2: Hop from infrastructure to other accounts (excluding Start)
+    PeerAccountsFromDev =
+        SELECT a FROM Devs:d -(DEVICE_USED_BY:e)-> Account:a
+        WHERE a != input_account
+        ACCUM
+            a.@shared_device_count += 1,
+            @@connecting_edges += e;
+
+    PeerAccountsFromIp =
+        SELECT a FROM Ips:i -(IP_USED_BY:e)-> Account:a
+        WHERE a != input_account
+        ACCUM
+            a.@shared_ip_count += 1,
+            @@connecting_edges += e;
+
+    PeerAccountsFromPhone =
+        SELECT a FROM Phones:p -(PHONE_OF:e)-> Account:a
+        WHERE a != input_account
+        ACCUM
+            a.@shared_phone_count += 1,
+            @@connecting_edges += e;
+
+    AllPeers = PeerAccountsFromDev UNION PeerAccountsFromIp UNION PeerAccountsFromPhone;
+
+    PRINT Start;
+    PRINT Devs, Ips, Phones;
+    PRINT AllPeers[
+        AllPeers.id,
+        AllPeers.account_number,
+        AllPeers.risk_score,
+        AllPeers.kyc_status,
+        AllPeers.@shared_device_count,
+        AllPeers.@shared_ip_count,
+        AllPeers.@shared_phone_count
+    ];
+    PRINT @@connecting_edges;
+}
