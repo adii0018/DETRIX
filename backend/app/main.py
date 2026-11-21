@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.routes_health import router as health_router
+from app.api.routes_investigate import router as investigate_router
 from app.core.config import get_settings
 from app.core.logging import get_logger, setup_logging
 from app.db.mongo_client import close_mongo_connection
@@ -116,6 +117,7 @@ async def tigergraph_error_handler(request: Request, exc: TigerGraphConnectionEr
 # Mount health routers at root and at API_PREFIX
 app.include_router(health_router)
 app.include_router(health_router, prefix=settings.API_PREFIX)
+app.include_router(investigate_router, prefix=settings.API_PREFIX)
 
 
 @app.get("/", summary="Root Index")
