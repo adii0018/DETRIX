@@ -25,6 +25,17 @@ class Settings(BaseSettings):
     HOST: str = Field(default="0.0.0.0", description="Server bind host")
     PORT: int = Field(default=8000, description="Server bind port")
 
+    # CORS Configuration
+    CORS_ORIGINS: str = Field(
+        default="http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173",
+        description="Comma-separated allowed CORS origins",
+    )
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        """Return parsed list of CORS origins."""
+        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+
     # MongoDB Atlas
     MONGODB_URL: str = Field(default="mongodb://localhost:27017", description="Mongo connection string")
     MONGODB_DB_NAME: str = Field(default="detrix", description="Primary Mongo database name")

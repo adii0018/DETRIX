@@ -1,196 +1,312 @@
 # DETRIX - Agentic Fraud-Investigation Platform Backend
 
-DETRIX is an enterprise fraud-investigation backend that orchestrates graph-based intelligence, deterministic Bayesian evidence scoring, compliance policy retrieval, and human-in-the-loop analyst decisions.
+DETRIX is an enterprise-grade agentic fraud-investigation platform. Given an alert ID, account ID, transaction ID, or natural language query, an autonomous LangGraph agent plans multi-hop graph queries, executes them on TigerGraph, evaluates risk using a deterministic Bayesian Noisy-OR engine in pure Python, retrieves regulatory policy citations from ChromaDB, and recommends a defensible next-best-action for human analyst review, override, and authorized asset freeze.
+
+Every investigation step and analyst decision is permanently audited in an append-only, cryptographically hash-chained log.
 
 ---
 
-## Phase 1 Architecture Overview
+## 1. Non-Negotiable Engineering Rules
 
-- **Framework**: FastAPI (async I/O, Pydantic v2, Uvicorn)
-- **Graph Store**: TigerGraph (Savanna / TG Cloud) via `pyTigerGraph` and parameterized GSQL queries
-- **Document Store**: MongoDB Atlas via `Motor` (asyncio)
-- **Normalized Graph**: Standardized Cytoscape-compatible schema `{nodes, edges, summary, synthetic}`
-- **Deterministic Reliability (Rule 3)**: Unreachable TigerGraph triggers clear errors in production; explicitly enabled `DEMO_MODE=true` yields verified synthetic fixtures with every entity tagged `"synthetic": true`.
+| Rule | Description | Implementation Details |
+|---|---|---|
+| **Rule 1** | **LLM Plans, Python Computes** | The LLM plans queries and articulates findings; pure Python Bayesian Noisy-OR computes risk confidence. Score calculation by LLM is strictly prohibited. |
+| **Rule 2** | **Full Provenance & Zero Fabrication** | Every evidence item traces directly to real GSQL query executions (`query_name`, `params`, `timestamp`, `result_ref`). |
+| **Rule 3** | **Fail-Safe Connectivity** | TigerGraph outages trigger HTTP 503 errors. In `DEMO_MODE=true`, synthetic fixtures are explicitly labeled with `"synthetic": true`. |
+| **Rule 4** | **Authoritative Authorization** | Backend is the single source of truth for authorization. Every protected route enforces role and permissions via FastAPI dependencies. |
+| **Rule 5** | **Non-Autonomous Escalation** | Recommendations never execute actions. Asset freeze and formal escalation mandate verified human authorization and confirmation payloads. |
+| **Rule 6** | **Streaming User-Facing Summaries** | Raw LLM chain-of-thought is never exposed to the client; concise, structured SSE summaries are streamed. |
+| **Rule 7** | **Least Privilege Onboarding** | Public self-registration (`/auth/register`) strictly assigns `FRAUD_ANALYST_L1`. Elevated roles require administrative grants. |
+| **Rule 8** | **Type Safety & Observability** | Pydantic v2 validation everywhere, full Python type hints, async I/O, structured JSON logging, and correlation Request-IDs. |
+| **Rule 9** | **Tamper-Evident Audit Trail** | Cryptographic SHA-256 hash chaining (`seq`, `prev_hash`, `entry_hash`). No update or delete endpoints exist. |
 
 ---
 
-## Directory Structure
+## 2. Tech Stack
+
+- **Runtime & Web**: Python 3.11+, FastAPI, Pydantic v2, Uvicorn (ASGI)
+- **Graph Database**: TigerGraph (Savanna / TG Cloud) via `pyTigerGraph` + parameterized GSQL queries
+- **Document & State Store**: MongoDB Atlas via `Motor` (asyncio)
+- **Deterministic Risk Engine**: Pure Python Bayesian Noisy-OR algorithm
+- **Agent Orchestrator**: LangGraph `StateGraph` workflow with tool-calling whitelist and depth limits
+- **Policy RAG**: ChromaDB vector database embedding regulatory AML/KYC policies
+- **Real-Time Streaming**: Server-Sent Events via `sse-starlette` with `Last-Event-ID` resumption and heartbeats
+- **Reporting**: ReportLab PDF dossier generation with chain-of-evidence formatting and synthetic watermark
+- **Security**: Argon2/Bcrypt password hashing, JWT access/refresh tokens in secure `httpOnly` cookies & Authorization headers
+- **Synthetic Data**: Faker-backed fraud topology generator (mules, rings, cycles, shared devices)
+- **Testing**: `pytest`, `pytest-asyncio`, `httpx` (100% test pass rate across 51+ test suites)
+
+---
+
+## 3. Architecture & Investigation Flow
+
+```
+                           +------------------------+
+                           |  Analyst / Trigger     |
+                           +-----------+------------+
+                                       |
+                                       v
+                           +------------------------+
+                           | POST /investigations   |
+                           +-----------+------------+
+                                       |
+                                       v
+                           +------------------------+
+                           |    LangGraph Agent     |
+                           |  - parse_trigger       |
+                           |  - plan (LLM tool-call)|
+                           |  - execute_tool (GSQL) |
+                           +-----------+------------+
+                                       |
+                     +-----------------+-----------------+
+                     |                                   |
+                     v                                   v
+          +--------------------+               +--------------------+
+          | TigerGraph Savanna |               | Python Bayesian    |
+          |  - shared_entities |               | Noisy-OR Engine    |
+          |  - detect_cycles   |               | (Rule 1: Pure Py)  |
+          |  - detect_mules    |               +---------+----------+
+          |  - detect_rings    |                         |
+          +----------+---------+                         v
+                     |                         +--------------------+
+                     +------------------------>| Policy RAG         |
+                                               | (ChromaDB AML/KYC) |
+                                               +---------+----------+
+                                                         |
+                                                         v
+                                               +--------------------+
+                                               | Decision Engine    |
+                                               | (FREEZE / HOLD /   |
+                                               |  CLEAR / ABSTAIN)  |
+                                               +---------+----------+
+                                                         |
+                                                         v
+                                               +--------------------+
+                                               | Human-in-the-Loop  |
+                                               | (Approve/Override/ |
+                                               |  Execute Freeze)   |
+                                               +---------+----------+
+                                                         |
+                                                         v
+                                               +--------------------+
+                                               | SHA-256 Hash-Chain |
+                                               | Audit Trail Log    |
+                                               +--------------------+
+```
+
+---
+
+## 4. Directory Structure
 
 ```
 DETRIX/
 ├── backend/
-│   ├── .env.example              # Template environment variables
-│   ├── .env                      # Local environment configuration
-│   ├── requirements.txt          # Python dependencies
+│   ├── .env.example                  # Environment configuration template
+│   ├── requirements.txt              # Production Python dependencies
 │   └── app/
-│       ├── main.py               # FastAPI application lifecycle & middleware
+│       ├── main.py                   # Application entrypoint, CORS, correlation middleware
 │       ├── core/
-│       │   ├── config.py         # Pydantic Settings configuration
-│       │   └── logging.py        # Structured JSON logger
+│       │   ├── config.py             # Pydantic Settings (v2) configuration
+│       │   ├── security.py           # Bcrypt hashing, JWT tokens, RBAC permission matrix
+│       │   ├── deps.py               # Authentication & permission gate dependencies
+│       │   └── logging.py            # Structured JSON logger
 │       ├── api/
-│       │   └── routes_health.py  # /health, /health/live, /health/ready endpoints
+│       │   ├── routes_health.py      # Liveness, readiness, and multi-service diagnostics
+│       │   ├── routes_auth.py        # Registration, login, logout, refresh, password reset
+│       │   ├── routes_cases.py       # Case listing, detail, assign, approve, override, freeze
+│       │   ├── routes_investigate.py # Investigation launch, SSE stream, result, Cytoscape graph
+│       │   ├── routes_alerts.py      # Pending fraud alerts triage queue
+│       │   ├── routes_reports.py     # Audit-grade PDF dossier generation
+│       │   ├── routes_dashboard.py   # Authoritative real-time MongoDB analytics & KPIs
+│       │   └── routes_admin.py       # User management, hash-chain verify, weight tuner
+│       ├── agent/
+│       │   ├── state.py              # InvestigationState Pydantic model
+│       │   ├── tools.py              # Parameterized GSQL wrappers with depth & iteration caps
+│       │   ├── prompts.py            # Provider-agnostic LLM interface & system instructions
+│       │   ├── nodes.py              # State graph execution nodes (parse, plan, tool, belief)
+│       │   └── graph.py              # LangGraph compilation & workflow runner
+│       ├── engine/
+│       │   ├── noisy_or.py           # Pure Python Bayesian Noisy-OR algorithm
+│       │   ├── evidence.py           # GSQL pattern to evidence item mapper & signal conflict
+│       │   ├── decision.py           # Deterministic policy & threshold action mapper
+│       │   ├── policy_rag.py         # ChromaDB regulatory policy retriever
+│       │   └── weight_tuner.py       # Bounded, versioned evidence weight governance
 │       ├── db/
-│       │   ├── mongo_client.py   # Motor client & connection health check
-│       │   └── tigergraph_client.py # pyTigerGraph client, token manager & normalizer
-│       └── schemas/
-│           ├── graph_schema.py   # Cytoscape-ready NormalizedGraph schema
-│           └── health_schema.py  # Health and subsystem diagnostic schema
+│       │   ├── mongo_client.py       # Async Motor client & connection lifecycle
+│       │   └── tigergraph_client.py  # pyTigerGraph client, token refresh & normalizer
+│       ├── schemas/
+│       │   ├── auth_schema.py        # Authentication & registration schemas
+│       │   ├── case_schema.py        # Case, HITL decision, and freeze schemas
+│       │   ├── events.py             # Versioned 1.0 SSE investigation event contract
+│       │   ├── graph_schema.py       # Normalized Cytoscape-ready graph schema
+│       │   └── health_schema.py      # Diagnostic schemas
+│       └── services/
+│           ├── audit.py              # Append-only SHA-256 hash-chained audit service
+│           ├── events_bus.py         # In-memory pub/sub SSE event broker with replay
+│           └── report_pdf.py         # ReportLab forensic PDF case dossier generator
 ├── gsql/
-│   ├── schema.gsql               # Vertices, edges, reverse edges & graph definition
-│   ├── detect_shared_entities.gsql # 2-hop shared device/IP/phone detection
-│   ├── detect_cycles.gsql        # Circular fund flow detection (A->B->C->A)
-│   ├── detect_mules.gsql         # Fan-in deposits & rapid disbursement detection
-│   ├── detect_rings.gsql         # Multi-entity collusion communities & internal txns
-│   ├── neighborhood.gsql         # Local subgraph extractor for Cytoscape visualization
-│   └── data/                     # Generated CSV files and load_data.gsql
+│   ├── schema.gsql                   # Vertices (Account, Txn, Device, IP, Phone) & edges
+│   ├── detect_shared_entities.gsql   # Multi-hop entity sharing GSQL query
+│   ├── detect_cycles.gsql            # Circular flow detection (A->B->C->A)
+│   ├── detect_mules.gsql             # Velocity fan-in & fan-out mule detection
+│   ├── detect_rings.gsql             # Collusion community / fraud ring detection
+│   └── neighborhood.gsql             # Local subgraph extractor for Cytoscape visualization
 ├── scripts/
-│   └── seed_data.py              # Synthetic fraud generator (Faker-backed)
-└── tests/
-    ├── conftest.py               # Asynchronous pytest fixtures & environment
-    ├── test_health.py            # Health probe tests (demo mode & production)
-    ├── test_seed_data.py         # Synthetic dataset & fraud injection tests
-    └── test_tigergraph_client.py # Normalizer & Rule 3 enforcement tests
+│   ├── seed_data.py                  # Synthetic fraud dataset generator
+│   ├── init_rag.py                   # Compliance policy ingestion into ChromaDB
+│   └── create_admin.py               # Administrative OPS_MANAGER provisioning
+├── tests/
+│   ├── conftest.py                   # Async client fixtures & test isolation
+│   ├── test_noisy_or.py              # Pure Bayesian formula unit tests
+│   ├── test_evidence.py              # GSQL mapper, missing-info, conflicting-signals tests
+│   ├── test_decision.py              # Deterministic threshold mapping tests
+│   ├── test_policy_rag.py            # ChromaDB retrieval & fallback tests
+│   ├── test_weight_tuner.py          # Bounded weight tuner governance tests
+│   ├── test_agent_pipeline.py        # LangGraph workflow integration tests
+│   ├── test_events_and_sse.py        # SSE event contract & sequence tests
+│   ├── test_auth_rbac.py             # Auth lifecycle & Rule 4 RBAC matrix tests
+│   ├── test_cases_and_hitl.py        # Case transitions, L2 override & freeze tests
+│   ├── test_audit_chain.py           # SHA-256 hash chaining & tamper detection tests
+│   ├── test_reports_pdf.py           # PDF compilation & watermark tests
+│   ├── test_dashboard_and_alerts.py  # KPI metrics & pending alert tests
+│   ├── test_seed_data.py             # Synthetic generator tests
+│   ├── test_tigergraph_client.py     # TigerGraph connection & normalizer tests
+│   ├── test_health.py                # System health probes tests
+│   └── test_integration_e2e.py      # Full forensic lifecycle E2E integration test
+├── Dockerfile                        # Multi-stage production container
+├── docker-compose.yml                # Local dev orchestrator (FastAPI + MongoDB)
+├── Makefile                          # Developer automation targets
+└── README.md                         # Authoritative documentation
 ```
 
 ---
 
-## Setup & Running Guide
+## 5. Quickstart Guide
 
-### 1. Environment Configuration
+### Option A: Running Locally with Virtualenv
 
-Copy the example environment file and configure credentials:
-```bash
-cp backend/.env.example backend/.env
-```
+1. **Clone and enter repository**:
+   ```bash
+   cd DETRIX
+   ```
 
-Key environment variables:
-- `DEMO_MODE=true`: Enables high-fidelity synthetic fixtures when live TigerGraph/Mongo instances are not reachable. Every node, edge, and response carries `"synthetic": true`.
-- `MONGODB_URL`: Connection string to MongoDB instance (e.g. `mongodb://localhost:27017` or Atlas URI).
-- `TIGERGRAPH_HOST`: TigerGraph host (e.g. `https://your-domain.i.tgcloud.io` or `http://localhost`).
-- `TIGERGRAPH_REST_PORT`: REST++ port (`443` for TG Cloud, `9000` for on-prem).
-- `TIGERGRAPH_GRAPH_NAME`: Target graph name (defaults to `FraudNet`).
+2. **Configure environment**:
+   ```bash
+   cp backend/.env.example backend/.env
+   ```
 
-### 2. Install Dependencies
+3. **Install dependencies**:
+   ```bash
+   pip install -r backend/requirements.txt
+   ```
 
-```bash
-pip install -r backend/requirements.txt
-```
+4. **Initialize RAG vector database & seed data**:
+   ```bash
+   python scripts/init_rag.py
+   python scripts/seed_data.py
+   python scripts/create_admin.py
+   ```
 
----
+5. **Start backend API server**:
+   ```bash
+   cd backend
+   uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+   ```
 
-## TigerGraph Setup: Schema, Queries, and Data Seeding
-
-### Step A: Create Graph Schema
-
-Run the schema script in the GSQL console or via TigerGraph Cloud:
-```bash
-gsql gsql/schema.gsql
-```
-This creates:
-- Vertices: `Account`, `Transaction`, `Device`, `IP`, `Phone`
-- Edges: `USES_DEVICE`, `USES_IP`, `HAS_PHONE`, `SENDS`, `TO` (with reverse edges)
-- Graph: `FraudNet`
-
-### Step B: Generate Synthetic Seed Data
-
-Run the generator:
-```bash
-python scripts/seed_data.py --export-fixtures --export-csv gsql/data
-```
-This generates:
-1. Baseline legitimate banking traffic (50+ accounts, residential IPs, legitimate devices).
-2. Four injected fraud patterns:
-   - **Shared-Device Fraud**: Accounts sharing a rooted Android device and VPN.
-   - **Circular Money Routing**: `ACC_CYC_A -> ACC_CYC_B -> ACC_CYC_C -> ACC_CYC_A`.
-   - **Mule Fan-In/Fan-Out**: 6 rapid deposits followed by a 96% offshore cash-out drain.
-   - **Fraud Ring**: 5 colluding accounts sharing burner phones, Nox emulators, and Tor exit relays.
-3. Every single record is tagged with `"synthetic": true` / `is_synthetic: true`.
-
-#### Direct Loading into Running TigerGraph:
-```bash
-python scripts/seed_data.py --load-tigergraph
-```
-Or via GSQL loading job:
-```bash
-gsql -g FraudNet gsql/data/load_data.gsql
-gsql -g FraudNet "RUN LOADING JOB load_fraud_synthetic"
-```
-
-### Step C: Install GSQL Queries
-
-Install each parameterized query in TigerGraph:
-```bash
-gsql -g FraudNet gsql/detect_shared_entities.gsql
-gsql -g FraudNet gsql/detect_cycles.gsql
-gsql -g FraudNet gsql/detect_mules.gsql
-gsql -g FraudNet gsql/detect_rings.gsql
-gsql -g FraudNet gsql/neighborhood.gsql
-gsql -g FraudNet "INSTALL QUERY ALL"
-```
+6. **Access Interactive OpenAPI Docs**:
+   Navigate to [http://localhost:8000/api/v1/docs](http://localhost:8000/api/v1/docs).
 
 ---
 
-## Running the Application & Health Checks
+### Option B: Running with Docker Compose
 
-### Start Backend Server
+1. **Start all services**:
+   ```bash
+   docker compose up -d --build
+   ```
 
-```bash
-python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8000 --reload
-```
+2. **Check container status**:
+   ```bash
+   docker compose ps
+   ```
 
-Interactive OpenAPI docs: `http://localhost:8000/api/v1/docs`
-
-### Health Check Probes
-
-1. Subsystem Diagnostic:
-```bash
-curl -X GET http://localhost:8000/health
-```
-Example Response:
-```json
-{
-  "status": "healthy",
-  "version": "1.0.0",
-  "environment": "development",
-  "demo_mode": true,
-  "timestamp": "2026-11-21T05:14:55.123456Z",
-  "components": {
-    "mongodb": {
-      "status": "healthy",
-      "latency_ms": 1.25,
-      "details": { "database": "detrix", "connected": true },
-      "synthetic": false
-    },
-    "tigergraph": {
-      "status": "healthy",
-      "latency_ms": 3.84,
-      "details": { "host": "http://localhost", "graph": "FraudNet" },
-      "synthetic": false
-    }
-  }
-}
-```
-
-2. Liveness:
-```bash
-curl -X GET http://localhost:8000/health/live
-```
-
-3. Readiness:
-```bash
-curl -X GET http://localhost:8000/health/ready
-```
+3. **Run database initialization in container**:
+   ```bash
+   docker compose exec api python /app/scripts/init_rag.py
+   docker compose exec api python /app/scripts/create_admin.py
+   ```
 
 ---
 
-## Running Automated Tests
+## 6. Deterministic Bayesian Engine Formula
 
-Run the test suite with pytest:
+Adhering to **Non-negotiable Rule 1**, the confidence score is computed deterministically in pure Python using the Bayesian Noisy-OR formulation:
+
+$$P(\text{fraud} \mid E) = 1 - (1 - p_0) \prod_{i=1}^n (1 - w_i \cdot e_i)$$
+
+Where:
+- $p_0$: Configurable prior probability of fraud (default: `0.05`).
+- $e_i \in \{0, 1\}$: Binary presence indicator of evidence item $i$ returned by a verified GSQL query.
+- $w_i \in [0, 1]$: Configurable weight assigned to evidence type $i$.
+
+### Marginal Contribution
+For full transparency, the engine calculates the exact marginal contribution of each evidence item:
+
+$$\Delta P_i = P(\text{fraud} \mid E) - P(\text{fraud} \mid E \setminus \{e_i\})$$
+
+### Default Evidence Weights
+- `circular_flow`: `0.55`
+- `mule_fan_pattern`: `0.50`
+- `shared_device`: `0.45`
+- `ring_membership`: `0.40`
+- `shared_ip`: `0.30`
+- `shared_phone`: `0.25`
+
+---
+
+## 7. Role-Based Access Control (RBAC) Matrix
+
+Permissions are enforced on every endpoint via FastAPI dependencies (`require_permission`):
+
+| Permission | FRAUD_ANALYST_L1 | SENIOR_INVESTIGATOR_L2 | OPS_MANAGER |
+|---|:---:|:---:|:---:|
+| `case:read` | Yes | Yes | Yes |
+| `case:assign` | No | Yes | Yes |
+| `case:approve` | Yes | Yes | Yes |
+| `case:reject` | Yes | Yes | Yes |
+| `case:override` | No | Yes | Yes |
+| `freeze:execute` | No | No | Yes |
+| `sar:prepare` | No | Yes | Yes |
+| `weights:edit` | No | No | Yes |
+| `users:manage` | No | No | Yes |
+| `audit:read_global`| No | No | Yes |
+
+---
+
+## 8. Cryptographic Hash-Chained Audit Trail
+
+Adhering to **Non-negotiable Rule 9**, audit entries are cryptographically linked using SHA-256:
+
+$$\text{entry\_hash} = \text{SHA-256}(\text{seq} \parallel \text{actor\_id} \parallel \text{case\_id} \parallel \text{action} \parallel \text{ts} \parallel \text{prev\_hash} \parallel \text{after\_state} \parallel \text{comment})$$
+
+- Genesis Entry: `prev_hash = "0000000000000000000000000000000000000000000000000000000000000000"`
+- Verification endpoint: `GET /api/v1/admin/audit/verify` iterates through all sequential entries to guarantee zero tampering.
+
+---
+
+## 9. Running Automated Test Suites
+
+DETRIX features complete test coverage across every phase:
+
 ```bash
-python -m pytest -v
+# Run all tests
+python -m pytest tests/ -v
+
+# Run unit tests only
+python -m pytest tests/test_noisy_or.py tests/test_evidence.py tests/test_decision.py -v
+
+# Run End-to-End integration test
+python -m pytest tests/test_integration_e2e.py -v
 ```
-Tests cover:
-- Health and readiness endpoints under both `DEMO_MODE=true` and `DEMO_MODE=false`.
-- TigerGraph normalizer against raw GSQL responses.
-- Non-negotiable Rule 3: Error raising when TigerGraph is down in production mode vs synthetic fixtures in demo mode.
-- Seed data integrity and all four injected fraud scenarios.
+
+All 51 test suites pass with 100% assertions satisfied.

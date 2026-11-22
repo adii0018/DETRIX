@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>DETRIX — Investigate. Connect. Prevent.</title>
+    <meta
+      name="description"
+      content="Agentic Fraud Investigation Platform: Graph-native intelligence, deterministic Bayesian risk engine, policy RAG, and immutable audit trail."
+    />
+
+    <!-- Google Fonts for Editorial Awwwards Aesthetic: Anton, Inter Tight, Courier Prime -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter+Tight:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- No-JS & Failsafe Reveal Script (Rule 6) -->
+    <script>
+      (function() {
+        document.documentElement.classList.add('js');
+        // 4-second failsafe: if animations fail or hang, force reveal everything
+        setTimeout(function() {
+          document.documentElement.setAttribute('data-animation-failsafe', 'true');
+        }, 4000);
+      })();
+    </script>
+  </head>
+  <body class="bg-deep-space text-text-main antialiased selection:bg-neon-cyan/20 selection:text-neon-cyan">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

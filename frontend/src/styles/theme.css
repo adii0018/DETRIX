@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/space-grotesk";
+
+/* Self-hosted Variable Fonts */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-Variable.woff2") format("woff2-variations");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi/Satoshi-VariableItalic.woff2") format("woff2-variations");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist/Geist-Variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist/GeistMono-Variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Editorial Cream & Ember Palette — matching pratyakshyamishra-portfolio.vercel.app */
+  --color-deep-space: #F1EDE2;
+  --color-surface: #FAF7F0;
+  --color-surface-light: #E7E2D5;
+  --color-neon-cyan: #FF4A1C; /* Signature Ember Accent */
+  --color-electric-violet: #2A3CFF; /* Signature Cobalt Accent */
+  --color-magenta: #E11D48;
+  --color-critical-red: #FF4A1C;
+  --color-success-green: #15803D;
+  --color-warning-amber: #D97706;
+  --color-text-main: #121110; /* Deep Ink */
+  --color-text-muted: #57534E; /* Warm Stone Muted */
+  --color-border-dark: #121110;
+
+  --color-entity-account: #FF4A1C;
+  --color-entity-device: #2A3CFF;
+  --color-entity-ip: #0284C7;
+  --color-entity-phone: #0D9488;
+  --color-entity-transaction: #121110;
+
+  --font-display: "Anton", "Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif;
+  --font-body: "Inter Tight", "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-nav: "Inter Tight", "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Courier Prime", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-subhead: "Inter Tight", "Space Grotesk Variable", "Space Grotesk", sans-serif;
+}
+
+/* Base Styles & Accessibility */
+html {
+  background-color: #F1EDE2;
+  color: #121110;
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: #FF4A1C;
+  color: #121110;
+}
+
+:focus-visible {
+  outline: 2px solid #FF4A1C;
+  outline-offset: 2px;
+}
+
+/* Rule 6: No-JS / Failed-JS Safety & 4s Failsafe */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+html.js.revealed [data-reveal],
+html[data-animation-failsafe="true"] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Physical Editorial Card Styles (Pratyakshya's Craft Aesthetic) */
+.editorial-card {
+  background-color: #FAF7F0;
+  border: 1.5px solid #121110;
+  box-shadow: 4px 4px 0px #121110;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #FF4A1C;
+}
+
+.cream-card {
+  background-color: #FAF7F0;
+  border: 1.5px solid #121110;
+  box-shadow: 3px 3px 0px #121110;
+}
+
+.cream-card-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cream-card-hover:hover {
+  border-color: #FF4A1C;
+  box-shadow: 5px 5px 0px #FF4A1C;
+  transform: translateY(-2px);
+}
+
+/* Subtle Hairline Paper Card */
+.paper-card-subtle {
+  background-color: #FAF7F0;
+  border: 1px solid rgba(18, 17, 16, 0.15);
+  box-shadow: 0 2px 8px rgba(18, 17, 16, 0.04);
+}
+
+/* Analog Film / Paper Grain Texture */
+.bg-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Reference Ember Dot Status */
+.ember-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #FF4A1C;
+  box-shadow: 0 0 8px rgba(255, 74, 28, 0.5);
+}
+
+/* Hand-Drawn Oval Sketch SVG wrapper */
+.hand-drawn-wrapper {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Outline Numerals in Ink */
+.outline-numeral {
+  -webkit-text-stroke: 1.5px rgba(18, 17, 16, 0.25);
+  color: transparent;
+  transition: all 0.3s ease;
+}
+
+.outline-numeral.active {
+  -webkit-text-stroke: 1.5px #FF4A1C;
+  color: #FF4A1C;
+}

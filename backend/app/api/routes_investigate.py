@@ -16,12 +16,14 @@ from sse_starlette.sse import EventSourceResponse
 
 from app.agent.graph import run_investigation
 from app.agent.state import InvestigationState
+from app.core.config import get_settings
 from app.core.logging import get_logger
 from app.db.mongo_client import get_mongo_db
 from app.schemas.graph_schema import NormalizedGraph
 from app.services.events_bus import get_events_bus
 
 logger = get_logger(__name__)
+settings = get_settings()
 router = APIRouter(prefix="/investigations", tags=["Investigations & Agent"])
 
 # In-memory case cache for quick results & demo mode: case_id -> InvestigationState
@@ -49,6 +51,7 @@ class CreateInvestigationResponse(BaseModel):
 
     case_id: str
     status: str
+    synthetic: bool = True
     stream_url: str
     result_url: str
     graph_url: str
@@ -120,6 +123,7 @@ async def create_investigation(
     return CreateInvestigationResponse(
         case_id=case_id,
         status="INITIALIZING",
+        synthetic=settings.DEMO_MODE,
         stream_url=f"/api/v1/investigations/{case_id}/stream",
         result_url=f"/api/v1/investigations/{case_id}/result",
         graph_url=f"/api/v1/investigations/{case_id}/graph",
@@ -171,6 +175,7 @@ async def get_investigation_result(case_id: str) -> Dict[str, Any]:
     return {
         "case_id": state.case_id,
         "status": state.status,
+        "synthetic": settings.DEMO_MODE,
         "target_account_id": state.target_account_id,
         "hypothesis": state.hypothesis,
         "decision": state.decision.model_dump() if state.decision else None,

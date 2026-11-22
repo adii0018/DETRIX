@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <radialGradient id="spaceGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#080B12" />
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.8" />
+      <stop offset="60%" stop-color="#8B5CF6" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#080B12" stop-opacity="0" />
+    </radialGradient>
+    <filter id="bloom">
+      <feGaussianBlur stdDeviation="16" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1920" height="1080" fill="url(#spaceGrad)" />
+
+  <!-- Ambient Glow -->
+  <circle cx="960" cy="540" r="450" fill="url(#coreGlow)" />
+
+  <!-- Sentinel Core Outer Crystal Ring -->
+  <circle cx="960" cy="540" r="220" fill="none" stroke="#00E5FF" stroke-width="2" opacity="0.6" filter="url(#bloom)" />
+  <circle cx="960" cy="540" r="180" fill="none" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="12 8" opacity="0.5" />
+
+  <!-- Inner Graph Nodes -->
+  <circle cx="960" cy="540" r="40" fill="#00E5FF" filter="url(#bloom)" />
+  <polygon points="960,420 1060,540 960,660 860,540" fill="none" stroke="#00E5FF" stroke-width="2" opacity="0.8" />
+  <polygon points="900,480 1020,480 1020,600 900,600" fill="none" stroke="#8B5CF6" stroke-width="1.5" opacity="0.7" />
+
+  <!-- Isolated Entity Nodes -->
+  <rect x="520" y="320" width="36" height="36" rx="8" fill="#00E5FF" filter="url(#bloom)" opacity="0.9" />
+  <polygon points="1400,680 1425,695 1425,725 1400,740 1375,725 1375,695" fill="#8B5CF6" filter="url(#bloom)" opacity="0.9" />
+  <circle cx="580" cy="740" r="20" fill="#60A5FA" filter="url(#bloom)" opacity="0.9" />
+  <polygon points="1340,340 1365,360 1355,390 1325,390 1315,360" fill="#2DD4BF" filter="url(#bloom)" opacity="0.9" />
+  <polygon points="980,180 1005,205 980,230 955,205" fill="#E2E8F0" filter="url(#bloom)" opacity="0.9" />
+
+  <!-- Risk Edge Connection -->
+  <line x1="1400" y1="710" x2="520" y2="338" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.85" filter="url(#bloom)" />
+</svg>

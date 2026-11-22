@@ -1,0 +1,149 @@
+{
+  "sheetsById": {
+    "Story Sheet": {
+      "staticOverrides": {
+        "byObject": {}
+      },
+      "sequence": {
+        "subUnitsPerUnit": 30,
+        "length": 10,
+        "type": "PositionalSequence",
+        "tracksByObject": {
+          "story": {
+            "trackData": {
+              "progress": {
+                "type": "BasicKeyframedTrack",
+                "keyframes": [
+                  { "id": "kf_p0", "position": 0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_p1", "position": 10, "value": 1, "handles": [0.5, 0.5, 0.5, 0.5] }
+                ]
+              },
+              "coreExplode": {
+                "type": "BasicKeyframedTrack",
+                "keyframes": [
+                  { "id": "kf_ce0", "position": 0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_ce1", "position": 1.5, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_ce2", "position": 3.0, "value": 1, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_ce3", "position": 4.5, "value": 0.8, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_ce4", "position": 8.0, "value": 0.2, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_ce5", "position": 10, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] }
+                ]
+              },
+              "cyclePulseIntensity": {
+                "type": "BasicKeyframedTrack",
+                "keyframes": [
+                  { "id": "kf_cp0", "position": 0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_cp1", "position": 2.0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_cp2", "position": 3.5, "value": 1, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_cp3", "position": 5.0, "value": 0.35, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_cp4", "position": 8.5, "value": 0.1, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_cp5", "position": 10, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] }
+                ]
+              },
+              "activeStation": {
+                "type": "BasicKeyframedTrack",
+                "keyframes": [
+                  { "id": "kf_as0", "position": 0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_as1", "position": 4.0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_as2", "position": 4.5, "value": 1, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_as3", "position": 5.0, "value": 2, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_as4", "position": 5.5, "value": 3, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_as5", "position": 6.0, "value": 4, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_as6", "position": 6.5, "value": 5, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_as7", "position": 7.0, "value": 6, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_as8", "position": 8.0, "value": 6, "handles": [0.5, 0.5, 0.5, 0.5] }
+                ]
+              },
+              "sceneDim": {
+                "type": "BasicKeyframedTrack",
+                "keyframes": [
+                  { "id": "kf_sd0", "position": 0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_sd1", "position": 6.8, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_sd2", "position": 7.5, "value": 0.75, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_sd3", "position": 8.8, "value": 0.75, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_sd4", "position": 9.5, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] }
+                ]
+              },
+              "resolveProgress": {
+                "type": "BasicKeyframedTrack",
+                "keyframes": [
+                  { "id": "kf_rp0", "position": 0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_rp1", "position": 8.5, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_rp2", "position": 9.8, "value": 1, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_rp3", "position": 10, "value": 1, "handles": [0.5, 0.5, 0.5, 0.5] }
+                ]
+              }
+            }
+          },
+          "camera": {
+            "trackData": {
+              "position": {
+                "x": {
+                  "type": "BasicKeyframedTrack",
+                  "keyframes": [
+                    { "id": "kf_cx0", "position": 0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_cx1", "position": 3, "value": 1.2, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_cx2", "position": 5.5, "value": -1.5, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_cx3", "position": 10, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] }
+                  ]
+                },
+                "y": {
+                  "type": "BasicKeyframedTrack",
+                  "keyframes": [
+                    { "id": "kf_cy0", "position": 0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_cy1", "position": 3, "value": 0.6, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_cy2", "position": 7, "value": 0.8, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_cy3", "position": 10, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] }
+                  ]
+                },
+                "z": {
+                  "type": "BasicKeyframedTrack",
+                  "keyframes": [
+                    { "id": "kf_cz0", "position": 0, "value": 7.5, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_cz1", "position": 3, "value": 5.2, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_cz2", "position": 6, "value": 4.5, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_cz3", "position": 8, "value": 6.5, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_cz4", "position": 10, "value": 7.0, "handles": [0.5, 0.5, 0.5, 0.5] }
+                  ]
+                }
+              },
+              "target": {
+                "x": {
+                  "type": "BasicKeyframedTrack",
+                  "keyframes": [
+                    { "id": "kf_tx0", "position": 0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_tx1", "position": 10, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] }
+                  ]
+                },
+                "y": {
+                  "type": "BasicKeyframedTrack",
+                  "keyframes": [
+                    { "id": "kf_ty0", "position": 0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_ty1", "position": 10, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] }
+                  ]
+                },
+                "z": {
+                  "type": "BasicKeyframedTrack",
+                  "keyframes": [
+                    { "id": "kf_tz0", "position": 0, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] },
+                    { "id": "kf_tz1", "position": 10, "value": 0, "handles": [0.5, 0.5, 0.5, 0.5] }
+                  ]
+                }
+              },
+              "fov": {
+                "type": "BasicKeyframedTrack",
+                "keyframes": [
+                  { "id": "kf_fov0", "position": 0, "value": 45, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_fov1", "position": 5, "value": 42, "handles": [0.5, 0.5, 0.5, 0.5] },
+                  { "id": "kf_fov2", "position": 10, "value": 45, "handles": [0.5, 0.5, 0.5, 0.5] }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitionVersion": "0.4.0",
+  "revisionHistory": []
+}

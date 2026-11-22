@@ -18,7 +18,38 @@ from app.db.mongo_client import get_mongo_db
 logger = get_logger(__name__)
 
 # In-memory user cache for tests & demo mode: user_id -> dict
-_memory_user_store: Dict[str, Dict[str, Any]] = {}
+_memory_user_store: Dict[str, Dict[str, Any]] = {
+    "usr_analyst_001": {
+        "_id": "usr_analyst_001",
+        "email": "analyst@detrix.ai",
+        "password_hash": "$2b$12$dkDsv.WEDCDHXxqQrTNywOq9HpcQLDicRZH0vjKfuvZBkXbM9AeRi",
+        "full_name": "Alex Mercer",
+        "role": UserRole.FRAUD_ANALYST_L1.value,
+        "is_verified": True,
+        "is_active": True,
+        "created_at": datetime(2026, 1, 15, 8, 30, tzinfo=timezone.utc),
+    },
+    "usr_investigator_002": {
+        "_id": "usr_investigator_002",
+        "email": "investigator@detrix.ai",
+        "password_hash": "$2b$12$dkDsv.WEDCDHXxqQrTNywOq9HpcQLDicRZH0vjKfuvZBkXbM9AeRi",
+        "full_name": "Marcus Vance",
+        "role": UserRole.SENIOR_INVESTIGATOR_L2.value,
+        "is_verified": True,
+        "is_active": True,
+        "created_at": datetime(2025, 11, 20, 10, 15, tzinfo=timezone.utc),
+    },
+    "usr_manager_003": {
+        "_id": "usr_manager_003",
+        "email": "manager@detrix.ai",
+        "password_hash": "$2b$12$dkDsv.WEDCDHXxqQrTNywOq9HpcQLDicRZH0vjKfuvZBkXbM9AeRi",
+        "full_name": "Elena Rostova",
+        "role": UserRole.OPS_MANAGER.value,
+        "is_verified": True,
+        "is_active": True,
+        "created_at": datetime(2025, 8, 1, 9, 0, tzinfo=timezone.utc),
+    },
+}
 
 
 class AuthenticatedUser(BaseModel):

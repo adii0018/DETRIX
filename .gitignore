@@ -34,3 +34,13 @@ htmlcov/
 # Local databases & secrets
 .env
 chroma_db/
+
+# Node dependencies & frontend build
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.vite/
+frontend/.vite/
+
+
