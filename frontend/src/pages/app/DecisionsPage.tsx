@@ -29,24 +29,27 @@ export const DecisionsPage: React.FC = () => {
   );
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-6">
+    <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Page Header */}
-      <div className="pb-4 border-b border-border-dark flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pb-5 border-b-2 border-[#121110] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2.5">
-            <Scale className="w-6 h-6 text-neon-cyan" />
-            <h1 className="font-display font-bold text-2xl text-text-main">
-              Decision Governance Center
-            </h1>
+          <div className="flex items-center gap-2 mb-1">
+            <Scale className="w-4 h-4 text-[#FF4A1C]" />
+            <span className="font-mono text-[10px] text-[#FF4A1C] uppercase font-bold tracking-widest">
+              FOUR-EYES OVERSIGHT // RULE 2 &amp; RULE 5
+            </span>
           </div>
-          <p className="font-body text-xs text-text-muted mt-1">
-            Review, sign off, or escalate Bayesian recommendations under verified human oversight (Rule 2 &amp; Rule 5)
+          <h1 className="font-display font-black text-3xl sm:text-4xl text-[#121110]">
+            Decision Governance Center
+          </h1>
+          <p className="font-body text-xs sm:text-sm text-[#57534E] mt-1 font-medium">
+            Review, sign off, or escalate Bayesian recommendations under verified human oversight
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <Badge variant="risk" className="gap-1.5 py-1 px-3">
-            <ShieldAlert className="w-3.5 h-3.5" />
+          <Badge variant="risk" className="gap-2 py-1.5 px-3.5 text-xs shadow-[2px_2px_0px_#DC2626]">
+            <ShieldAlert className="w-3.5 h-3.5 text-[#DC2626]" />
             <span>{pendingCases.length} PENDING HUMAN REVIEWS</span>
           </Badge>
         </div>
@@ -54,58 +57,59 @@ export const DecisionsPage: React.FC = () => {
 
       {/* Pending Decision Queue */}
       <div className="space-y-4">
-        <h2 className="font-display font-semibold text-lg text-text-main flex items-center gap-2">
-          <Layers className="w-4 h-4 text-warning-amber" />
+        <h2 className="font-display font-black text-xl text-[#121110] flex items-center gap-2">
+          <Layers className="w-5 h-5 text-[#FF4A1C]" />
           <span>Active Review Dockets</span>
         </h2>
 
         {pendingCases.length === 0 ? (
-          <div className="p-8 rounded-xl bg-surface border border-border-dark text-center font-mono text-xs text-text-muted">
+          <div className="p-8 rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] text-center font-mono text-xs text-text-muted shadow-[4px_4px_0px_#121110]">
             All assigned dockets have been signed off. No pending human reviews.
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {pendingCases.map((docket) => (
               <div
                 key={docket.id}
-                className="p-5 rounded-xl bg-surface border border-border-dark space-y-4 flex flex-col justify-between hover:border-border-dark/80 transition-all font-mono text-xs"
+                className="p-5 rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] shadow-[6px_6px_0px_#121110] hover:shadow-[8px_8px_0px_#FF4A1C] hover:-translate-y-0.5 space-y-4 flex flex-col justify-between transition-all font-mono text-xs"
               >
                 {/* Docket Header */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-neon-cyan text-sm">{docket.id}</span>
+                      <span className="font-black text-[#FF4A1C] text-sm">{docket.id}</span>
                       <Badge variant="entity" entityType="account">
                         {docket.targetAccount}
                       </Badge>
                     </div>
                     <Badge
-                      variant={docket.priority === 'CRITICAL' ? 'risk' : 'warning'}
+                      variant={docket.priority === 'CRITICAL' ? 'critical' : 'warning'}
+                      dot
                       size="sm"
                     >
                       {docket.priority}
                     </Badge>
                   </div>
-                  <h3 className="font-display font-bold text-base text-text-main">
+                  <h3 className="font-display font-black text-lg text-[#121110]">
                     {docket.targetEntityName}
                   </h3>
                 </div>
 
                 {/* Risk & Recommendation Metrics */}
-                <div className="p-3.5 rounded-lg bg-deep-space border border-border-dark flex items-center justify-between">
+                <div className="p-4 rounded-xl bg-white border-1.5 border-[#121110] shadow-[2px_2px_0px_#121110] flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] text-text-muted uppercase block">
+                    <span className="text-[9px] text-text-muted uppercase font-bold tracking-wider block">
                       Deterministic Confidence
                     </span>
-                    <span className="text-2xl font-black text-critical-red font-display">
+                    <span className="text-3xl font-black text-[#DC2626] font-display">
                       {(docket.noisyOrScore * 100).toFixed(1)}%
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-[10px] text-text-muted uppercase block">
+                    <span className="text-[9px] text-text-muted uppercase font-bold tracking-wider block">
                       Recommended Action
                     </span>
-                    <Badge variant="risk" size="sm">
+                    <Badge variant="risk" size="sm" className="mt-1">
                       {docket.recommendation}
                     </Badge>
                   </div>
@@ -114,17 +118,17 @@ export const DecisionsPage: React.FC = () => {
                 {/* Evidence Summaries */}
                 {docket.evidenceSummary.length > 0 && (
                   <div className="space-y-1.5">
-                    <span className="text-[10px] text-text-muted uppercase font-bold block">
+                    <span className="text-[10px] text-text-muted uppercase font-bold tracking-wider block">
                       Correlated Graph Evidence
                     </span>
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       {docket.evidenceSummary.map((ev, idx) => (
                         <div
                           key={idx}
-                          className="p-2 rounded bg-deep-space/60 border border-border-dark flex items-center justify-between text-[11px]"
+                          className="p-2.5 rounded-xl bg-white border border-[#121110] shadow-[1px_1px_0px_#121110] flex items-center justify-between text-[11px]"
                         >
-                          <span className="text-text-main truncate max-w-[240px]">{ev.title}</span>
-                          <span className="text-warning-amber font-semibold shrink-0">
+                          <span className="text-[#121110] font-bold truncate max-w-[240px]">{ev.title}</span>
+                          <span className="text-[#DC2626] font-black shrink-0">
                             +{ev.contributionPct}%
                           </span>
                         </div>
@@ -136,19 +140,20 @@ export const DecisionsPage: React.FC = () => {
                 {/* Linked Regulatory Policies */}
                 {docket.policies.length > 0 && (
                   <div className="space-y-1.5">
-                    <span className="text-[10px] text-text-muted uppercase font-bold block">
+                    <span className="text-[10px] text-text-muted uppercase font-bold tracking-wider block">
                       Policy RAG Citations (ChromaDB)
                     </span>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {docket.policies.map((pol) => (
                         <button
                           key={pol.id}
                           type="button"
                           onClick={() => setActiveCitation(pol)}
-                          className="px-2 py-1 rounded bg-deep-space border border-neon-cyan/40 text-neon-cyan hover:bg-neon-cyan/10 transition-colors text-[10px] flex items-center gap-1"
+                          className="px-2.5 py-1 rounded-lg bg-white border border-[#121110] text-[#121110] hover:bg-[#FF4A1C] hover:text-white transition-colors text-[10px] font-bold flex items-center gap-1.5 shadow-[1px_1px_0px_#121110]"
                         >
-                          <BookOpen className="w-3 h-3" />
-                          <span>{pol.id} ({(pol.similarity * 100).toFixed(0)}%)</span>
+                          <BookOpen className="w-3.5 h-3.5 text-[#FF4A1C]" />
+                          <span>{pol.id}</span>
+                          <span className="text-[#121110]/50 font-mono">({(pol.similarity * 100).toFixed(0)}%)</span>
                         </button>
                       ))}
                     </div>
@@ -156,19 +161,23 @@ export const DecisionsPage: React.FC = () => {
                 )}
 
                 {/* Action Buttons */}
-                <div className="flex items-center justify-between pt-3 border-t border-border-dark gap-2">
+                <div className="flex items-center justify-end gap-3 pt-3 border-t-1.5 border-[#121110]/20">
                   <Link to={`/app/investigation/${docket.id}`}>
-                    <Button variant="secondary" size="sm" className="gap-1.5">
-                      <Network className="w-3.5 h-3.5 text-neon-cyan" />
-                      <span>Graph Forensics</span>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      className="gap-1.5 text-xs font-mono"
+                    >
+                      <Network className="w-3.5 h-3.5 text-[#FF4A1C]" />
+                      <span>Investigate Graph</span>
                     </Button>
                   </Link>
 
                   <Button
                     variant="primary"
                     size="sm"
+                    className="gap-1.5 text-xs font-mono"
                     onClick={() => setSelectedCaseForDecision(docket)}
-                    className="gap-1.5"
                   >
                     <Scale className="w-3.5 h-3.5" />
                     <span>Authorize Decision</span>
@@ -180,70 +189,72 @@ export const DecisionsPage: React.FC = () => {
         )}
       </div>
 
-      {/* Resolved / Historical Decisions */}
-      <div className="space-y-4 pt-6 border-t border-border-dark">
-        <h2 className="font-display font-semibold text-lg text-text-main flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-success-green" />
+      {/* Resolved Cases Archive Section */}
+      <div className="space-y-4 pt-6 border-t-2 border-[#121110]">
+        <h2 className="font-display font-black text-xl text-[#121110] flex items-center gap-2">
+          <CheckCircle2 className="w-5 h-5 text-[#16A34A]" />
           <span>Executed &amp; Resolved Decisions</span>
         </h2>
 
-        <div className="rounded-lg bg-surface border border-border-dark overflow-hidden font-mono text-xs">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-border-dark bg-surface-light/40 font-nav text-[11px] uppercase tracking-wider text-text-muted">
-                <th className="p-3.5">Docket</th>
-                <th className="p-3.5">Target Entity</th>
-                <th className="p-3.5">Risk Score</th>
-                <th className="p-3.5">Decision Status</th>
-                <th className="p-3.5">Assigned To</th>
-                <th className="p-3.5 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border-dark">
-              {resolvedCases.map((c) => (
-                <tr key={c.id} className="hover:bg-surface-light/30 transition-colors">
-                  <td className="p-3.5 font-bold text-neon-cyan">{c.id}</td>
-                  <td className="p-3.5 text-text-main font-semibold">{c.targetEntityName}</td>
-                  <td className="p-3.5 font-bold">{(c.noisyOrScore * 100).toFixed(1)}%</td>
-                  <td className="p-3.5">
-                    <Badge
-                      variant={
-                        c.status === 'FROZEN'
-                          ? 'risk'
-                          : c.status === 'SAR_FILED'
-                            ? 'warning'
-                            : c.status === 'ESCALATED'
-                              ? 'info'
-                              : 'cleared'
-                      }
-                      size="sm"
-                    >
-                      {c.status}
-                    </Badge>
-                  </td>
-                  <td className="p-3.5 text-text-muted">{c.assignedTo}</td>
-                  <td className="p-3.5 text-right">
-                    <Link to={`/app/investigation/${c.id}`}>
-                      <Button variant="ghost" size="sm">
-                        View Dossier
-                      </Button>
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        {resolvedCases.length === 0 ? (
+          <div className="p-6 rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] text-center font-mono text-xs text-text-muted shadow-[4px_4px_0px_#121110]">
+            No signed decisions recorded yet in this session.
+          </div>
+        ) : (
+          <div className="rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] shadow-[6px_6px_0px_#121110] overflow-hidden font-mono text-xs">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b-2 border-[#121110] bg-white font-mono text-[11px] uppercase tracking-wider text-[#121110] font-black">
+                    <th className="p-4">Case ID</th>
+                    <th className="p-4">Target Entity</th>
+                    <th className="p-4">Final Action</th>
+                    <th className="p-4">Confidence</th>
+                    <th className="p-4">Resolved By</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y-1.5 divide-[#121110]/15 bg-[#FAF7F0]">
+                  {resolvedCases.map((rc) => (
+                    <tr key={rc.id} className="hover:bg-white transition-colors">
+                      <td className="p-4 font-black text-xs text-[#FF4A1C]">{rc.id}</td>
+                      <td className="p-4 font-bold text-[#121110]">{rc.targetEntityName}</td>
+                      <td className="p-4">
+                        <Badge
+                          variant={
+                            rc.status === 'FROZEN'
+                              ? 'critical'
+                              : rc.status === 'SAR_FILED'
+                              ? 'risk'
+                              : rc.status === 'DISMISSED'
+                              ? 'cleared'
+                              : 'info'
+                          }
+                          size="sm"
+                        >
+                          {rc.status}
+                        </Badge>
+                      </td>
+                      <td className="p-4 font-black text-xs">
+                        {(rc.noisyOrScore * 100).toFixed(1)}%
+                      </td>
+                      <td className="p-4 text-text-muted font-bold">{rc.assignedTo}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* Decision Modal */}
+      {/* Decision Authorization Modal */}
       <DecisionModal
         caseDocket={selectedCaseForDecision}
         isOpen={Boolean(selectedCaseForDecision)}
         onClose={() => setSelectedCaseForDecision(null)}
       />
 
-      {/* Policy Citation Drawer */}
+      {/* Policy RAG Citation Drawer */}
       <PolicyRAGDrawer
         citation={activeCitation}
         onClose={() => setActiveCitation(null)}

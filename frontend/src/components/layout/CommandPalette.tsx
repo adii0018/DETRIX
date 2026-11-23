@@ -12,6 +12,7 @@ import {
   Smartphone,
   ArrowRight,
   X,
+  Command,
 } from 'lucide-react';
 
 interface PaletteItem {
@@ -29,48 +30,48 @@ const ITEMS: PaletteItem[] = [
   {
     id: 'nav-dashboard',
     category: 'NAVIGATION',
-    label: 'Executive Dashboard',
-    sublabel: 'Overview metrics, risk distributions, and alert volume',
+    label: 'Forensic Operations Dashboard',
+    sublabel: 'Overview metrics, live alert triage, and risk volume',
     icon: LayoutDashboard,
     path: '/app/dashboard',
   },
   {
     id: 'nav-cases',
     category: 'NAVIGATION',
-    label: 'Case Queue',
-    sublabel: 'Active fraud investigations and triage docket',
+    label: 'Case Queue & Dockets',
+    sublabel: 'Assigned fraud syndicates and Bayesian triage list',
     icon: FolderGit2,
     path: '/app/cases',
   },
   {
     id: 'nav-decisions',
     category: 'NAVIGATION',
-    label: 'Decision Center',
-    sublabel: 'Pending human approvals, freezes, and overrides',
+    label: 'Decision Governance Center',
+    sublabel: 'Human sign-offs, asset freezes, and SAR preparations',
     icon: Scale,
     path: '/app/decisions',
   },
   {
     id: 'nav-compliance',
     category: 'NAVIGATION',
-    label: 'Compliance Policies',
-    sublabel: 'ChromaDB vector policies, SAR guidelines, and rules',
+    label: 'Compliance Policies (Chroma RAG)',
+    sublabel: 'AML/BSA statutes, travel rules, and FinCEN standards',
     icon: FileCheck2,
     path: '/app/compliance',
   },
   {
     id: 'nav-audit',
     category: 'NAVIGATION',
-    label: 'Audit Trail',
-    sublabel: 'Immutable SHA-256 hash-chain verification logs',
+    label: 'Cryptographic Audit Trail',
+    sublabel: 'Append-only SHA-256 hash-chain verification logs',
     icon: History,
     path: '/app/audit-logs',
   },
   {
     id: 'nav-settings',
     category: 'NAVIGATION',
-    label: 'System Settings',
-    sublabel: 'TigerGraph endpoints, model config, and RBAC users',
+    label: 'System Governance Settings',
+    sublabel: 'Bayesian evidence weights, RBAC policies & endpoints',
     icon: Settings,
     path: '/app/settings',
   },
@@ -95,7 +96,7 @@ const ITEMS: PaletteItem[] = [
   {
     id: 'entity-dev-f3a9',
     category: 'ENTITY_LOOKUP',
-    label: 'DEV-f3a9 — Shared Fingerprint Collusion',
+    label: 'DEV-f3a9 — Hardware Fingerprint Collusion',
     sublabel: 'Linked to 14 synthetic accounts across 3 subnets',
     icon: Smartphone,
     path: '/app/investigation/CASE-84920',
@@ -162,16 +163,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       role="dialog"
       aria-modal="true"
       aria-label="Command & Search Palette"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-deep-space/80 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-[#121110]/70 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl rounded-xl bg-surface border border-border-dark shadow-2xl overflow-hidden flex flex-col max-h-[75vh]"
+        className="w-full max-w-2xl rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] shadow-[8px_8px_0px_#121110] overflow-hidden flex flex-col max-h-[80vh] transition-all"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="h-14 border-b border-border-dark px-4 flex items-center gap-3 bg-deep-space/50">
-          <Search className="w-4 h-4 text-neon-cyan flex-shrink-0" aria-hidden="true" />
+        <div className="h-16 border-b-2 border-[#121110] px-5 flex items-center gap-3.5 bg-[#FAF7F0]">
+          <div className="w-8 h-8 rounded-lg bg-[#FF4A1C] text-white flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#121110] border border-[#121110]">
+            <Search className="w-4 h-4" aria-hidden="true" />
+          </div>
           <input
             ref={inputRef}
             type="text"
@@ -181,12 +184,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
               setSelectedIndex(0);
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Search cases, accounts (ACC-84920), devices, or commands..."
-            className="w-full bg-transparent border-none outline-none text-xs font-mono text-text-main placeholder-text-muted/60"
+            placeholder="Search cases, accounts, evidence hashes, or jump to..."
+            className="w-full bg-transparent border-none outline-none text-sm font-mono text-text-main placeholder:text-text-muted/60"
           />
           <button
             onClick={onClose}
-            className="p-1 rounded text-text-muted hover:text-text-main hover:bg-surface-light transition-colors"
+            className="p-1.5 rounded-lg text-text-muted hover:text-text-main hover:bg-[#E7E2D5] transition-colors border border-transparent hover:border-[#121110]"
             aria-label="Close Command Palette"
           >
             <X className="w-4 h-4" />
@@ -194,10 +197,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         </div>
 
         {/* Results List */}
-        <div className="flex-1 overflow-y-auto p-2 divide-y divide-border-dark/40" data-lenis-prevent="true">
+        <div className="flex-1 overflow-y-auto p-3 space-y-1.5" data-lenis-prevent="true">
           {filteredItems.length === 0 ? (
-            <div className="p-8 text-center text-xs font-mono text-text-muted">
-              No results found for &ldquo;<span className="text-neon-cyan">{query}</span>&rdquo;
+            <div className="py-12 px-6 text-center text-xs font-mono text-text-muted">
+              <div className="w-10 h-10 rounded-full bg-[#E7E2D5] border border-[#121110] mx-auto mb-3 flex items-center justify-center">
+                <Search className="w-5 h-5 text-text-muted" />
+              </div>
+              No records found matching &ldquo;<span className="text-[#FF4A1C] font-bold">{query}</span>&rdquo;
             </div>
           ) : (
             filteredItems.map((item, index) => {
@@ -209,29 +215,44 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                   key={item.id}
                   onClick={() => handleSelect(item)}
                   onMouseEnter={() => setSelectedIndex(index)}
-                  className={`p-3 rounded-lg flex items-center justify-between cursor-pointer transition-colors ${
-                    isSelected ? 'bg-surface-light border border-neon-cyan/40 text-text-main' : 'hover:bg-surface-light/40 text-text-muted'
+                  className={`p-3 rounded-xl flex items-center justify-between cursor-pointer transition-all ${
+                    isSelected
+                      ? 'bg-white border-1.5 border-[#121110] shadow-[3px_3px_0px_#FF4A1C] -translate-y-0.5'
+                      : 'border-1.5 border-transparent hover:bg-white/60'
                   }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0 pr-2">
-                    <div className={`p-2 rounded bg-deep-space border border-border-dark ${isSelected ? 'text-neon-cyan' : 'text-text-muted'}`}>
+                  <div className="flex items-center gap-3.5 min-w-0 pr-2">
+                    <div
+                      className={`w-9 h-9 rounded-lg border-1.5 border-[#121110] flex items-center justify-center flex-shrink-0 transition-colors ${
+                        isSelected ? 'bg-[#FF4A1C] text-white shadow-[2px_2px_0px_#121110]' : 'bg-[#E7E2D5] text-text-main'
+                      }`}
+                    >
                       <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-mono font-medium text-text-main truncate">
-                        {item.label}
+                      <div className="text-xs font-mono font-bold text-text-main truncate flex items-center gap-2">
+                        <span>{item.label}</span>
+                        {item.category === 'ENTITY_LOOKUP' && (
+                          <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#FF4A1C]/10 text-[#FF4A1C] border border-[#FF4A1C]/30 font-mono">
+                            ENTITY
+                          </span>
+                        )}
                       </div>
-                      <div className="text-[11px] text-text-muted truncate">
+                      <div className="text-[11px] text-text-muted truncate mt-0.5">
                         {item.sublabel}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-deep-space border border-border-dark text-text-muted">
+                  <div className="flex items-center gap-2.5 flex-shrink-0">
+                    <span className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded-md bg-[#FAF7F0] border border-[#121110]/30 text-text-muted">
                       {item.category}
                     </span>
-                    {isSelected && <ArrowRight className="w-3.5 h-3.5 text-neon-cyan" />}
+                    {isSelected && (
+                      <div className="w-6 h-6 rounded-md bg-[#121110] text-[#FAF7F0] flex items-center justify-center">
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </div>
+                    )}
                   </div>
                 </div>
               );
@@ -239,11 +260,29 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
           )}
         </div>
 
-        {/* Footer Guidance */}
-        <div className="p-2.5 border-t border-border-dark bg-deep-space/60 px-4 flex items-center justify-between text-[10px] font-mono text-text-muted">
-          <span>Navigate: ↑ / ↓</span>
-          <span>Select: ↵</span>
-          <span>Close: ESC</span>
+        {/* Footer Guidance Keycaps */}
+        <div className="p-3 border-t-2 border-[#121110] bg-[#E7E2D5]/50 px-5 flex items-center justify-between text-[11px] font-mono text-text-muted">
+          <div className="flex items-center gap-3">
+            <span className="flex items-center gap-1">
+              <kbd className="px-1.5 py-0.5 rounded border border-[#121110] bg-[#FAF7F0] text-[10px] shadow-[1px_1px_0px_#121110] font-bold">
+                ↑
+              </kbd>
+              <kbd className="px-1.5 py-0.5 rounded border border-[#121110] bg-[#FAF7F0] text-[10px] shadow-[1px_1px_0px_#121110] font-bold">
+                ↓
+              </kbd>{' '}
+              Navigate
+            </span>
+            <span className="flex items-center gap-1">
+              <kbd className="px-1.5 py-0.5 rounded border border-[#121110] bg-[#FAF7F0] text-[10px] shadow-[1px_1px_0px_#121110] font-bold">
+                ↵
+              </kbd>{' '}
+              Execute
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 text-[#121110]/70 font-bold">
+            <Command className="w-3.5 h-3.5 text-[#FF4A1C]" />
+            <span>DETRIX TELEMETRY HUD</span>
+          </div>
         </div>
       </div>
     </div>

@@ -34,14 +34,16 @@ export const ForgotPasswordPage: React.FC = () => {
 
   return (
     <div className="min-h-[82vh] flex items-center justify-center px-4 py-12 z-10 relative">
-      <div className="w-full max-w-md p-6 sm:p-8 rounded-xl bg-surface/90 border border-border-dark backdrop-blur-xl shadow-2xl">
+      <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] shadow-[8px_8px_0px_#121110] transition-all">
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex p-3 rounded-full bg-neon-cyan/10 border border-neon-cyan/30 text-neon-cyan mb-3">
-            <KeyRound className="w-6 h-6" aria-hidden="true" />
+          <div className="inline-flex p-3 rounded-xl bg-white border-1.5 border-[#121110] text-[#FF4A1C] shadow-[2px_2px_0px_#121110] mb-3">
+            <KeyRound className="w-7 h-7" aria-hidden="true" />
           </div>
-          <h1 className="font-display font-bold text-2xl text-text-main">Recover Access</h1>
-          <p className="font-body text-xs text-text-muted mt-1">
+          <h1 className="font-display font-black text-2xl sm:text-3xl text-[#121110] uppercase tracking-tight">
+            Recover Access
+          </h1>
+          <p className="font-body text-xs text-[#57534E] mt-1 font-medium">
             Dispatch an encrypted recovery token to your registered analyst address
           </p>
         </div>
@@ -50,7 +52,7 @@ export const ForgotPasswordPage: React.FC = () => {
         {error && (
           <div
             role="alert"
-            className="mb-4 p-3 rounded-lg bg-red-950/60 border border-critical-red/50 text-xs font-mono text-critical-red flex items-start gap-2"
+            className="mb-4 p-3.5 rounded-xl bg-[#FEF2F2] border-1.5 border-[#DC2626] text-xs font-mono text-[#DC2626] font-bold flex items-start gap-2 shadow-[2px_2px_0px_#DC2626]"
           >
             <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
             <span>{error}</span>
@@ -59,12 +61,12 @@ export const ForgotPasswordPage: React.FC = () => {
 
         {submitted ? (
           <div className="text-center space-y-4">
-            <div className="p-4 bg-emerald-950/40 border border-success-green/40 rounded-lg text-xs font-mono text-success-green flex flex-col items-center gap-2">
-              <CheckCircle2 className="w-6 h-6 text-success-green" aria-hidden="true" />
+            <div className="p-4 bg-[#F0FDF4] border-1.5 border-[#16A34A] rounded-xl text-xs font-mono text-[#166534] flex flex-col items-center gap-2 shadow-[2px_2px_0px_#16A34A]">
+              <CheckCircle2 className="w-6 h-6 text-[#16A34A]" aria-hidden="true" />
               <span>Recovery token dispatched to <strong>{email}</strong>. Check inbox or security console.</span>
             </div>
             <Link to="/login">
-              <Button variant="outline" className="w-full">
+              <Button variant="secondary" className="w-full">
                 Return to Sign In
               </Button>
             </Link>
@@ -73,13 +75,13 @@ export const ForgotPasswordPage: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label
-                className="block font-nav text-xs font-medium uppercase tracking-wider text-text-muted mb-1.5"
+                className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#121110] mb-1.5"
                 htmlFor="email"
               >
                 Registered Institutional Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-text-muted absolute left-3 top-3 pointer-events-none" aria-hidden="true" />
+                <Mail className="w-4 h-4 text-[#FF4A1C] absolute left-3 top-3 pointer-events-none" aria-hidden="true" />
                 <input
                   id="email"
                   type="email"
@@ -87,24 +89,32 @@ export const ForgotPasswordPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="analyst@enterprise.com"
-                  className="w-full pl-9 pr-3 py-2 bg-deep-space border border-border-dark rounded-md text-xs text-text-main font-mono focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan outline-none transition-colors"
+                  className="w-full pl-9 pr-3 py-2.5 bg-white border-1.5 border-[#121110] rounded-xl text-xs text-[#121110] font-mono shadow-[2px_2px_0px_#121110] focus:border-[#FF4A1C] focus:shadow-[3px_3px_0px_#FF4A1C] outline-none transition-all font-bold"
                 />
               </div>
             </div>
 
-            <Button type="submit" variant="primary" className="w-full mt-2" isLoading={isLoading}>
-              Transmit Recovery Token
+            <Button
+              type="submit"
+              variant="primary"
+              size="lg"
+              className="w-full mt-2"
+              isLoading={isLoading}
+            >
+              <span>Dispatch Security Token</span>
             </Button>
+
+            <div className="text-center pt-2">
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-text-muted hover:text-[#121110] font-bold"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Return to authentication</span>
+              </Link>
+            </div>
           </form>
         )}
-
-        {/* Footer */}
-        <div className="mt-6 pt-6 border-t border-border-dark text-center text-xs text-text-muted">
-          <Link to="/login" className="inline-flex items-center gap-1.5 text-text-muted hover:text-neon-cyan transition-colors">
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Return to Sign In</span>
-          </Link>
-        </div>
       </div>
     </div>
   );

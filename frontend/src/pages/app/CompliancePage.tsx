@@ -3,10 +3,10 @@ import {
   FileCheck,
   Search,
   BookOpen,
-  ExternalLink,
   Download,
   Scale,
   X,
+  ArrowUpRight,
 } from 'lucide-react';
 import { PolicyCitation } from '@/schemas/decisions';
 import { Badge } from '@/components/ui/Badge';
@@ -90,111 +90,118 @@ export const CompliancePage: React.FC = () => {
   }, [searchQuery]);
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-6">
+    <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Header */}
-      <div className="pb-4 border-b border-border-dark flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pb-5 border-b-2 border-[#121110] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2.5">
-            <Scale className="w-6 h-6 text-neon-cyan" />
-            <h1 className="font-display font-bold text-2xl text-text-main">
-              Regulatory Compliance &amp; Policy RAG
-            </h1>
+          <div className="flex items-center gap-2 mb-1">
+            <Scale className="w-4 h-4 text-[#FF4A1C]" />
+            <span className="font-mono text-[10px] text-[#FF4A1C] uppercase font-bold tracking-widest">
+              CHROMADB VECTOR EMBEDDINGS // STATUTORY POLICIES
+            </span>
           </div>
-          <p className="font-body text-xs text-text-muted mt-1">
-            Active compliance rules, ChromaDB semantic vector store index, and statutory citations (Rule 2)
+          <h1 className="font-display font-black text-3xl sm:text-4xl text-[#121110]">
+            Regulatory Compliance &amp; Policy RAG
+          </h1>
+          <p className="font-body text-xs sm:text-sm text-[#57534E] mt-1 font-medium">
+            Active AML/CFT compliance rules, ChromaDB semantic vector store index, and statutory citations
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Badge variant="info">CHROMADB VECTOR INDEX</Badge>
+        <div className="flex items-center gap-3">
+          <Badge variant="info" className="py-1 px-3">
+            CHROMADB 384-DIM
+          </Badge>
           <Button
-            variant="outline"
+            variant="secondary"
             size="sm"
             onClick={() =>
-              toast.info('Compliance Export', 'Exporting consolidated AML/CFT regulatory corpus...')
+              toast.info('Corpus Downloaded', 'Consolidated AML/CFT regulatory knowledge base exported.')
             }
-            className="font-mono text-xs gap-1.5"
+            className="font-mono text-xs gap-1.5 shadow-[2px_2px_0px_#121110]"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5 text-[#FF4A1C]" />
             <span>Export Corpus</span>
           </Button>
         </div>
       </div>
 
-      {/* Search Input */}
-      <div className="p-3.5 rounded-xl bg-surface border border-border-dark flex items-center justify-between gap-3 font-mono text-xs">
+      {/* Search Bar */}
+      <div className="p-4 rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] shadow-[4px_4px_0px_#121110] flex items-center justify-between gap-3 font-mono text-xs">
         <div className="relative flex-1 flex items-center">
-          <Search className="w-3.5 h-3.5 text-text-muted absolute left-3 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#FF4A1C] absolute left-3.5 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search semantic policy index: e.g. 'structuring', 'asset hold', 'FATF'..."
-            className="w-full h-9 pl-9 pr-8 bg-deep-space border border-border-dark rounded-md text-xs font-mono text-text-main placeholder:text-text-muted/60 focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan"
+            placeholder="Search semantic policy index: e.g. 'structuring', 'asset hold', 'FATF 16'..."
+            className="w-full h-10 pl-10 pr-8 bg-white border-1.5 border-[#121110] rounded-xl text-xs font-mono text-[#121110] placeholder:text-text-muted/60 shadow-[2px_2px_0px_#121110] focus:outline-none focus:border-[#FF4A1C]"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 text-text-muted hover:text-text-main"
+              className="absolute right-3 text-text-muted hover:text-text-main p-1"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-4 h-4" />
             </button>
           )}
         </div>
       </div>
 
       {/* Policy List */}
-      <div className="rounded-xl bg-surface border border-border-dark overflow-hidden font-mono text-xs divide-y divide-border-dark">
-        <div className="p-4 bg-surface-light/40 flex items-center justify-between font-nav text-xs font-bold text-text-main uppercase tracking-wider">
+      <div className="rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] shadow-[6px_6px_0px_#121110] overflow-hidden font-mono text-xs divide-y-1.5 divide-[#121110]/15">
+        <div className="p-4 bg-white border-b-2 border-[#121110] flex items-center justify-between font-mono text-xs font-bold text-[#121110] uppercase tracking-wider">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-neon-cyan" />
+            <BookOpen className="w-4 h-4 text-[#FF4A1C]" />
             <span>Indexed Regulatory Policies ({filteredPolicies.length})</span>
           </div>
-          <span className="text-[11px] text-text-muted">CHROMA EMBEDDINGS: 384-DIM</span>
+          <span className="text-[11px] text-text-muted font-normal">VECTOR COSINE SIMILARITY</span>
         </div>
 
         {filteredPolicies.map((pol) => (
           <div
             key={pol.id}
-            className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-light/25 transition-colors"
+            className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white transition-colors"
           >
-            <div className="space-y-1.5 max-w-3xl">
+            <div className="space-y-2 max-w-3xl">
               <div className="flex items-center gap-2.5">
-                <FileCheck className="w-4 h-4 text-neon-cyan shrink-0" />
-                <span className="font-bold text-neon-cyan text-sm">{pol.id}</span>
+                <FileCheck className="w-4 h-4 text-[#FF4A1C] shrink-0" />
+                <span className="font-black text-[#FF4A1C] text-sm">{pol.id}</span>
                 <Badge variant="default" size="sm">
                   {pol.category}
                 </Badge>
-                <span className="text-[10px] text-text-muted">
+                <span className="text-[10px] text-text-muted font-bold">
                   {(pol.similarity * 100).toFixed(1)}% base relevance
                 </span>
               </div>
-              <h3 className="font-display font-semibold text-sm text-text-main">
+              <h3 className="font-display font-black text-base text-[#121110]">
                 {pol.title}
               </h3>
-              <p className="text-[11px] text-text-muted line-clamp-2 italic border-l-2 border-border-dark pl-2.5">
-                "{pol.excerpt}"
+              <p className="text-[11px] text-text-muted italic border-l-2 border-[#FF4A1C] pl-3 py-0.5 bg-white rounded-r-lg">
+                &ldquo;{pol.excerpt}&rdquo;
               </p>
-              <span className="text-[10px] text-electric-violet block">
+              <span className="text-[10px] text-[#2A3CFF] font-bold block">
                 Statute: {pol.statute}
               </span>
             </div>
 
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setSelectedCitation(pol)}
-              className="shrink-0 font-mono text-xs gap-1.5 self-start sm:self-center"
-            >
-              <span>View Citation</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </Button>
+            <div className="self-end sm:self-center shrink-0">
+              <Button
+                variant="secondary"
+                size="sm"
+                className="gap-1.5 text-xs font-mono"
+                onClick={() => setSelectedCitation(pol)}
+              >
+                <span>Inspect RAG Vector</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF4A1C]" />
+              </Button>
+            </div>
           </div>
         ))}
       </div>
 
-      {/* Policy Citation Drawer */}
+      {/* Policy Drawer */}
       <PolicyRAGDrawer
         citation={selectedCitation}
         onClose={() => setSelectedCitation(null)}

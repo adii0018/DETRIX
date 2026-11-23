@@ -1,16 +1,16 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronRight, Home } from 'lucide-react';
+import { ChevronRight, ShieldCheck } from 'lucide-react';
 
 const ROUTE_LABELS: Record<string, string> = {
   app: 'Console',
   dashboard: 'Executive Dashboard',
   cases: 'Case Queue',
   investigation: 'Graph Investigation',
-  decisions: 'Decision Center',
+  decisions: 'Decision Governance',
   compliance: 'Compliance Policies',
-  'audit-logs': 'Audit Trail',
-  settings: 'System Settings',
+  'audit-logs': 'Cryptographic Audit Trail',
+  settings: 'System Governance',
 };
 
 export const Breadcrumbs: React.FC = () => {
@@ -20,13 +20,13 @@ export const Breadcrumbs: React.FC = () => {
   // If on /app root or dashboard
   if (pathSegments.length <= 1) {
     return (
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-mono text-text-muted">
-        <span className="flex items-center gap-1 text-neon-cyan font-medium">
-          <Home className="w-3.5 h-3.5" aria-hidden="true" />
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-text-muted select-none">
+        <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#FAF7F0] border border-[#121110]/30 shadow-[1px_1px_0px_#121110] text-[#FF4A1C] font-bold">
+          <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
           <span>DETRIX</span>
         </span>
-        <ChevronRight className="w-3 h-3 text-text-muted/40" />
-        <span className="text-text-main font-semibold">Executive Dashboard</span>
+        <ChevronRight className="w-3.5 h-3.5 text-[#121110]/30" />
+        <span className="text-text-main font-bold">Executive Dashboard</span>
       </nav>
     );
   }
@@ -34,13 +34,13 @@ export const Breadcrumbs: React.FC = () => {
   let cumulativePath = '';
 
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-mono text-text-muted">
+    <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-mono text-text-muted select-none flex-wrap">
       <Link
         to="/app/dashboard"
-        className="flex items-center gap-1 text-text-muted hover:text-neon-cyan transition-colors"
+        className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#FAF7F0] border border-[#121110]/30 shadow-[1px_1px_0px_#121110] text-[#121110] hover:text-[#FF4A1C] hover:border-[#FF4A1C] transition-all"
       >
-        <Home className="w-3.5 h-3.5" aria-hidden="true" />
-        <span>DETRIX</span>
+        <ShieldCheck className="w-3.5 h-3.5 text-[#FF4A1C]" aria-hidden="true" />
+        <span className="font-bold">DETRIX</span>
       </Link>
 
       {pathSegments.slice(1).map((segment, index, arr) => {
@@ -50,15 +50,18 @@ export const Breadcrumbs: React.FC = () => {
 
         return (
           <React.Fragment key={cumulativePath}>
-            <ChevronRight className="w-3 h-3 text-text-muted/40" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#121110]/30" />
             {isLast ? (
-              <span className="text-text-main font-semibold truncate max-w-[200px]" aria-current="page">
+              <span
+                className="px-2 py-0.5 rounded-md bg-[#121110] text-[#FAF7F0] font-bold tracking-tight shadow-[1px_1px_0px_#FF4A1C] truncate max-w-[220px]"
+                aria-current="page"
+              >
                 {label}
               </span>
             ) : (
               <Link
                 to={`/app${cumulativePath}`}
-                className="text-text-muted hover:text-text-main transition-colors truncate max-w-[150px]"
+                className="text-text-muted hover:text-text-main transition-colors truncate max-w-[150px] font-medium"
               >
                 {label}
               </Link>
