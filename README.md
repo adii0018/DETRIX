@@ -2,7 +2,7 @@
 
 DETRIX is an enterprise-grade agentic fraud-investigation platform. Given an alert ID, account ID, transaction ID, or natural language query, an autonomous LangGraph agent plans multi-hop graph queries, executes them on TigerGraph, evaluates risk using a deterministic Bayesian Noisy-OR engine in pure Python, retrieves regulatory policy citations from ChromaDB, and recommends a defensible next-best-action for human analyst review, override, and authorized asset freeze.
 
-Every investigation step and analyst decision is permanently audited in an append-only, cryptographically hash-chained log.
+Every investigation step and analyst decision is permanently audited in an append-only, cryptographically hash-chained log..
 
 ---
 
