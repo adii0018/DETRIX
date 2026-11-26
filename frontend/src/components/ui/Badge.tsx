@@ -30,22 +30,22 @@ export const Badge: React.FC<BadgeProps> = ({
   ...props
 }) => {
   const sizeClasses = {
-    sm: 'px-2 py-0.5 text-[9px] gap-1',
-    md: 'px-2.5 py-1 text-[11px] gap-1.5',
-    lg: 'px-3 py-1.5 text-xs gap-2',
+    sm: 'px-2 py-0.5 text-[10px] gap-1',
+    md: 'px-2.5 py-0.5 text-[11px] gap-1.5',
+    lg: 'px-3 py-1 text-xs gap-2',
   }[size];
 
-  const base = `inline-flex items-center rounded-md font-mono font-bold uppercase tracking-wider select-none border transition-all duration-150 ${sizeClasses}`;
+  const base = `inline-flex items-center rounded-md font-mono font-medium tracking-wide select-none border transition-colors ${sizeClasses}`;
 
   if (variant === 'entity' && entityType) {
     const config = ENTITY_TOKENS[entityType];
     return (
       <span
-        className={cn(base, 'border-[#121110]/20 shadow-[1px_1px_0px_rgba(18,17,16,0.15)]', className)}
+        className={cn(base, className)}
         style={{
           color: config.color,
-          borderColor: `${config.color}55`,
-          backgroundColor: `${config.color}14`,
+          borderColor: `${config.color}35`,
+          backgroundColor: `${config.color}0D`,
         }}
         {...props}
       >
@@ -61,36 +61,36 @@ export const Badge: React.FC<BadgeProps> = ({
 
   const variants: Record<Exclude<BadgeVariant, 'entity'>, { bg: string; dotColor?: string }> = {
     default: {
-      bg: 'bg-[#FAF7F0] text-text-main border-[#121110]/30 shadow-[1px_1px_0px_#121110]',
-      dotColor: 'bg-text-muted',
+      bg: 'bg-stone-100 text-stone-700 border-stone-200/90',
+      dotColor: 'bg-stone-400',
     },
     info: {
-      bg: 'bg-[#EBF3FF] text-[#1E40AF] border-[#93C5FD] shadow-[1px_1px_0px_#93C5FD]',
-      dotColor: 'bg-[#2563EB]',
+      bg: 'bg-blue-50 text-blue-700 border-blue-200/80',
+      dotColor: 'bg-blue-500',
     },
     synthetic: {
-      bg: 'bg-[#FFFBEB] text-[#92400E] border-[#FCD34D] border-dashed shadow-[1px_1px_0px_#D97706]',
-      dotColor: 'bg-[#F59E0B] animate-pulse',
+      bg: 'bg-amber-50 text-amber-800 border-amber-300/80 border-dashed',
+      dotColor: 'bg-amber-500 animate-pulse',
     },
     risk: {
-      bg: 'bg-[#FEF2F2] text-[#991B1B] border-[#FCA5A5] shadow-[1px_1px_0px_#EF4444]',
-      dotColor: 'bg-[#DC2626] animate-ping',
+      bg: 'bg-red-50 text-red-700 border-red-200',
+      dotColor: 'bg-red-500 animate-pulse',
     },
     critical: {
-      bg: 'bg-[#450A0A] text-[#FEE2E2] border-[#DC2626] shadow-[2px_2px_0px_#DC2626]',
-      dotColor: 'bg-[#EF4444] animate-pulse',
+      bg: 'bg-red-950 text-red-200 border-red-700 shadow-xs',
+      dotColor: 'bg-red-400 animate-pulse',
     },
     success: {
-      bg: 'bg-[#F0FDF4] text-[#166534] border-[#86EFAC] shadow-[1px_1px_0px_#22C55E]',
-      dotColor: 'bg-[#16A34A]',
+      bg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      dotColor: 'bg-emerald-500',
     },
     cleared: {
-      bg: 'bg-[#ECFDF5] text-[#065F46] border-[#6EE7B7] shadow-[1px_1px_0px_#10B981]',
-      dotColor: 'bg-[#059669]',
+      bg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      dotColor: 'bg-emerald-500',
     },
     warning: {
-      bg: 'bg-[#FFFBEB] text-[#92400E] border-[#FCD34D] shadow-[1px_1px_0px_#D97706]',
-      dotColor: 'bg-[#D97706]',
+      bg: 'bg-amber-50 text-amber-800 border-amber-200',
+      dotColor: 'bg-amber-500',
     },
   };
 

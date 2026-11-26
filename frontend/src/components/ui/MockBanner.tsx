@@ -20,20 +20,22 @@ export const MockBanner: React.FC<MockBannerProps> = ({
     <div
       role="status"
       aria-live="polite"
-      className="relative z-40 w-full bg-[#FFFBEB] text-[#92400E] border-b-1.5 border-[#121110] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-wider flex items-center justify-between shadow-[0_2px_0px_#121110] select-none"
+      className="relative z-40 w-full bg-amber-500/10 text-amber-900 border-b border-amber-500/25 px-4 py-2 font-mono text-[11px] font-semibold tracking-wide flex items-center justify-between select-none"
     >
       <div className="flex items-center gap-2.5 mx-auto">
-        <span className="inline-flex items-center justify-center p-1 rounded bg-[#F59E0B]/20 text-[#B45309] border border-[#F59E0B]/40 animate-pulse">
+        <span className="inline-flex items-center justify-center p-1 rounded-md bg-amber-500/20 text-amber-800">
           <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
         </span>
         <span className="flex items-center gap-2">
-          <span className="text-[#B45309] tracking-widest font-black">[SANDBOX]</span>
+          <span className="text-amber-800 font-bold uppercase tracking-wider text-[10px] bg-amber-500/20 px-1.5 py-0.5 rounded">
+            SANDBOX
+          </span>
           <span>{displayText}</span>
         </span>
       </div>
       <button
         onClick={() => setDismissed(true)}
-        className="p-1 text-[#92400E]/70 hover:text-[#92400E] hover:bg-[#FDE68A]/50 rounded cursor-pointer transition-colors"
+        className="p-1 text-amber-800/70 hover:text-amber-900 hover:bg-amber-500/15 rounded-md cursor-pointer transition-colors"
         aria-label="Dismiss banner"
       >
         <X className="w-3.5 h-3.5" />

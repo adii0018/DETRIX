@@ -9,26 +9,30 @@ const TOAST_ICONS: Record<ToastType, React.FC<{ className?: string }>> = {
   info: Info,
 };
 
-const TOAST_VARIANTS: Record<ToastType, { accent: string; iconColor: string; bg: string }> = {
+const TOAST_VARIANTS: Record<ToastType, { accent: string; iconColor: string; bg: string; border: string }> = {
   success: {
-    accent: 'bg-[#16A34A]',
-    iconColor: 'text-[#16A34A]',
-    bg: 'bg-[#F0FDF4]',
+    accent: 'bg-emerald-500',
+    iconColor: 'text-emerald-600',
+    bg: 'bg-white',
+    border: 'border-emerald-200/90',
   },
   critical: {
-    accent: 'bg-[#DC2626]',
-    iconColor: 'text-[#DC2626]',
-    bg: 'bg-[#FEF2F2]',
+    accent: 'bg-red-500',
+    iconColor: 'text-red-600',
+    bg: 'bg-white',
+    border: 'border-red-200/90',
   },
   warning: {
-    accent: 'bg-[#D97706]',
-    iconColor: 'text-[#D97706]',
-    bg: 'bg-[#FFFBEB]',
+    accent: 'bg-amber-500',
+    iconColor: 'text-amber-600',
+    bg: 'bg-white',
+    border: 'border-amber-200/90',
   },
   info: {
-    accent: 'bg-[#2563EB]',
-    iconColor: 'text-[#2563EB]',
-    bg: 'bg-[#EFF6FF]',
+    accent: 'bg-blue-500',
+    iconColor: 'text-blue-600',
+    bg: 'bg-white',
+    border: 'border-blue-200/90',
   },
 };
 
@@ -41,7 +45,7 @@ export const ToastContainer: React.FC = () => {
     <aside
       aria-label="System Notifications"
       aria-live="polite"
-      className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none select-none"
+      className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none select-none"
     >
       {toasts.map((toast) => {
         const Icon = TOAST_ICONS[toast.type];
@@ -51,25 +55,25 @@ export const ToastContainer: React.FC = () => {
           <div
             key={toast.id}
             role="status"
-            className={`pointer-events-auto relative overflow-hidden p-4 rounded-xl border-1.5 border-[#121110] ${conf.bg} text-text-main shadow-[4px_4px_0px_#121110] flex items-start gap-3 transition-all animate-in fade-in slide-in-from-bottom-3 duration-200`}
+            className={`pointer-events-auto relative overflow-hidden p-3.5 rounded-xl border ${conf.border} ${conf.bg} text-text-main shadow-[0_10px_30px_-5px_rgba(0,0,0,0.1),0_1px_3px_rgba(0,0,0,0.05)] flex items-start gap-3 transition-all animate-in fade-in slide-in-from-bottom-2 duration-200`}
           >
             {/* Visual Indicator Strip */}
             <div
-              className={`absolute top-0 left-0 bottom-0 w-1.5 ${conf.accent}`}
+              className={`absolute top-0 left-0 bottom-0 w-1 ${conf.accent}`}
               aria-hidden="true"
             />
 
             <Icon className={`w-4 h-4 flex-shrink-0 mt-0.5 ml-1 ${conf.iconColor}`} aria-hidden="true" />
 
             <div className="flex-1 min-w-0 pr-1">
-              <div className="text-xs font-mono font-bold tracking-tight text-text-main flex items-center justify-between">
+              <div className="text-xs font-mono font-semibold tracking-tight text-text-main flex items-center justify-between">
                 <span>{toast.title}</span>
-                <span className="text-[9px] uppercase text-text-muted/60 tracking-widest">
-                  SYS.NOTIF
+                <span className="text-[9px] uppercase text-text-muted tracking-wider font-medium">
+                  SYS
                 </span>
               </div>
               {toast.message && (
-                <div className="text-[11px] font-sans text-text-muted mt-1 leading-snug">
+                <div className="text-[11px] font-sans text-stone-600 mt-1 leading-snug">
                   {toast.message}
                 </div>
               )}
@@ -77,7 +81,7 @@ export const ToastContainer: React.FC = () => {
 
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-text-muted hover:text-text-main p-1 hover:bg-[#121110]/5 rounded transition-colors cursor-pointer"
+              className="text-stone-400 hover:text-stone-700 p-1 hover:bg-stone-100 rounded-md transition-colors cursor-pointer"
               aria-label="Dismiss notification"
             >
               <X className="w-3.5 h-3.5" />

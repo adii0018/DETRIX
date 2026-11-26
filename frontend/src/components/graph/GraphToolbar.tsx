@@ -60,26 +60,26 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
 }) => {
   return (
     <div
-      className={`p-3 bg-[#FAF7F0] border-b-1.5 border-[#121110] flex flex-wrap items-center justify-between gap-3 select-none z-10 ${className}`}
+      className={`p-2.5 bg-white/90 backdrop-blur-md border-b border-stone-200/90 flex flex-wrap items-center justify-between gap-3 select-none z-10 shadow-xs ${className}`}
     >
       {/* Search & Entity Filters */}
       <div className="flex flex-wrap items-center gap-2">
         {/* Search Input */}
         <div className="relative flex items-center">
-          <Search className="w-3.5 h-3.5 text-[#FF4A1C] absolute left-3 pointer-events-none" />
+          <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search Node / Entity ID..."
-            className="w-48 sm:w-56 h-9 pl-9 pr-7 bg-white border-1.5 border-[#121110] rounded-xl text-xs font-mono text-[#121110] placeholder:text-text-muted/60 shadow-[2px_2px_0px_#121110] focus:outline-none focus:border-[#FF4A1C] focus:shadow-[3px_3px_0px_#FF4A1C] transition-all"
+            className="w-48 sm:w-56 h-8.5 pl-8.5 pr-7 bg-stone-50 border border-stone-200 rounded-lg text-xs font-mono text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-stone-400 focus:ring-1 focus:ring-stone-300 shadow-xs transition-all"
             aria-label="Search graph entities"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
-              className="absolute right-2 text-text-muted hover:text-text-main p-1"
+              className="absolute right-2 text-stone-400 hover:text-stone-700 p-0.5 rounded transition-colors"
               aria-label="Clear search"
             >
               <X className="w-3.5 h-3.5" />
@@ -88,7 +88,7 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
         </div>
 
         {/* Entity Type Filter Chips */}
-        <div className="flex items-center gap-1.5 overflow-x-auto py-0.5">
+        <div className="flex items-center gap-1 overflow-x-auto py-0.5">
           {FILTER_TYPES_CONFIG.map(({ type, label, icon: Icon }) => {
             const isSelected = selectedFilterTypes.length === 0 || selectedFilterTypes.includes(type);
             const token = ENTITY_TOKENS[type];
@@ -98,17 +98,17 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
                 key={type}
                 type="button"
                 onClick={() => onToggleFilterType(type)}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold transition-all border-1.5 ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-all border ${
                   isSelected
-                    ? 'bg-white border-[#121110] text-[#121110] shadow-[2px_2px_0px_#121110] -translate-y-0.5'
-                    : 'bg-transparent border-transparent text-text-muted/50 hover:text-text-main'
+                    ? 'bg-white border-stone-300 text-stone-900 shadow-xs'
+                    : 'bg-transparent border-transparent text-stone-400 hover:text-stone-700 hover:bg-stone-100/70'
                 }`}
                 aria-pressed={isSelected}
                 aria-label={`Toggle ${label} filter`}
               >
                 <span
-                  className="w-2 h-2 rounded-full inline-block flex-shrink-0"
-                  style={{ backgroundColor: token.color, opacity: isSelected ? 1 : 0.4 }}
+                  className="w-2 h-2 rounded-full inline-block flex-shrink-0 transition-opacity"
+                  style={{ backgroundColor: token.color, opacity: isSelected ? 1 : 0.35 }}
                 />
                 <Icon className="w-3.5 h-3.5" />
                 <span className="hidden md:inline">{label}</span>
@@ -121,10 +121,10 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
         <button
           type="button"
           onClick={onToggleHighlightCycles}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-bold border-1.5 transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition-all cursor-pointer ${
             highlightCyclesOnly
-              ? 'bg-[#DC2626] border-[#121110] text-white shadow-[2px_2px_0px_#121110] -translate-y-0.5'
-              : 'bg-white border-[#121110] text-[#121110] shadow-[2px_2px_0px_#121110] hover:bg-[#FAF7F0]'
+              ? 'bg-red-500 border-red-600 text-white shadow-xs'
+              : 'bg-white border-stone-200 text-stone-700 hover:bg-stone-50 hover:border-stone-300 shadow-xs'
           }`}
           aria-pressed={highlightCyclesOnly}
           aria-label="Toggle laundering cycles filter"
@@ -132,7 +132,7 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
           <Layers className="w-3.5 h-3.5" />
           <span>CYCLES ONLY</span>
           {highlightCyclesOnly && (
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping ml-1" />
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping ml-0.5" />
           )}
         </button>
       </div>
@@ -153,7 +153,7 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
                   e.target.value as 'concentric' | 'cose' | 'circle' | 'breadthfirst' | 'grid'
                 )
               }
-              className="h-9 px-3 pr-7 bg-white border-1.5 border-[#121110] rounded-xl text-xs font-mono font-bold text-[#121110] shadow-[2px_2px_0px_#121110] focus:outline-none focus:border-[#FF4A1C] cursor-pointer appearance-none"
+              className="h-8.5 px-3 pr-7 bg-white border border-stone-200 rounded-lg text-xs font-mono font-medium text-stone-800 shadow-xs focus:outline-none focus:border-stone-400 cursor-pointer appearance-none"
             >
               <option value="concentric">Concentric Rings</option>
               <option value="cose">Force-Directed (Cose)</option>
@@ -161,18 +161,18 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
               <option value="breadthfirst">Flow Breadth-First</option>
               <option value="grid">Grid Array</option>
             </select>
-            <SlidersHorizontal className="w-3 h-3 text-[#121110] absolute right-2.5 top-3 pointer-events-none" />
+            <SlidersHorizontal className="w-3 h-3 text-stone-500 absolute right-2.5 top-2.5 pointer-events-none" />
           </div>
         </div>
 
         {/* Viewport Action Buttons */}
-        <div className="flex items-center gap-1 bg-white p-1 rounded-xl border-1.5 border-[#121110] shadow-[2px_2px_0px_#121110]">
+        <div className="flex items-center gap-0.5 bg-stone-100/80 p-0.5 rounded-lg border border-stone-200/80">
           <button
             type="button"
             onClick={onZoomIn}
             title="Zoom In"
             aria-label="Zoom In"
-            className="h-7 w-7 rounded-lg flex items-center justify-center text-[#121110] hover:bg-[#FAF7F0] transition-colors cursor-pointer"
+            className="h-7 w-7 rounded-md flex items-center justify-center text-stone-700 hover:bg-white hover:text-stone-900 hover:shadow-xs transition-all cursor-pointer"
           >
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
@@ -181,7 +181,7 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
             onClick={onZoomOut}
             title="Zoom Out"
             aria-label="Zoom Out"
-            className="h-7 w-7 rounded-lg flex items-center justify-center text-[#121110] hover:bg-[#FAF7F0] transition-colors cursor-pointer"
+            className="h-7 w-7 rounded-md flex items-center justify-center text-stone-700 hover:bg-white hover:text-stone-900 hover:shadow-xs transition-all cursor-pointer"
           >
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
@@ -190,7 +190,7 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
             onClick={onFit}
             title="Fit to Screen"
             aria-label="Fit to Screen"
-            className="h-7 w-7 rounded-lg flex items-center justify-center text-[#121110] hover:bg-[#FAF7F0] transition-colors cursor-pointer"
+            className="h-7 w-7 rounded-md flex items-center justify-center text-stone-700 hover:bg-white hover:text-stone-900 hover:shadow-xs transition-all cursor-pointer"
           >
             <Maximize2 className="w-3.5 h-3.5" />
           </button>
@@ -199,17 +199,17 @@ export const GraphToolbar: React.FC<GraphToolbarProps> = ({
             onClick={onReset}
             title="Reset View"
             aria-label="Reset View"
-            className="h-7 w-7 rounded-lg flex items-center justify-center text-[#121110] hover:bg-[#FAF7F0] transition-colors cursor-pointer"
+            className="h-7 w-7 rounded-md flex items-center justify-center text-stone-700 hover:bg-white hover:text-stone-900 hover:shadow-xs transition-all cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
-          <div className="h-4 w-px bg-[#121110]/20 mx-0.5" />
+          <div className="h-3.5 w-px bg-stone-300 mx-0.5" />
           <button
             type="button"
             onClick={onExportPng}
             title="Export PNG High-Res"
             aria-label="Export Graph as PNG"
-            className="h-7 px-2 rounded-lg flex items-center gap-1 bg-[#FF4A1C] text-white font-mono text-[11px] font-bold hover:bg-[#E03A0F] transition-colors cursor-pointer"
+            className="h-7 px-2.5 rounded-md flex items-center gap-1.5 bg-stone-900 text-white font-mono text-[11px] font-medium hover:bg-stone-800 transition-colors shadow-xs cursor-pointer"
           >
             <Download className="w-3 h-3" />
             <span className="hidden sm:inline">PNG</span>

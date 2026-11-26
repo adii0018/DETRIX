@@ -163,17 +163,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       role="dialog"
       aria-modal="true"
       aria-label="Command & Search Palette"
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-[#121110]/70 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-stone-900/50 backdrop-blur-sm animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] shadow-[8px_8px_0px_#121110] overflow-hidden flex flex-col max-h-[80vh] transition-all"
+        className="w-full max-w-2xl rounded-2xl bg-white border border-stone-200/90 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] overflow-hidden flex flex-col max-h-[80vh] transition-all"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="h-16 border-b-2 border-[#121110] px-5 flex items-center gap-3.5 bg-[#FAF7F0]">
-          <div className="w-8 h-8 rounded-lg bg-[#FF4A1C] text-white flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#121110] border border-[#121110]">
-            <Search className="w-4 h-4" aria-hidden="true" />
+        <div className="h-14 border-b border-stone-200 px-4 flex items-center gap-3 bg-white">
+          <div className="w-7 h-7 rounded-md bg-stone-100 text-stone-600 flex items-center justify-center flex-shrink-0">
+            <Search className="w-3.5 h-3.5" aria-hidden="true" />
           </div>
           <input
             ref={inputRef}
@@ -185,11 +185,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
             }}
             onKeyDown={handleKeyDown}
             placeholder="Search cases, accounts, evidence hashes, or jump to..."
-            className="w-full bg-transparent border-none outline-none text-sm font-mono text-text-main placeholder:text-text-muted/60"
+            className="w-full bg-transparent border-none outline-none text-xs font-mono text-stone-800 placeholder:text-stone-400"
           />
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-text-muted hover:text-text-main hover:bg-[#E7E2D5] transition-colors border border-transparent hover:border-[#121110]"
+            className="p-1 rounded-md text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
             aria-label="Close Command Palette"
           >
             <X className="w-4 h-4" />
@@ -197,13 +197,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         </div>
 
         {/* Results List */}
-        <div className="flex-1 overflow-y-auto p-3 space-y-1.5" data-lenis-prevent="true">
+        <div className="flex-1 overflow-y-auto p-2 space-y-0.5" data-lenis-prevent="true">
           {filteredItems.length === 0 ? (
-            <div className="py-12 px-6 text-center text-xs font-mono text-text-muted">
-              <div className="w-10 h-10 rounded-full bg-[#E7E2D5] border border-[#121110] mx-auto mb-3 flex items-center justify-center">
-                <Search className="w-5 h-5 text-text-muted" />
+            <div className="py-12 px-6 text-center text-xs font-mono text-stone-400">
+              <div className="w-9 h-9 rounded-full bg-stone-100 border border-stone-200 mx-auto mb-2.5 flex items-center justify-center">
+                <Search className="w-4 h-4 text-stone-400" />
               </div>
-              No records found matching &ldquo;<span className="text-[#FF4A1C] font-bold">{query}</span>&rdquo;
+              No records found matching &ldquo;<span className="text-[#FF4A1C] font-semibold">{query}</span>&rdquo;
             </div>
           ) : (
             filteredItems.map((item, index) => {
@@ -215,43 +215,41 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                   key={item.id}
                   onClick={() => handleSelect(item)}
                   onMouseEnter={() => setSelectedIndex(index)}
-                  className={`p-3 rounded-xl flex items-center justify-between cursor-pointer transition-all ${
+                  className={`p-2.5 rounded-lg flex items-center justify-between cursor-pointer transition-all ${
                     isSelected
-                      ? 'bg-white border-1.5 border-[#121110] shadow-[3px_3px_0px_#FF4A1C] -translate-y-0.5'
-                      : 'border-1.5 border-transparent hover:bg-white/60'
+                      ? 'bg-stone-100/90 text-stone-900'
+                      : 'hover:bg-stone-50 text-stone-600'
                   }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0 pr-2">
+                  <div className="flex items-center gap-3 min-w-0 pr-2">
                     <div
-                      className={`w-9 h-9 rounded-lg border-1.5 border-[#121110] flex items-center justify-center flex-shrink-0 transition-colors ${
-                        isSelected ? 'bg-[#FF4A1C] text-white shadow-[2px_2px_0px_#121110]' : 'bg-[#E7E2D5] text-text-main'
+                      className={`w-8 h-8 rounded-md flex items-center justify-center flex-shrink-0 transition-colors ${
+                        isSelected ? 'bg-white shadow-2xs text-[#FF4A1C]' : 'bg-stone-100 text-stone-500'
                       }`}
                     >
                       <Icon className="w-4 h-4" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-mono font-bold text-text-main truncate flex items-center gap-2">
+                      <div className="text-xs font-mono font-semibold text-stone-900 truncate flex items-center gap-2">
                         <span>{item.label}</span>
                         {item.category === 'ENTITY_LOOKUP' && (
-                          <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#FF4A1C]/10 text-[#FF4A1C] border border-[#FF4A1C]/30 font-mono">
+                          <span className="text-[9px] px-1.5 py-0.2 rounded bg-cyan-50 text-cyan-700 border border-cyan-200 font-mono">
                             ENTITY
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-text-muted truncate mt-0.5">
+                      <div className="text-[11px] text-stone-500 truncate mt-0.5">
                         {item.sublabel}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2.5 flex-shrink-0">
-                    <span className="text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded-md bg-[#FAF7F0] border border-[#121110]/30 text-text-muted">
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <span className="text-[9px] font-mono font-medium uppercase px-2 py-0.5 rounded bg-stone-100 text-stone-500">
                       {item.category}
                     </span>
                     {isSelected && (
-                      <div className="w-6 h-6 rounded-md bg-[#121110] text-[#FAF7F0] flex items-center justify-center">
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </div>
+                      <ArrowRight className="w-3.5 h-3.5 text-stone-400" />
                     )}
                   </div>
                 </div>
@@ -261,26 +259,26 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         </div>
 
         {/* Footer Guidance Keycaps */}
-        <div className="p-3 border-t-2 border-[#121110] bg-[#E7E2D5]/50 px-5 flex items-center justify-between text-[11px] font-mono text-text-muted">
+        <div className="p-2.5 border-t border-stone-200/90 bg-stone-50/60 px-4 flex items-center justify-between text-[11px] font-mono text-stone-500">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded border border-[#121110] bg-[#FAF7F0] text-[10px] shadow-[1px_1px_0px_#121110] font-bold">
+              <kbd className="px-1.5 py-0.5 rounded border border-stone-200 bg-white text-[10px] shadow-2xs font-medium">
                 ↑
               </kbd>
-              <kbd className="px-1.5 py-0.5 rounded border border-[#121110] bg-[#FAF7F0] text-[10px] shadow-[1px_1px_0px_#121110] font-bold">
+              <kbd className="px-1.5 py-0.5 rounded border border-stone-200 bg-white text-[10px] shadow-2xs font-medium">
                 ↓
               </kbd>{' '}
               Navigate
             </span>
             <span className="flex items-center gap-1">
-              <kbd className="px-1.5 py-0.5 rounded border border-[#121110] bg-[#FAF7F0] text-[10px] shadow-[1px_1px_0px_#121110] font-bold">
+              <kbd className="px-1.5 py-0.5 rounded border border-stone-200 bg-white text-[10px] shadow-2xs font-medium">
                 ↵
               </kbd>{' '}
               Execute
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-[#121110]/70 font-bold">
-            <Command className="w-3.5 h-3.5 text-[#FF4A1C]" />
+          <div className="flex items-center gap-1.5 text-stone-600 font-medium text-[10px]">
+            <Command className="w-3 h-3 text-[#FF4A1C]" />
             <span>DETRIX TELEMETRY HUD</span>
           </div>
         </div>

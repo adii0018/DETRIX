@@ -6,7 +6,6 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import { RegisterSchema } from '@/schemas/auth';
 import {
   ShieldCheck,
-  Lock,
   Mail,
   User as UserIcon,
   Building,
@@ -48,9 +47,9 @@ export const RegisterPage: React.FC = () => {
   }, [passwordCriteria]);
 
   const strengthLabel = useMemo(() => {
-    if (strengthScore <= 2) return { text: 'Weak', color: 'bg-[#DC2626]' };
-    if (strengthScore <= 4) return { text: 'Fair', color: 'bg-[#D97706]' };
-    return { text: 'Secure', color: 'bg-[#16A34A]' };
+    if (strengthScore <= 2) return { text: 'Weak', color: 'bg-red-500' };
+    if (strengthScore <= 4) return { text: 'Fair', color: 'bg-amber-500' };
+    return { text: 'Secure', color: 'bg-emerald-500' };
   }, [strengthScore]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -82,30 +81,30 @@ export const RegisterPage: React.FC = () => {
 
   return (
     <div className="min-h-[82vh] flex items-center justify-center px-4 py-12 z-10 relative">
-      <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] shadow-[8px_8px_0px_#121110] transition-all">
+      <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-white border border-stone-200/90 shadow-xl transition-all">
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex p-3 rounded-xl bg-white border-1.5 border-[#121110] text-[#FF4A1C] shadow-[2px_2px_0px_#121110] mb-3">
+          <div className="inline-flex p-3 rounded-xl bg-stone-100 border border-stone-200 text-stone-900 shadow-2xs mb-3">
             <ShieldCheck className="w-7 h-7" aria-hidden="true" />
           </div>
-          <h1 className="font-display font-black text-2xl sm:text-3xl text-[#121110] uppercase tracking-tight">
+          <h1 className="font-sans font-bold text-2xl text-stone-900 tracking-tight">
             Request Platform Access
           </h1>
-          <p className="font-body text-xs text-[#57534E] mt-1 font-medium">
+          <p className="font-body text-xs text-stone-500 mt-1">
             Provision analyst credentials on the DETRIX investigation network
           </p>
-          <div className="mt-3 flex items-center justify-center gap-2">
-            <Badge variant="default" className="text-[10px] text-[#FF4A1C]">
+          <div className="mt-2.5 flex items-center justify-center gap-2">
+            <Badge variant="default" className="text-[10px] text-stone-600">
               ROLE: FRAUD_ANALYST_L1 (Rule 7)
             </Badge>
           </div>
         </div>
 
         {/* Rule 7 Security Notice */}
-        <div className="mb-6 p-3.5 bg-white rounded-xl border-1.5 border-[#121110] text-[11px] font-mono text-[#57534E] flex items-start gap-2.5 shadow-[2px_2px_0px_#121110]">
-          <ShieldAlert className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" aria-hidden="true" />
-          <span>
-            <strong className="text-[#121110]">Strict Authorization:</strong> Public registration is restricted to
+        <div className="mb-6 p-3.5 bg-stone-50 rounded-xl border border-stone-200 text-[11px] font-mono text-stone-600 flex items-start gap-2.5 shadow-2xs">
+          <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <span className="font-body">
+            <strong className="text-stone-900 font-semibold">Strict Authorization:</strong> Public registration is restricted to
             Fraud Analyst L1. Senior Investigator (L2) and Ops Manager tiers must be provisioned by an administrator.
           </span>
         </div>
@@ -114,21 +113,21 @@ export const RegisterPage: React.FC = () => {
         {(error || validationError) && (
           <div
             role="alert"
-            className="mb-4 p-3.5 rounded-xl bg-[#FEF2F2] border-1.5 border-[#DC2626] text-xs font-mono text-[#DC2626] font-bold flex items-start gap-2 shadow-[2px_2px_0px_#DC2626]"
+            className="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs font-mono text-red-600 font-medium flex items-start gap-2 shadow-2xs"
           >
-            <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" aria-hidden="true" />
+            <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-red-500" aria-hidden="true" />
             <span>{validationError || error}</span>
           </div>
         )}
 
         {/* Registration Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3.5">
           <div>
-            <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#121110] mb-1.5" htmlFor="fullName">
+            <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-stone-600 mb-1" htmlFor="fullName">
               Full Legal Name
             </label>
             <div className="relative">
-              <UserIcon className="w-4 h-4 text-[#FF4A1C] absolute left-3 top-3 pointer-events-none" aria-hidden="true" />
+              <UserIcon className="w-4 h-4 text-stone-400 absolute left-3 top-2.5 pointer-events-none" aria-hidden="true" />
               <input
                 id="fullName"
                 type="text"
@@ -136,17 +135,17 @@ export const RegisterPage: React.FC = () => {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Jane Doe"
-                className="w-full pl-9 pr-3 py-2.5 bg-white border-1.5 border-[#121110] rounded-xl text-xs text-[#121110] font-mono shadow-[2px_2px_0px_#121110] focus:border-[#FF4A1C] focus:shadow-[3px_3px_0px_#FF4A1C] outline-none transition-all font-bold"
+                className="w-full pl-9 pr-3 py-2 bg-white border border-stone-200 rounded-lg text-xs text-stone-900 font-mono shadow-2xs focus:border-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-300 transition-all font-medium"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#121110] mb-1.5" htmlFor="email">
+            <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-stone-600 mb-1" htmlFor="email">
               Institutional Email
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#FF4A1C] absolute left-3 top-3 pointer-events-none" aria-hidden="true" />
+              <Mail className="w-4 h-4 text-stone-400 absolute left-3 top-2.5 pointer-events-none" aria-hidden="true" />
               <input
                 id="email"
                 type="email"
@@ -154,35 +153,43 @@ export const RegisterPage: React.FC = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="analyst@enterprise.com"
-                className="w-full pl-9 pr-3 py-2.5 bg-white border-1.5 border-[#121110] rounded-xl text-xs text-[#121110] font-mono shadow-[2px_2px_0px_#121110] focus:border-[#FF4A1C] focus:shadow-[3px_3px_0px_#FF4A1C] outline-none transition-all font-bold"
+                className="w-full pl-9 pr-3 py-2 bg-white border border-stone-200 rounded-lg text-xs text-stone-900 font-mono shadow-2xs focus:border-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-300 transition-all font-medium"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#121110] mb-1.5" htmlFor="organization">
-              Organization / Institution
+            <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-stone-600 mb-1" htmlFor="organization">
+              Financial Institution / Entity
             </label>
             <div className="relative">
-              <Building className="w-4 h-4 text-[#FF4A1C] absolute left-3 top-3 pointer-events-none" aria-hidden="true" />
+              <Building className="w-4 h-4 text-stone-400 absolute left-3 top-2.5 pointer-events-none" aria-hidden="true" />
               <input
                 id="organization"
                 type="text"
                 required
                 value={organization}
                 onChange={(e) => setOrganization(e.target.value)}
-                placeholder="Cyber Forensics Bank Ltd"
-                className="w-full pl-9 pr-3 py-2.5 bg-white border-1.5 border-[#121110] rounded-xl text-xs text-[#121110] font-mono shadow-[2px_2px_0px_#121110] focus:border-[#FF4A1C] focus:shadow-[3px_3px_0px_#FF4A1C] outline-none transition-all font-bold"
+                placeholder="FinTech Global Corp"
+                className="w-full pl-9 pr-3 py-2 bg-white border border-stone-200 rounded-lg text-xs text-stone-900 font-mono shadow-2xs focus:border-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-300 transition-all font-medium"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#121110] mb-1.5" htmlFor="password">
-              Secure Password
-            </label>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block font-mono text-[10px] font-semibold uppercase tracking-wider text-stone-600" htmlFor="password">
+                Password
+              </label>
+              {password && (
+                <span className="text-[10px] font-mono font-medium flex items-center gap-1.5 text-stone-600">
+                  <span>Strength:</span>
+                  <span className={`inline-block w-2 h-2 rounded-full ${strengthLabel.color}`} />
+                  <span className="font-bold">{strengthLabel.text}</span>
+                </span>
+              )}
+            </div>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#FF4A1C] absolute left-3 top-3 pointer-events-none" aria-hidden="true" />
               <input
                 id="password"
                 type="password"
@@ -190,37 +197,25 @@ export const RegisterPage: React.FC = () => {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full pl-9 pr-3 py-2.5 bg-white border-1.5 border-[#121110] rounded-xl text-xs text-[#121110] font-mono shadow-[2px_2px_0px_#121110] focus:border-[#FF4A1C] focus:shadow-[3px_3px_0px_#FF4A1C] outline-none transition-all font-bold"
+                className="w-full px-3 py-2 bg-white border border-stone-200 rounded-lg text-xs text-stone-900 font-mono shadow-2xs focus:border-stone-400 focus:outline-none focus:ring-1 focus:ring-stone-300 transition-all font-medium"
               />
             </div>
 
-            {/* Password Strength Indicator */}
-            {password.length > 0 && (
-              <div className="mt-2 space-y-1.5 font-mono text-[10px]">
-                <div className="flex items-center justify-between">
-                  <span className="text-text-muted">Password Security:</span>
-                  <span className="font-bold text-[#121110]">{strengthLabel.text}</span>
-                </div>
-                <div className="h-1.5 w-full bg-[#E7E2D5] rounded-full overflow-hidden flex">
-                  <div
-                    className={`h-full ${strengthLabel.color} transition-all duration-300`}
-                    style={{ width: `${(strengthScore / 5) * 100}%` }}
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-1 text-[9px] text-text-muted pt-1">
-                  <span className={passwordCriteria.hasLength ? 'text-[#16A34A] flex items-center gap-1 font-bold' : ''}>
-                    {passwordCriteria.hasLength ? <Check className="w-2.5 h-2.5" /> : '•'} 8+ Characters
-                  </span>
-                  <span className={passwordCriteria.hasUpper ? 'text-[#16A34A] flex items-center gap-1 font-bold' : ''}>
-                    {passwordCriteria.hasUpper ? <Check className="w-2.5 h-2.5" /> : '•'} Uppercase Letter
-                  </span>
-                  <span className={passwordCriteria.hasNumber ? 'text-[#16A34A] flex items-center gap-1 font-bold' : ''}>
-                    {passwordCriteria.hasNumber ? <Check className="w-2.5 h-2.5" /> : '•'} Number (0-9)
-                  </span>
-                  <span className={passwordCriteria.hasSpecial ? 'text-[#16A34A] flex items-center gap-1 font-bold' : ''}>
-                    {passwordCriteria.hasSpecial ? <Check className="w-2.5 h-2.5" /> : '•'} Special Character
-                  </span>
-                </div>
+            {/* Criteria checklist */}
+            {password && (
+              <div className="grid grid-cols-2 gap-1 mt-2 text-[10px] font-mono text-stone-500">
+                <span className={`flex items-center gap-1 ${passwordCriteria.hasLength ? 'text-emerald-600 font-medium' : ''}`}>
+                  <Check className="w-3 h-3" /> 8+ characters
+                </span>
+                <span className={`flex items-center gap-1 ${passwordCriteria.hasUpper ? 'text-emerald-600 font-medium' : ''}`}>
+                  <Check className="w-3 h-3" /> Uppercase letter
+                </span>
+                <span className={`flex items-center gap-1 ${passwordCriteria.hasLower ? 'text-emerald-600 font-medium' : ''}`}>
+                  <Check className="w-3 h-3" /> Lowercase letter
+                </span>
+                <span className={`flex items-center gap-1 ${passwordCriteria.hasNumber ? 'text-emerald-600 font-medium' : ''}`}>
+                  <Check className="w-3 h-3" /> Digit / special char
+                </span>
               </div>
             )}
           </div>
@@ -229,21 +224,22 @@ export const RegisterPage: React.FC = () => {
             type="submit"
             variant="primary"
             size="lg"
-            className="w-full mt-2"
+            className="w-full mt-3"
             isLoading={isLoading}
           >
-            <span>Complete Registration</span>
-            <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+            <span>Request Access Credentials</span>
+            <ArrowRight className="w-4 h-4" />
           </Button>
-        </form>
 
-        {/* Footer Link */}
-        <div className="mt-6 pt-5 border-t-1.5 border-[#121110]/20 text-center text-xs font-mono text-text-muted">
-          <span>Already authorized? </span>
-          <Link to="/login" className="text-[#FF4A1C] hover:underline font-bold">
-            Sign In &rarr;
-          </Link>
-        </div>
+          <div className="text-center pt-2">
+            <span className="text-xs text-stone-500 font-body">
+              Already provisioned?{' '}
+              <Link to="/login" className="text-orange-600 font-semibold hover:underline">
+                Sign In
+              </Link>
+            </span>
+          </div>
+        </form>
       </div>
     </div>
   );

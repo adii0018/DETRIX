@@ -10,7 +10,7 @@ export interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement>
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className,
-  spotlightColor = 'rgba(255, 74, 28, 0.08)',
+  spotlightColor = 'rgba(255, 74, 28, 0.06)',
   tactile = true,
   cornerCrosshairs = true,
   ...props
@@ -36,8 +36,8 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        'group relative rounded-xl border border-[#121110] bg-[#FAF7F0] p-6 overflow-hidden transition-all duration-250',
-        tactile && 'shadow-[4px_4px_0px_#121110] hover:shadow-[6px_6px_0px_#FF4A1C] hover:-translate-x-[1px] hover:-translate-y-[1px]',
+        'group relative rounded-xl border border-stone-200/90 bg-white p-6 overflow-hidden transition-all duration-200',
+        tactile && 'shadow-[0_1px_3px_rgba(0,0,0,0.03),0_6px_16px_rgba(0,0,0,0.02)] hover:border-stone-300 hover:shadow-[0_4px_20px_-2px_rgba(0,0,0,0.06)] hover:-translate-y-0.5',
         className
       )}
       {...props}
@@ -52,19 +52,19 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
         aria-hidden="true"
       />
 
-      {/* Cybernetic Corner Crosshairs */}
+      {/* Technical Corner Crosshairs */}
       {cornerCrosshairs && (
         <>
-          <span className="pointer-events-none absolute top-2 left-2 font-mono text-[9px] text-[#121110]/25 select-none leading-none z-10">
+          <span className="pointer-events-none absolute top-2.5 left-2.5 font-mono text-[9px] text-stone-300 select-none leading-none z-10">
             +
           </span>
-          <span className="pointer-events-none absolute top-2 right-2 font-mono text-[9px] text-[#121110]/25 select-none leading-none z-10">
+          <span className="pointer-events-none absolute top-2.5 right-2.5 font-mono text-[9px] text-stone-300 select-none leading-none z-10">
             +
           </span>
-          <span className="pointer-events-none absolute bottom-2 left-2 font-mono text-[9px] text-[#121110]/25 select-none leading-none z-10">
+          <span className="pointer-events-none absolute bottom-2.5 left-2.5 font-mono text-[9px] text-stone-300 select-none leading-none z-10">
             +
           </span>
-          <span className="pointer-events-none absolute bottom-2 right-2 font-mono text-[9px] text-[#121110]/25 select-none leading-none z-10">
+          <span className="pointer-events-none absolute bottom-2.5 right-2.5 font-mono text-[9px] text-stone-300 select-none leading-none z-10">
             +
           </span>
         </>

@@ -136,35 +136,35 @@ export const DecisionModal: React.FC<DecisionModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Human-in-the-Loop Decision Modal"
-      className="fixed inset-0 z-50 bg-[#121110]/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 bg-stone-950/45 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-150"
       onClick={onClose}
     >
       <div
-        className="bg-[#FAF7F0] border-2 border-[#121110] rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-[8px_8px_0px_#121110] font-mono text-xs"
+        className="bg-white border border-stone-200 rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl font-mono text-xs"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-3.5 border-b-1.5 border-[#121110]">
+        <div className="flex items-center justify-between pb-3.5 border-b border-stone-200">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white border-1.5 border-[#121110] flex items-center justify-center text-[#FF4A1C] shadow-[2px_2px_0px_#121110]">
-              <Scale className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-xl bg-stone-100 border border-stone-200 flex items-center justify-center text-stone-800 shadow-xs">
+              <Scale className="w-5 h-5 text-stone-700" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-stone-500">
                   FOUR-EYES GOVERNANCE SIGN-OFF
                 </span>
                 <Badge variant="risk">RULE 5 COMPLIANT</Badge>
               </div>
-              <h2 className="font-display font-black text-base text-[#121110]">
-                Case Decision: <span className="text-[#FF4A1C]">{caseDocket.id}</span>
+              <h2 className="font-sans font-bold text-base text-stone-900">
+                Case Decision: <span className="text-orange-600 font-mono">{caseDocket.id}</span>
               </h2>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-text-muted hover:text-text-main hover:bg-[#E7E2D5] border border-transparent hover:border-[#121110] transition-colors"
+            className="p-1 rounded-md text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
@@ -172,29 +172,29 @@ export const DecisionModal: React.FC<DecisionModalProps> = ({
         </div>
 
         {/* Case Context Summary */}
-        <div className="p-4 rounded-xl bg-white border-1.5 border-[#121110] shadow-[2px_2px_0px_#121110] space-y-2">
+        <div className="p-4 rounded-xl bg-stone-50 border border-stone-200/90 shadow-xs space-y-2">
           <div className="flex items-center justify-between">
             <div>
-              <span className="text-[10px] text-text-muted uppercase font-bold tracking-wider">Target Entity</span>
-              <p className="text-[#121110] font-black text-sm">{caseDocket.targetEntityName}</p>
+              <span className="text-[10px] text-stone-500 uppercase font-semibold tracking-wider">Target Entity</span>
+              <p className="text-stone-900 font-bold text-sm font-sans">{caseDocket.targetEntityName}</p>
             </div>
             <div className="text-right">
-              <span className="text-[10px] text-text-muted uppercase font-bold tracking-wider">Bayesian Confidence</span>
-              <span className="text-xl font-black text-[#DC2626] font-display block">
+              <span className="text-[10px] text-stone-500 uppercase font-semibold tracking-wider">Bayesian Confidence</span>
+              <span className="text-xl font-bold text-red-600 font-display block">
                 {(caseDocket.noisyOrScore * 100).toFixed(1)}%
               </span>
             </div>
           </div>
-          <div className="text-[11px] text-text-muted flex items-center gap-1.5 pt-1.5 border-t border-[#121110]/15">
-            <Info className="w-3.5 h-3.5 text-[#FF4A1C]" />
-            <span>Agent Recommended: <strong>{caseDocket.recommendation}</strong> (Mandates human verification)</span>
+          <div className="text-[11px] text-stone-500 flex items-center gap-1.5 pt-1.5 border-t border-stone-200/70 font-body">
+            <Info className="w-3.5 h-3.5 text-stone-400" />
+            <span>Agent Recommended: <strong className="text-stone-800">{caseDocket.recommendation}</strong> (Mandates human verification)</span>
           </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Action Selection */}
           <div className="space-y-2">
-            <label className="text-[10px] uppercase font-bold tracking-wider text-text-muted block">
+            <label className="text-[10px] uppercase font-semibold tracking-wider text-stone-500 block">
               Authorized Action (Rule 5 Single Matrix)
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -207,25 +207,25 @@ export const DecisionModal: React.FC<DecisionModalProps> = ({
                     key={opt.action}
                     type="button"
                     onClick={() => setSelectedAction(opt.action)}
-                    className={`p-3 rounded-xl border-1.5 text-left transition-all cursor-pointer relative ${
+                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer relative ${
                       isSelected
-                        ? 'border-[#121110] bg-white text-[#121110] shadow-[3px_3px_0px_#FF4A1C] -translate-y-0.5'
-                        : 'border-[#121110]/30 bg-white/60 text-text-muted hover:border-[#121110] hover:text-[#121110]'
+                        ? 'border-stone-900 bg-white text-stone-900 shadow-sm ring-1 ring-stone-900'
+                        : 'border-stone-200 bg-stone-50/50 text-stone-600 hover:border-stone-300 hover:bg-stone-50'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1">
-                      <span className="font-black text-xs text-[#121110]">{opt.label}</span>
+                      <span className="font-bold text-xs text-stone-900">{opt.label}</span>
                       {blocked ? (
-                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#FEF2F2] text-[#DC2626] border border-[#DC2626] font-bold">
+                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-red-50 text-red-600 border border-red-200 font-bold">
                           REQ L2
                         </span>
                       ) : (
-                        <span className="text-[9px] font-bold text-text-muted px-1.5 py-0.5 rounded bg-[#FAF7F0] border border-[#121110]/20">
+                        <span className="text-[9px] font-medium text-stone-500 px-1.5 py-0.5 rounded bg-white border border-stone-200">
                           {opt.minRole}+
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] text-text-muted leading-tight">
+                    <p className="text-[10px] text-stone-500 leading-tight font-body">
                       {opt.description}
                     </p>
                   </button>
@@ -236,14 +236,14 @@ export const DecisionModal: React.FC<DecisionModalProps> = ({
 
           {/* RBAC Restriction Alert */}
           {isRestrictedForL1 && (
-            <div className="p-3.5 rounded-xl bg-[#FFFBEB] border-1.5 border-[#D97706] text-[#92400E] space-y-1.5 shadow-[2px_2px_0px_#D97706]">
-              <div className="flex items-center gap-2 font-bold text-xs">
-                <AlertTriangle className="w-4 h-4 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 space-y-1.5 shadow-xs">
+              <div className="flex items-center gap-2 font-semibold text-xs text-amber-800">
+                <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
                 <span>Role Restriction: FRAUD_ANALYST_L1</span>
               </div>
-              <p className="text-[11px] leading-relaxed">
+              <p className="text-[11px] leading-relaxed text-amber-800/90 font-body">
                 Under DETRIX Governance, L1 analysts cannot execute direct asset freezes or SAR filings.
-                Please select <strong className="text-[#121110]">Escalate to Senior L2</strong> to forward
+                Please select <strong className="text-amber-950 font-semibold">Escalate to Senior L2</strong> to forward
                 the dossier for dual-investigator approval.
               </p>
               <Button
@@ -253,7 +253,7 @@ export const DecisionModal: React.FC<DecisionModalProps> = ({
                 onClick={() => setSelectedAction('ESCALATE_L2')}
                 className="mt-1 font-mono text-xs gap-1"
               >
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF4A1C]" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-orange-600" />
                 <span>Switch to Escalate to L2</span>
               </Button>
             </div>
@@ -262,10 +262,10 @@ export const DecisionModal: React.FC<DecisionModalProps> = ({
           {/* Justification Text Area */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label htmlFor="decision-rationale" className="text-[10px] uppercase font-bold tracking-wider text-text-muted">
+              <label htmlFor="decision-rationale" className="text-[10px] uppercase font-semibold tracking-wider text-stone-500">
                 Regulatory Justification &amp; Findings (Min 15 chars)
               </label>
-              <span className={`text-[10px] font-bold ${rationale.length >= 15 ? 'text-[#16A34A]' : 'text-text-muted'}`}>
+              <span className={`text-[10px] font-medium ${rationale.length >= 15 ? 'text-emerald-600' : 'text-stone-400'}`}>
                 {rationale.length}/15 min
               </span>
             </div>
@@ -275,20 +275,20 @@ export const DecisionModal: React.FC<DecisionModalProps> = ({
               onChange={(e) => setRationale(e.target.value)}
               rows={3}
               placeholder="Detail factual forensic findings: e.g. Correlated 3-hop cycle #find_cycles_v2 and device sharing nexus..."
-              className="w-full p-3 bg-white border-1.5 border-[#121110] rounded-xl text-xs font-mono text-[#121110] shadow-[2px_2px_0px_#121110] focus:outline-none focus:border-[#FF4A1C] focus:shadow-[3px_3px_0px_#FF4A1C]"
+              className="w-full p-3 bg-white border border-stone-200 rounded-xl text-xs font-mono text-stone-900 shadow-xs focus:outline-none focus:border-stone-400 focus:ring-1 focus:ring-stone-300 placeholder:text-stone-400"
             />
           </div>
 
           {/* Compliance Confirmation Checkbox */}
-          <div className="p-3.5 rounded-xl bg-white border-1.5 border-[#121110] shadow-[2px_2px_0px_#121110]">
+          <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 shadow-xs">
             <label className="flex items-start gap-3 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={policyConfirmed}
                 onChange={(e) => setPolicyConfirmed(e.target.checked)}
-                className="mt-0.5 rounded border-[#121110] text-[#FF4A1C] focus:ring-[#FF4A1C] cursor-pointer"
+                className="mt-0.5 rounded border-stone-300 text-stone-900 focus:ring-stone-400 cursor-pointer"
               />
-              <span className="text-[11px] text-text-muted leading-relaxed font-bold">
+              <span className="text-[11px] text-stone-600 leading-relaxed font-medium font-body">
                 I verify that this decision is based on verified TigerGraph topological evidence and complies with
                 AML-RULE-2026 guidelines. This action will be cryptographically chained into the immutable SHA-256 audit trail.
               </span>
@@ -297,13 +297,13 @@ export const DecisionModal: React.FC<DecisionModalProps> = ({
 
           {/* Error Message */}
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-[#FEF2F2] border-1.5 border-[#DC2626] text-[#DC2626] text-xs font-bold">
+            <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
               {errorMessage}
             </div>
           )}
 
           {/* Modal Footer */}
-          <div className="flex items-center justify-end gap-3 pt-2 border-t-1.5 border-[#121110]">
+          <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-stone-100">
             <Button type="button" variant="secondary" size="sm" onClick={onClose} disabled={submitting}>
               Cancel
             </Button>

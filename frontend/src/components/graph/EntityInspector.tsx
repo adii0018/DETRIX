@@ -67,22 +67,22 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
     const token = ENTITY_TOKENS[selectedNode.type] || ENTITY_TOKENS.account;
 
     return (
-      <div className={`h-full flex flex-col bg-[#FAF7F0] overflow-hidden ${className}`}>
+      <div className={`h-full flex flex-col bg-white overflow-hidden ${className}`}>
         {/* Header */}
-        <div className="p-4 border-b-1.5 border-[#121110] flex items-center justify-between bg-white">
+        <div className="p-4 border-b border-stone-200/90 flex items-center justify-between bg-stone-50/60">
           <div className="flex items-center gap-3">
             <div
-              className="w-10 h-10 rounded-xl flex items-center justify-center border-1.5 border-[#121110] shadow-[2px_2px_0px_#121110]"
+              className="w-9 h-9 rounded-lg flex items-center justify-center border border-stone-200/80 shadow-xs"
               style={{
-                backgroundColor: `${token.color}20`,
+                backgroundColor: `${token.color}15`,
                 color: token.color,
               }}
             >
-              <IconComponent className="w-5 h-5" />
+              <IconComponent className="w-4.5 h-4.5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] uppercase font-bold tracking-wider text-text-muted">
+              <div className="flex items-center gap-1.5">
+                <span className="font-mono text-[10px] uppercase font-semibold tracking-wider text-stone-500">
                   {token.label}
                 </span>
                 {selectedNode.riskState === 'suspicious' && (
@@ -101,7 +101,7 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
                   </Badge>
                 )}
               </div>
-              <h2 className="font-display font-black text-base text-[#121110] truncate max-w-[200px]">
+              <h2 className="font-sans font-semibold text-sm text-stone-900 truncate max-w-[210px] tracking-tight">
                 {selectedNode.label}
               </h2>
             </div>
@@ -109,7 +109,7 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-text-muted hover:text-text-main hover:bg-[#E7E2D5] border border-transparent hover:border-[#121110] transition-colors"
+            className="p-1 rounded-md text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 transition-colors"
             aria-label="Close Inspector"
           >
             <X className="w-4 h-4" />
@@ -119,22 +119,22 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
         {/* Content Body */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4 font-mono text-xs" data-lenis-prevent="true">
           {/* Entity ID Bar */}
-          <div className="p-3 rounded-xl bg-white border-1.5 border-[#121110] shadow-[2px_2px_0px_#121110] flex items-center justify-between">
+          <div className="p-3 rounded-lg bg-stone-50 border border-stone-200/80 flex items-center justify-between">
             <div className="space-y-0.5">
-              <span className="text-[9px] text-text-muted uppercase tracking-widest font-bold">
+              <span className="text-[9px] text-stone-500 uppercase tracking-widest font-semibold">
                 FORENSIC NODE ID
               </span>
-              <p className="text-[#121110] font-black break-all text-xs">{selectedNode.id}</p>
+              <p className="text-stone-900 font-semibold break-all text-xs font-mono">{selectedNode.id}</p>
             </div>
             <button
               type="button"
               onClick={() => handleCopy(selectedNode.id)}
-              className="p-1.5 rounded-lg bg-[#FAF7F0] border border-[#121110] hover:bg-[#FF4A1C] hover:text-white transition-colors ml-2 shadow-[1px_1px_0px_#121110]"
+              className="p-1.5 rounded-md bg-white border border-stone-200 text-stone-600 hover:text-stone-900 hover:border-stone-300 transition-colors ml-2 shadow-xs"
               title="Copy ID"
               aria-label="Copy entity ID"
             >
               {copiedId === selectedNode.id ? (
-                <Check className="w-3.5 h-3.5 text-[#16A34A]" />
+                <Check className="w-3.5 h-3.5 text-emerald-600" />
               ) : (
                 <Copy className="w-3.5 h-3.5" />
               )}
@@ -143,18 +143,18 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
 
           {/* Properties Grid */}
           <div className="space-y-2">
-            <h3 className="text-[10px] uppercase font-bold tracking-wider text-text-muted flex items-center gap-1.5">
-              <Info className="w-3.5 h-3.5 text-[#FF4A1C]" />
+            <h3 className="text-[10px] uppercase font-semibold tracking-wider text-stone-500 flex items-center gap-1.5">
+              <Info className="w-3.5 h-3.5 text-stone-400" />
               Forensic Attributes &amp; Metadata
             </h3>
-            <div className="rounded-xl border-1.5 border-[#121110] bg-white divide-y-1.5 divide-[#121110]/15 shadow-[2px_2px_0px_#121110] overflow-hidden">
+            <div className="rounded-lg border border-stone-200 bg-white divide-y divide-stone-100 shadow-xs overflow-hidden">
               {Object.entries(selectedNode.props || {}).length > 0 ? (
                 Object.entries(selectedNode.props).map(([key, val]) => (
-                  <div key={key} className="p-2.5 flex items-center justify-between gap-2 hover:bg-[#FAF7F0] transition-colors">
-                    <span className="text-[11px] text-text-muted capitalize font-bold">
+                  <div key={key} className="p-2.5 flex items-center justify-between gap-2 hover:bg-stone-50/50 transition-colors">
+                    <span className="text-[11px] text-stone-500 capitalize font-medium">
                       {key.replace(/_/g, ' ')}
                     </span>
-                    <span className="text-[#121110] font-black text-right truncate max-w-[170px]">
+                    <span className="text-stone-900 font-semibold text-right truncate max-w-[170px]">
                       {typeof val === 'number' && key.toLowerCase().includes('score')
                         ? `${(val * 100).toFixed(1)}%`
                         : typeof val === 'number' && key.toLowerCase().includes('amount')
@@ -164,7 +164,7 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
                   </div>
                 ))
               ) : (
-                <div className="p-4 text-text-muted text-[11px] text-center">
+                <div className="p-4 text-stone-400 text-[11px] text-center">
                   No additional metadata registered in graph engine
                 </div>
               )}
@@ -172,8 +172,8 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
           </div>
 
           {/* Forensic Investigation Actions */}
-          <div className="pt-2 border-t-1.5 border-[#121110]/30 space-y-2">
-            <h3 className="text-[10px] uppercase font-bold tracking-wider text-text-muted">
+          <div className="pt-2 border-t border-stone-200 space-y-2">
+            <h3 className="text-[10px] uppercase font-semibold tracking-wider text-stone-500">
               TigerGraph GSQL Actions
             </h3>
             {onIsolateNode && (
@@ -183,7 +183,7 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
                 className="w-full justify-start gap-2 font-mono text-xs"
                 onClick={() => onIsolateNode(selectedNode.id)}
               >
-                <Search className="w-3.5 h-3.5 text-[#FF4A1C]" />
+                <Search className="w-3.5 h-3.5 text-stone-600" />
                 Isolate 1-Hop Neighborhood
               </Button>
             )}
@@ -194,7 +194,7 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
                 className="w-full justify-start gap-2 font-mono text-xs"
                 onClick={() => onQueryNeighbors(selectedNode.id)}
               >
-                <Database className="w-3.5 h-3.5 text-[#2A3CFF]" />
+                <Database className="w-3.5 h-3.5 text-blue-600" />
                 Execute GSQL 2-Hop Trace
               </Button>
             )}
@@ -207,18 +207,18 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
   // 2. Edge Selected View
   if (selectedEdge) {
     return (
-      <div className={`h-full flex flex-col bg-[#FAF7F0] overflow-hidden ${className}`}>
+      <div className={`h-full flex flex-col bg-white overflow-hidden ${className}`}>
         {/* Header */}
-        <div className="p-4 border-b-1.5 border-[#121110] flex items-center justify-between bg-white">
+        <div className="p-4 border-b border-stone-200/90 flex items-center justify-between bg-stone-50/60">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#2A3CFF]/15 text-[#2A3CFF] border-1.5 border-[#121110] flex items-center justify-center shadow-[2px_2px_0px_#121110]">
-              <ArrowRightLeft className="w-5 h-5" />
+            <div className="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 border border-blue-200/80 flex items-center justify-center shadow-xs">
+              <ArrowRightLeft className="w-4.5 h-4.5" />
             </div>
             <div>
-              <span className="font-mono text-[10px] uppercase font-bold tracking-wider text-text-muted">
+              <span className="font-mono text-[10px] uppercase font-semibold tracking-wider text-stone-500">
                 TOPOLOGY EDGE LINK
               </span>
-              <h2 className="font-display font-black text-base text-[#121110]">
+              <h2 className="font-sans font-semibold text-sm text-stone-900">
                 {selectedEdge.type}
               </h2>
             </div>
@@ -226,7 +226,7 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-text-muted hover:text-text-main hover:bg-[#E7E2D5] border border-transparent hover:border-[#121110] transition-colors"
+            className="p-1 rounded-md text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 transition-colors"
             aria-label="Close Inspector"
           >
             <X className="w-4 h-4" />
@@ -237,50 +237,50 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
         <div className="flex-1 overflow-y-auto p-4 space-y-4 font-mono text-xs" data-lenis-prevent="true">
           {/* Laundering Cycle Alert */}
           {selectedEdge.isCycle && (
-            <div className="p-3.5 rounded-xl bg-[#FEF2F2] border-1.5 border-[#DC2626] text-[#991B1B] space-y-1 shadow-[3px_3px_0px_#DC2626]">
-              <div className="flex items-center gap-2 font-black text-xs">
-                <ShieldAlert className="w-4 h-4 text-[#DC2626]" />
+            <div className="p-3.5 rounded-lg bg-red-50/70 border border-red-200 text-red-900 space-y-1 shadow-xs">
+              <div className="flex items-center gap-2 font-semibold text-xs text-red-700">
+                <ShieldAlert className="w-4 h-4 text-red-600 shrink-0" />
                 <span>Critical Laundering Cycle Edge</span>
               </div>
-              <p className="text-[11px] text-[#7F1D1D] leading-relaxed">
+              <p className="text-[11px] text-red-700/90 leading-relaxed">
                 Part of a circular flow (A &rarr; B &rarr; C &rarr; A) detected by parameterized TigerGraph GSQL algorithm.
               </p>
             </div>
           )}
 
           {/* Connection Vector */}
-          <div className="p-3.5 rounded-xl bg-white border-1.5 border-[#121110] shadow-[2px_2px_0px_#121110] space-y-2">
+          <div className="p-3.5 rounded-lg bg-stone-50 border border-stone-200/80 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] text-text-muted uppercase font-bold">Source Node</span>
-              <span className="text-[#FF4A1C] font-black">{selectedEdge.source}</span>
+              <span className="text-[10px] text-stone-500 uppercase font-semibold">Source Node</span>
+              <span className="text-stone-900 font-semibold">{selectedEdge.source}</span>
             </div>
-            <div className="flex justify-center text-text-muted py-0.5">
-              <ArrowRight className="w-4 h-4 text-[#121110]" />
+            <div className="flex justify-center text-stone-400 py-0.5">
+              <ArrowRight className="w-3.5 h-3.5" />
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-[10px] text-text-muted uppercase font-bold">Target Node</span>
-              <span className="text-[#2A3CFF] font-black">{selectedEdge.target}</span>
+              <span className="text-[10px] text-stone-500 uppercase font-semibold">Target Node</span>
+              <span className="text-stone-900 font-semibold">{selectedEdge.target}</span>
             </div>
           </div>
 
           {/* Edge Properties */}
-          <div className="rounded-xl border-1.5 border-[#121110] bg-white divide-y-1.5 divide-[#121110]/15 shadow-[2px_2px_0px_#121110] overflow-hidden">
+          <div className="rounded-lg border border-stone-200 bg-white divide-y divide-stone-100 shadow-xs overflow-hidden">
             <div className="p-2.5 flex items-center justify-between">
-              <span className="text-[11px] text-text-muted font-bold">Relationship</span>
-              <span className="text-[#121110] font-black">{selectedEdge.type}</span>
+              <span className="text-[11px] text-stone-500 font-medium">Relationship</span>
+              <span className="text-stone-900 font-semibold">{selectedEdge.type}</span>
             </div>
             {selectedEdge.amount !== undefined && (
               <div className="p-2.5 flex items-center justify-between">
-                <span className="text-[11px] text-text-muted font-bold">Transfer Amount</span>
-                <span className="text-[#D97706] font-black text-sm">
+                <span className="text-[11px] text-stone-500 font-medium">Transfer Amount</span>
+                <span className="text-amber-700 font-semibold text-sm">
                   ${selectedEdge.amount.toLocaleString()}
                 </span>
               </div>
             )}
             {selectedEdge.timestamp && (
               <div className="p-2.5 flex items-center justify-between">
-                <span className="text-[11px] text-text-muted font-bold">Observed Timestamp</span>
-                <span className="text-[#121110] font-bold">{selectedEdge.timestamp}</span>
+                <span className="text-[11px] text-stone-500 font-medium">Observed Timestamp</span>
+                <span className="text-stone-700 font-medium">{selectedEdge.timestamp}</span>
               </div>
             )}
           </div>
@@ -291,18 +291,18 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
 
   // 3. Default Empty / Graph Overview
   return (
-    <div className={`h-full flex flex-col bg-[#FAF7F0] p-4 overflow-y-auto space-y-4 ${className}`} data-lenis-prevent="true">
-      <div className="p-3.5 rounded-xl bg-white border-1.5 border-[#121110] shadow-[2px_2px_0px_#121110]">
+    <div className={`h-full flex flex-col bg-stone-50/50 p-4 overflow-y-auto space-y-4 ${className}`} data-lenis-prevent="true">
+      <div className="p-3.5 rounded-lg bg-white border border-stone-200/90 shadow-xs">
         <div className="flex items-center justify-between mb-1">
           <div className="flex items-center gap-2">
-            <Cpu className="w-4 h-4 text-[#FF4A1C]" />
-            <h2 className="font-display font-black text-sm text-[#121110]">Graph Forensics</h2>
+            <Cpu className="w-4 h-4 text-stone-700" />
+            <h2 className="font-sans font-semibold text-sm text-stone-900 tracking-tight">Graph Forensics</h2>
           </div>
           <Badge variant="default" size="sm">
             INSPECTOR READY
           </Badge>
         </div>
-        <p className="text-xs text-text-muted mt-1 leading-relaxed">
+        <p className="text-xs text-stone-500 mt-1 leading-relaxed">
           Click any node or connection link in the canvas to inspect its forensic properties and GSQL query trace.
         </p>
       </div>
@@ -310,27 +310,27 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
       {/* Summary Metrics */}
       {summaryStats && (
         <div className="grid grid-cols-2 gap-2.5 font-mono text-xs">
-          <div className="p-3 rounded-xl bg-white border-1.5 border-[#121110] shadow-[2px_2px_0px_#121110]">
-            <span className="text-[9px] text-text-muted uppercase font-bold tracking-wider block">Active Entities</span>
-            <span className="text-xl font-black text-[#121110] font-display">
+          <div className="p-3 rounded-lg bg-white border border-stone-200/80 shadow-xs">
+            <span className="text-[9px] text-stone-500 uppercase font-semibold tracking-wider block">Active Entities</span>
+            <span className="text-xl font-bold text-stone-900 font-display">
               {summaryStats.totalNodes}
             </span>
           </div>
-          <div className="p-3 rounded-xl bg-white border-1.5 border-[#121110] shadow-[2px_2px_0px_#121110]">
-            <span className="text-[9px] text-text-muted uppercase font-bold tracking-wider block">Relationships</span>
-            <span className="text-xl font-black text-[#121110] font-display">
+          <div className="p-3 rounded-lg bg-white border border-stone-200/80 shadow-xs">
+            <span className="text-[9px] text-stone-500 uppercase font-semibold tracking-wider block">Relationships</span>
+            <span className="text-xl font-bold text-stone-900 font-display">
               {summaryStats.totalEdges}
             </span>
           </div>
-          <div className="p-3 rounded-xl bg-[#FEF2F2] border-1.5 border-[#DC2626] shadow-[2px_2px_0px_#DC2626]">
-            <span className="text-[9px] text-[#991B1B] uppercase font-bold tracking-wider block">Suspicious Nodes</span>
-            <span className="text-xl font-black text-[#DC2626] font-display">
+          <div className="p-3 rounded-lg bg-red-50/60 border border-red-200/70 shadow-xs">
+            <span className="text-[9px] text-red-700 uppercase font-semibold tracking-wider block">Suspicious Nodes</span>
+            <span className="text-xl font-bold text-red-600 font-display">
               {summaryStats.suspiciousCount}
             </span>
           </div>
-          <div className="p-3 rounded-xl bg-[#FFFBEB] border-1.5 border-[#D97706] shadow-[2px_2px_0px_#D97706]">
-            <span className="text-[9px] text-[#92400E] uppercase font-bold tracking-wider block">Cycles Detected</span>
-            <span className="text-xl font-black text-[#D97706] font-display">
+          <div className="p-3 rounded-lg bg-amber-50/60 border border-amber-200/70 shadow-xs">
+            <span className="text-[9px] text-amber-800 uppercase font-semibold tracking-wider block">Cycles Detected</span>
+            <span className="text-xl font-bold text-amber-600 font-display">
               {summaryStats.cyclesCount}
             </span>
           </div>
@@ -338,24 +338,24 @@ export const EntityInspector: React.FC<EntityInspectorProps> = ({
       )}
 
       {/* Forensic Legend */}
-      <div className="p-3.5 rounded-xl bg-white border-1.5 border-[#121110] shadow-[2px_2px_0px_#121110] space-y-2.5">
-        <h3 className="text-[10px] font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
-          <Layers className="w-3.5 h-3.5 text-[#2A3CFF]" />
+      <div className="p-3.5 rounded-lg bg-white border border-stone-200/90 shadow-xs space-y-2.5">
+        <h3 className="text-[10px] font-semibold uppercase tracking-wider text-stone-500 flex items-center gap-1.5">
+          <Layers className="w-3.5 h-3.5 text-stone-400" />
           Entity Topology Schema
         </h3>
-        <div className="space-y-1.5 font-mono text-[11px]">
+        <div className="space-y-1 font-mono text-[11px]">
           {(['account', 'device', 'ip', 'phone', 'transaction'] as EntityType[]).map((type) => {
             const token = ENTITY_TOKENS[type];
             return (
-              <div key={type} className="flex items-center justify-between text-text-main p-1 rounded hover:bg-[#FAF7F0]">
+              <div key={type} className="flex items-center justify-between text-stone-700 p-1.5 rounded-md hover:bg-stone-50 transition-colors">
                 <div className="flex items-center gap-2">
                   <span
-                    className="w-2.5 h-2.5 rounded-full inline-block border border-[#121110]/30 shadow-xs"
+                    className="w-2.5 h-2.5 rounded-full inline-block border border-stone-300 shadow-2xs"
                     style={{ backgroundColor: token.color }}
                   />
-                  <span className="font-bold">{token.label}</span>
+                  <span className="font-medium text-stone-900">{token.label}</span>
                 </div>
-                <span className="text-[9px] text-text-muted uppercase font-mono px-1.5 py-0.5 rounded bg-[#FAF7F0] border border-[#121110]/20">
+                <span className="text-[9px] text-stone-500 uppercase font-mono px-1.5 py-0.5 rounded bg-stone-100 border border-stone-200/70">
                   {token.cytoscapeShape}
                 </span>
               </div>

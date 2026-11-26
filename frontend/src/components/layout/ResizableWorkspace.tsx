@@ -22,29 +22,29 @@ export const ResizableWorkspace: React.FC<ResizableWorkspaceProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`w-full h-full min-h-[550px] overflow-hidden rounded-2xl border-1.5 border-[#121110] bg-[#FAF7F0] shadow-[4px_4px_0px_#121110] ${className}`}>
+    <div className={`w-full h-full min-h-[550px] overflow-hidden rounded-xl border border-stone-200/90 bg-white shadow-xs ${className}`}>
       <Group orientation={orientation} className="h-full">
         {/* Primary / Left / Top Panel */}
         <Panel
           id="workspace-primary-panel"
           defaultSize={defaultLayout[0]}
           minSize={minLeftSize}
-          className="overflow-hidden flex flex-col bg-[#FAF7F0]"
+          className="overflow-hidden flex flex-col bg-white"
         >
           {leftPanel}
         </Panel>
 
-        {/* Tactile Separator / Drag Handle */}
+        {/* Separator / Drag Handle */}
         <Separator
-          className={`group relative flex items-center justify-center bg-[#E7E2D5] hover:bg-[#FF4A1C] transition-colors cursor-col-resize select-none z-20 ${
-            orientation === 'horizontal' ? 'w-3 h-full border-x border-[#121110]' : 'h-3 w-full border-y border-[#121110] cursor-row-resize'
+          className={`group relative flex items-center justify-center bg-stone-100 hover:bg-[#FF4A1C]/20 transition-colors cursor-col-resize select-none z-20 ${
+            orientation === 'horizontal' ? 'w-2 h-full border-x border-stone-200/80' : 'h-2 w-full border-y border-stone-200/80 cursor-row-resize'
           }`}
         >
-          <div className="w-4 h-7 rounded-md bg-[#FAF7F0] border border-[#121110] shadow-[1px_1px_0px_#121110] flex items-center justify-center group-hover:border-[#121110] group-hover:scale-110 transition-transform">
+          <div className="w-3.5 h-6 rounded bg-white border border-stone-300 shadow-2xs flex items-center justify-center group-hover:border-[#FF4A1C]/50 transition-colors">
             {orientation === 'horizontal' ? (
-              <GripVertical className="w-2.5 h-2.5 text-[#121110]" aria-hidden="true" />
+              <GripVertical className="w-2.5 h-2.5 text-stone-400 group-hover:text-[#FF4A1C]" aria-hidden="true" />
             ) : (
-              <GripHorizontal className="w-2.5 h-2.5 text-[#121110]" aria-hidden="true" />
+              <GripHorizontal className="w-2.5 h-2.5 text-stone-400 group-hover:text-[#FF4A1C]" aria-hidden="true" />
             )}
           </div>
         </Separator>
@@ -54,7 +54,7 @@ export const ResizableWorkspace: React.FC<ResizableWorkspaceProps> = ({
           id="workspace-secondary-panel"
           defaultSize={defaultLayout[1]}
           minSize={minRightSize}
-          className="overflow-hidden flex flex-col bg-[#FAF7F0]"
+          className="overflow-hidden flex flex-col bg-white"
         >
           {rightPanel}
         </Panel>

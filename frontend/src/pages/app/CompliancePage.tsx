@@ -92,23 +92,23 @@ export const CompliancePage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Header */}
-      <div className="pb-5 border-b-2 border-[#121110] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="pb-5 border-b border-stone-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <Scale className="w-4 h-4 text-[#FF4A1C]" />
-            <span className="font-mono text-[10px] text-[#FF4A1C] uppercase font-bold tracking-widest">
+            <Scale className="w-4 h-4 text-orange-600" />
+            <span className="font-mono text-[10px] text-orange-600 uppercase font-semibold tracking-widest">
               CHROMADB VECTOR EMBEDDINGS // STATUTORY POLICIES
             </span>
           </div>
-          <h1 className="font-display font-black text-3xl sm:text-4xl text-[#121110]">
+          <h1 className="font-sans font-bold text-2xl sm:text-3xl text-stone-900 tracking-tight">
             Regulatory Compliance &amp; Policy RAG
           </h1>
-          <p className="font-body text-xs sm:text-sm text-[#57534E] mt-1 font-medium">
+          <p className="font-body text-xs sm:text-sm text-stone-500 mt-1">
             Active AML/CFT compliance rules, ChromaDB semantic vector store index, and statutory citations
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <Badge variant="info" className="py-1 px-3">
             CHROMADB 384-DIM
           </Badge>
@@ -118,30 +118,30 @@ export const CompliancePage: React.FC = () => {
             onClick={() =>
               toast.info('Corpus Downloaded', 'Consolidated AML/CFT regulatory knowledge base exported.')
             }
-            className="font-mono text-xs gap-1.5 shadow-[2px_2px_0px_#121110]"
+            className="font-mono text-xs gap-1.5"
           >
-            <Download className="w-3.5 h-3.5 text-[#FF4A1C]" />
+            <Download className="w-3.5 h-3.5 text-stone-500" />
             <span>Export Corpus</span>
           </Button>
         </div>
       </div>
 
       {/* Search Bar */}
-      <div className="p-4 rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] shadow-[4px_4px_0px_#121110] flex items-center justify-between gap-3 font-mono text-xs">
+      <div className="p-3.5 rounded-xl bg-white border border-stone-200/90 shadow-xs flex items-center justify-between gap-3 font-mono text-xs">
         <div className="relative flex-1 flex items-center">
-          <Search className="w-4 h-4 text-[#FF4A1C] absolute left-3.5 pointer-events-none" />
+          <Search className="w-4 h-4 text-stone-400 absolute left-3.5 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search semantic policy index: e.g. 'structuring', 'asset hold', 'FATF 16'..."
-            className="w-full h-10 pl-10 pr-8 bg-white border-1.5 border-[#121110] rounded-xl text-xs font-mono text-[#121110] placeholder:text-text-muted/60 shadow-[2px_2px_0px_#121110] focus:outline-none focus:border-[#FF4A1C]"
+            className="w-full h-9 pl-10 pr-8 bg-stone-50 border border-stone-200 rounded-lg text-xs font-mono text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:border-stone-400 shadow-2xs"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 text-text-muted hover:text-text-main p-1"
+              className="absolute right-3 text-stone-400 hover:text-stone-700 p-0.5"
             >
               <X className="w-4 h-4" />
             </button>
@@ -150,38 +150,38 @@ export const CompliancePage: React.FC = () => {
       </div>
 
       {/* Policy List */}
-      <div className="rounded-2xl bg-[#FAF7F0] border-2 border-[#121110] shadow-[6px_6px_0px_#121110] overflow-hidden font-mono text-xs divide-y-1.5 divide-[#121110]/15">
-        <div className="p-4 bg-white border-b-2 border-[#121110] flex items-center justify-between font-mono text-xs font-bold text-[#121110] uppercase tracking-wider">
+      <div className="rounded-xl bg-white border border-stone-200/90 shadow-xs overflow-hidden font-mono text-xs divide-y divide-stone-100">
+        <div className="p-3.5 bg-stone-50/75 border-b border-stone-200 flex items-center justify-between font-mono text-xs font-semibold text-stone-600 uppercase tracking-wider">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-[#FF4A1C]" />
+            <BookOpen className="w-4 h-4 text-stone-500" />
             <span>Indexed Regulatory Policies ({filteredPolicies.length})</span>
           </div>
-          <span className="text-[11px] text-text-muted font-normal">VECTOR COSINE SIMILARITY</span>
+          <span className="text-[11px] text-stone-400 font-normal">VECTOR COSINE SIMILARITY</span>
         </div>
 
         {filteredPolicies.map((pol) => (
           <div
             key={pol.id}
-            className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white transition-colors"
+            className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-stone-50/60 transition-colors"
           >
             <div className="space-y-2 max-w-3xl">
               <div className="flex items-center gap-2.5">
-                <FileCheck className="w-4 h-4 text-[#FF4A1C] shrink-0" />
-                <span className="font-black text-[#FF4A1C] text-sm">{pol.id}</span>
+                <FileCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span className="font-bold text-orange-600 text-sm font-mono">{pol.id}</span>
                 <Badge variant="default" size="sm">
                   {pol.category}
                 </Badge>
-                <span className="text-[10px] text-text-muted font-bold">
+                <span className="text-[10px] text-stone-400 font-medium font-mono">
                   {(pol.similarity * 100).toFixed(1)}% base relevance
                 </span>
               </div>
-              <h3 className="font-display font-black text-base text-[#121110]">
+              <h3 className="font-sans font-bold text-base text-stone-900">
                 {pol.title}
               </h3>
-              <p className="text-[11px] text-text-muted italic border-l-2 border-[#FF4A1C] pl-3 py-0.5 bg-white rounded-r-lg">
+              <p className="text-[11px] text-stone-600 italic border-l-2 border-orange-500 pl-3 py-1 bg-stone-50 rounded-r-lg font-body">
                 &ldquo;{pol.excerpt}&rdquo;
               </p>
-              <span className="text-[10px] text-[#2A3CFF] font-bold block">
+              <span className="text-[10px] text-blue-600 font-medium block font-mono">
                 Statute: {pol.statute}
               </span>
             </div>
@@ -194,7 +194,7 @@ export const CompliancePage: React.FC = () => {
                 onClick={() => setSelectedCitation(pol)}
               >
                 <span>Inspect RAG Vector</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#FF4A1C]" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-stone-500" />
               </Button>
             </div>
           </div>
