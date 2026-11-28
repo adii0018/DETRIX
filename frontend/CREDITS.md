@@ -12,7 +12,7 @@ This document tracks all third-party fonts, 3D models, shaders, and open-source 
 - **License**: Fontshare Free Font License
 - **Usage**: Navigation links, buttons, uppercase labels, and interactive wordmarks.
 - **Axes**: Variable Weight (300 to 900).
-- **Terms**: Free for personal and commercial use on the web.
+- **Terms**: Free for personal and commercial use on the web...
 
 ### Bricolage Grotesque Variable (`@fontsource-variable/bricolage-grotesque`)
 - **Designer**: Mathieu Triay
