@@ -1,219 +1,125 @@
 import React from 'react';
-import { ScrambleText } from '@/components/typography/ScrambleText';
-import {
-  Network,
-  RefreshCw,
-  HelpCircle,
-  Layers,
-  CheckCircle2,
-  XCircle,
-} from 'lucide-react';
+import { motion } from 'motion/react';
+import { useReducedMotionStore } from '@/stores/useReducedMotionStore';
+import { Database, Fingerprint, RefreshCw, BrainCircuit } from 'lucide-react';
 
-const BEATS = [
+const FAILURE_MODES = [
   {
-    id: 'beat-01',
-    kicker: '01 / SILOED BLINDSPOTS',
+    number: '01',
     title: 'Fragmented Relational Tables',
-    description:
-      'Legacy fraud engines evaluate accounts in isolated rows. When transactions cross multi-hop entities, table scans choke and coordinated rings slip through undetected.',
-    icon: Layers,
-    badgeText: 'TABLE FAILURE',
-    stat: '94% of fraud rings cross >3 entities',
-    impact: 'Compounding Unidentified Exposure',
+    problem:
+      'Legacy RDBMS architectures scatter accounts, devices, and wire transfers across normalized tables. Multi-hop fraud detection triggers exponential JOIN timeouts.',
+    solution:
+      'DETRIX maps entities into native TigerGraph vertices and directed edges, traversing 4+ hops in milliseconds.',
+    icon: Database,
   },
   {
-    id: 'beat-02',
-    kicker: '02 / SYNTHETIC NETWORKS',
+    number: '02',
     title: 'Shared Entity Camouflage',
-    description:
-      'Coordinated syndicates share fingerprint hashes, rotating proxy subnets, and burner SIM cards across hundreds of dormant accounts to distribute chargeback risk.',
-    icon: Network,
-    badgeText: 'DEVICE & IP COLLUSION',
-    stat: 'Shared Device: DEV-f3a9 (14 accounts)',
-    impact: 'Sybil Ring Laundering Multiplier',
+    problem:
+      'Coordinated mule networks rotate beneficiary names while quietly reusing the same hardware MAC fingerprint, subnet proxy, or recovery phone.',
+    solution:
+      'Automated entity-resolution GSQL queries surface hidden hardware and identity overlap across disparate accounts.',
+    icon: Fingerprint,
   },
   {
-    id: 'beat-03',
-    kicker: '03 / CIRCULAR TOPOLOGY',
+    number: '03',
     title: 'A → B → C → A Velocity Loops',
-    description:
-      'Rapid circular capital dispersion evades standard velocity limits by bouncing funds through intermediary mule accounts within sub-second intervals before cashing out.',
+    problem:
+      'Synthetic layering rings split illicit funds across shell entities within minutes to evade static single-transaction threshold rules.',
+    solution:
+      'Temporal cycle detection isolates sub-hour circular flows and computes exact velocity concentration.',
     icon: RefreshCw,
-    badgeText: 'CRITICAL CYCLE PULSE',
-    stat: 'Cycle Depth: 4 hops • Velocity: 0.8s',
-    impact: 'Sub-Second Capital Evaporation',
   },
   {
-    id: 'beat-04',
-    kicker: '04 / AUDIT BREAKDOWN',
+    number: '04',
     title: 'The Black-Box Hallucination Trap',
-    description:
-      'Black-box neural nets and ungrounded LLMs produce confident yet unprovable conclusions. When regulators audit, fabricated reasoning triggers immediate compliance failures.',
-    icon: HelpCircle,
-    badgeText: 'COMPLIANCE RISK',
-    stat: 'Zero audit trail • Non-reproducible',
-    impact: 'Severe Regulatory Fine Exposure',
+    problem:
+      'Handing raw risk scoring to probabilistic LLMs produces unexplainable scores that fail regulatory audits and model-risk governance.',
+    solution:
+      'DETRIX separates orchestration from math: Python Noisy-OR computes every probability deterministically.',
+    icon: BrainCircuit,
   },
 ];
 
 export const ProblemSection: React.FC = () => {
+  const prefersReducedMotion = useReducedMotionStore((s) => s.prefersReducedMotion);
+
   return (
     <section
       id="intelligence"
-      aria-label="The Fraud Topology Problem"
-      className="relative py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10"
-      data-reveal="problem"
+      aria-label="Problem and Solution"
+      className="bg-[#FAFAF8] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-[#E4E4E7]"
     >
-      {/* Section Header */}
-      <div className="max-w-4xl mb-16 text-left">
-        <div className="flex items-center gap-2 mb-3">
-          <span className="w-2 h-2 rounded-full bg-[#FF4A1C]" />
-          <span className="text-xs font-mono text-[#FF4A1C] font-bold tracking-widest uppercase">
-            <ScrambleText text="// 01 / PROBLEM SPACE: THE TOPOLOGICAL REALITY" />
-          </span>
-        </div>
-        <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display uppercase tracking-tight text-[#121110] mb-6 leading-[0.92]">
-          Fraud is a Connected Graph. <br />
-          <span className="text-[#57534E]">Legacy Systems See Isolated Points.</span>
-        </h2>
-        <p className="text-base sm:text-xl text-[#57534E] leading-relaxed max-w-2xl font-normal">
-          Modern financial crime operates through distributed topologies. When fraudsters coordinate,
-          siloed relational tables and hallucinating neural black boxes leave institutions vulnerable to compounding losses.
-        </p>
-      </div>
-
-      {/* Interactive Visual Comparison: Relational vs Graph Architecture */}
-      <div className="mb-16 border-1.5 border-[#121110] bg-[#FAF7F0] shadow-[6px_6px_0px_#121110] p-6 lg:p-8">
-        <div className="flex flex-wrap items-center justify-between pb-5 border-b-1.5 border-[#121110] mb-6 gap-2">
-          <div>
-            <span className="text-xs font-mono text-[#FF4A1C] font-bold uppercase tracking-widest">
-              PARADIGM CONFRONTATION
+      <div className="max-w-[1320px] mx-auto space-y-14">
+        {/* Editorial Split Header */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+          <div className="lg:col-span-7 space-y-3">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4A1C] font-medium block">
+              01 / Problem &amp; Solution
             </span>
-            <h3 className="text-xl sm:text-2xl font-display uppercase text-[#121110] mt-1">
-              Relational SQL Blindness vs. DETRIX Graph Sentinel
-            </h3>
-          </div>
-          <div className="flex items-center gap-2 px-3 py-1 bg-[#E7E2D5] border border-[#121110]/30 font-mono text-xs text-[#121110] font-bold">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF4A1C]" />
-            <span>REAL-TIME ANALYSIS</span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Legacy Relational DB Failure */}
-          <div className="p-6 bg-[#F1EDE2] border-1.5 border-[#121110] shadow-[3px_3px_0px_#121110] flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono text-[#121110] font-black uppercase tracking-wider flex items-center gap-2">
-                  <XCircle className="w-4 h-4 text-[#FF4A1C]" />
-                  Legacy Relational SQL (RDBMS)
-                </span>
-                <span className="text-[10px] font-mono text-[#FAF7F0] bg-[#121110] px-2 py-0.5 font-bold uppercase">
-                  O(N^K) JOIN EXPLOSION
-                </span>
-              </div>
-              <p className="text-sm text-[#57534E] leading-relaxed mb-6 font-normal">
-                Evaluating a 4-hop circular laundering loop requires cascading self-joins across millions of rows.
-                Queries time out after 30+ seconds, leaving velocity rings invisible until post-settlement chargebacks arrive.
-              </p>
-            </div>
-            <div className="space-y-2.5 pt-4 border-t border-[#121110]/20 font-mono text-xs text-[#57534E]">
-              <div className="flex justify-between">
-                <span>Multi-hop ring visibility:</span>
-                <span className="text-[#FF4A1C] font-bold">Blind (&gt;2 hops)</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Latency under load:</span>
-                <span className="text-[#FF4A1C] font-bold">&gt;15,000ms</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Reasoning auditability:</span>
-                <span className="text-[#121110] font-bold">Heuristic rules</span>
-              </div>
-            </div>
-          </div>
-
-          {/* DETRIX Graph Native Sentinel */}
-          <div className="p-6 bg-[#FAF7F0] border-1.5 border-[#121110] shadow-[3px_3px_0px_#121110] flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono text-[#121110] font-black uppercase tracking-wider flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#2A3CFF]" />
-                  DETRIX Sentinel (TigerGraph Savanna)
-                </span>
-                <span className="text-[10px] font-mono text-[#FAF7F0] bg-[#2A3CFF] px-2 py-0.5 font-bold uppercase">
-                  SUB-40MS TRAVERSAL
-                </span>
-              </div>
-              <p className="text-sm text-[#57534E] leading-relaxed mb-6 font-normal">
-                Native graph indices traverse pointer-based vertices in microseconds. Coordinated rings, shared device fingerprints,
-                and circular mule routes are flagged in real time before funds ever clear.
-              </p>
-            </div>
-            <div className="space-y-2.5 pt-4 border-t border-[#121110]/20 font-mono text-xs text-[#57534E]">
-              <div className="flex justify-between">
-                <span>Multi-hop ring visibility:</span>
-                <span className="text-[#2A3CFF] font-bold">Up to 8 hops instant</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Latency under load:</span>
-                <span className="text-[#2A3CFF] font-bold">38ms (Deterministic)</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Reasoning auditability:</span>
-                <span className="text-[#121110] font-bold">SHA-256 Math Sealed</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 4 Story Beats Grid styled with Pratyakshya's Craft Bento Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 text-left">
-        {BEATS.map((beat) => {
-          const Icon = beat.icon;
-          return (
-            <div
-              key={beat.id}
-              data-cursor-text="INSPECT"
-              className="p-8 flex flex-col justify-between border-1.5 border-[#121110] bg-[#FAF7F0] shadow-[4px_4px_0px_#121110] hover:shadow-[6px_6px_0px_#FF4A1C] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all group"
+            <h2
+              className="font-sans font-semibold tracking-[-0.025em] text-[#18181B] leading-[1.08]"
+              style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}
             >
-              <div>
-                {/* Header & Badges */}
-                <div className="flex items-center justify-between gap-4 mb-6">
-                  <span className="text-xs font-mono text-[#57534E] font-bold tracking-wider">
-                    {beat.kicker}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#121110]/30 bg-[#E7E2D5] text-[#121110] font-mono text-[10px] font-bold uppercase">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF4A1C]" />
-                    {beat.badgeText}
-                  </span>
-                </div>
+              Fraud is a connected{' '}
+              <span className="italic font-normal" style={{ fontFamily: 'var(--font-serif)' }}>
+                graph.
+              </span>{' '}
+              Legacy rules see isolated rows.
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-base text-[#71717A] leading-relaxed">
+              Point-in-time SQL checks cannot detect coordinated syndicates operating across shared devices and rapid multi-hop transfers. DETRIX replaces brittle thresholds with topology-first forensics.
+            </p>
+          </div>
+        </div>
 
-                {/* Icon & Title */}
-                <div className="flex items-center gap-3.5 mb-4">
-                  <div className="p-3 bg-[#F1EDE2] border-1.5 border-[#121110] text-[#121110] group-hover:bg-[#FF4A1C] group-hover:text-white transition-colors">
-                    <Icon className="w-6 h-6" aria-hidden="true" />
+        {/* 4 Failure Modes -> Solutions Editorial Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {FAILURE_MODES.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.article
+                key={item.number}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="p-7 rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] hover:border-zinc-300 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between gap-6"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] flex items-center justify-center text-[#18181B]">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <span className="font-mono text-xs text-[#71717A] font-medium">
+                      {item.number}
+                    </span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-display uppercase text-[#121110] tracking-tight">
-                    {beat.title}
+
+                  <h3 className="font-sans font-semibold text-xl sm:text-2xl text-[#18181B] tracking-tight">
+                    {item.title}
                   </h3>
+
+                  <p className="text-sm sm:text-base text-[#71717A] leading-relaxed">
+                    {item.problem}
+                  </p>
                 </div>
 
-                {/* Description */}
-                <p className="text-sm sm:text-base text-[#57534E] leading-relaxed mb-6 font-normal">
-                  {beat.description}
-                </p>
-              </div>
-
-              {/* Forensic Footer */}
-              <div className="pt-6 border-t-1.5 border-[#121110] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs font-mono">
-                <span className="text-[#FF4A1C] font-bold">{beat.stat}</span>
-                <span className="text-[#57534E] font-medium">{beat.impact}</span>
-              </div>
-            </div>
-          );
-        })}
+                <div className="pt-4 border-t border-[#E4E4E7]">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#FF4A1C] font-semibold block mb-1">
+                    DETRIX Resolution
+                  </span>
+                  <p className="text-sm text-[#18181B] font-medium leading-relaxed">
+                    {item.solution}
+                  </p>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
