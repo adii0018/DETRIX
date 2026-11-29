@@ -23,12 +23,10 @@ services:
         generateValue: true
       - key: CORS_ORIGINS
         value: https://detrix.vercel.app,http://localhost:5173
-      - key: MONGODB_URL
-        sync: false
+      - key: MONGODB_TIMEOUT_MS
+        value: "500"
       - key: MONGODB_DB_NAME
         value: detrix
-      - key: ANTHROPIC_API_KEY
-        sync: false
       - key: TIGERGRAPH_HOST
         value: http://localhost
       - key: TIGERGRAPH_REST_PORT
