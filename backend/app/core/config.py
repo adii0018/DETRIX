@@ -60,6 +60,22 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = Field(default="HS256", description="JWT algorithm")
     ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=60, description="Access token lifetime in minutes")
     REFRESH_TOKEN_EXPIRE_DAYS: int = Field(default=7, description="Refresh token lifetime in days")
+    COOKIE_SAMESITE: str = Field(
+        default="lax",
+        description="Cookie SameSite policy ('lax' for same-origin/dev, 'none' for cross-origin Vercel->Render)",
+    )
+
+    @property
+    def effective_cookie_samesite(self) -> str:
+        """Use 'none' in production for cross-origin Vercel->Render cookies unless overridden."""
+        if self.ENV == "production" and self.COOKIE_SAMESITE == "lax":
+            return "none"
+        return self.COOKIE_SAMESITE
+
+    @property
+    def effective_cookie_secure(self) -> bool:
+        """Cookies with SameSite=None or production mode must be marked Secure."""
+        return self.ENV == "production" or not self.DEBUG or self.effective_cookie_samesite == "none"
 
     # LLM & RAG
     LLM_PROVIDER: str = Field(default="anthropic", description="LLM provider: anthropic, openai, gemini")

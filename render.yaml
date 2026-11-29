@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: detrix-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health/live
+    envVars:
+      - key: ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DEMO_MODE
+        value: "true"
+      - key: API_PREFIX
+        value: /api/v1
+      - key: WORKERS
+        value: "1"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://detrix.vercel.app,http://localhost:5173
+      - key: MONGODB_URL
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: detrix
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TIGERGRAPH_HOST
+        value: http://localhost
+      - key: TIGERGRAPH_REST_PORT
+        value: "9000"
+      - key: TIGERGRAPH_GRAPH_NAME
+        value: FraudNet

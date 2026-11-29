@@ -164,16 +164,16 @@ async def login(
         key="access_token",
         value=access_token,
         httponly=True,
-        secure=not settings.DEBUG,
-        samesite="lax",
+        secure=settings.effective_cookie_secure,
+        samesite=settings.effective_cookie_samesite,
         max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
     )
     response.set_cookie(
         key="refresh_token",
         value=refresh_token,
         httponly=True,
-        secure=not settings.DEBUG,
-        samesite="lax",
+        secure=settings.effective_cookie_secure,
+        samesite=settings.effective_cookie_samesite,
         max_age=settings.REFRESH_TOKEN_EXPIRE_DAYS * 86400,
     )
 
@@ -199,8 +199,17 @@ async def login(
 @router.post("/logout", summary="User Logout")
 async def logout(response: Response) -> dict:
     """Clear session authentication cookies."""
-    response.delete_cookie("access_token")
-    response.delete_cookie("refresh_token")
+    settings = get_settings()
+    response.delete_cookie(
+        "access_token",
+        secure=settings.effective_cookie_secure,
+        samesite=settings.effective_cookie_samesite,
+    )
+    response.delete_cookie(
+        "refresh_token",
+        secure=settings.effective_cookie_secure,
+        samesite=settings.effective_cookie_samesite,
+    )
     return {"message": "Logged out successfully"}
 
 
@@ -235,8 +244,8 @@ async def refresh_token_endpoint(
         key="access_token",
         value=new_access_token,
         httponly=True,
-        secure=not settings.DEBUG,
-        samesite="lax",
+        secure=settings.effective_cookie_secure,
+        samesite=settings.effective_cookie_samesite,
         max_age=settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
     )
 
