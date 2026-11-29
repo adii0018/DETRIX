@@ -149,7 +149,7 @@ export const PublicLayout: React.FC = () => {
             type="button"
             className="sm:hidden p-2 rounded-lg border border-[#E4E4E7] bg-white text-[#18181B] hover:bg-[#F4F4F5] transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label="Toggle mobile navigation menu"
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -158,7 +158,10 @@ export const PublicLayout: React.FC = () => {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="sm:hidden bg-[#FFFFFF] border-b border-[#E4E4E7] px-4 py-5 space-y-4 shadow-lg">
+          <div
+            aria-label="Mobile Navigation Menu"
+            className="sm:hidden bg-[#FFFFFF] border-b border-[#E4E4E7] px-4 py-5 space-y-4 shadow-lg"
+          >
             <div className="flex flex-col space-y-2.5 text-sm font-medium text-[#18181B]">
               {siteConfig.navigation.map((item) => (
                 <Link
