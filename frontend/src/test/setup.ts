@@ -28,6 +28,16 @@ if (typeof window !== 'undefined') {
   window.ResizeObserver = ResizeObserverMock as any;
   globalThis.ResizeObserver = ResizeObserverMock as any;
 
+  // Polyfill IntersectionObserver for JSDOM (required by motion/react whileInView)
+  class IntersectionObserverMock {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() { return []; }
+  }
+  window.IntersectionObserver = IntersectionObserverMock as any;
+  globalThis.IntersectionObserver = IntersectionObserverMock as any;
+
   // Polyfill HTMLCanvasElement.prototype.getContext for Cytoscape.js in JSDOM
   if (typeof HTMLCanvasElement !== 'undefined') {
     (HTMLCanvasElement.prototype as any).getContext = function (type: string) {
