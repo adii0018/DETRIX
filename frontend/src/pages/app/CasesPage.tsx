@@ -50,25 +50,28 @@ export const CasesPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-200/90">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E4E4E7]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <FolderGit2 className="w-4 h-4 text-orange-600" />
-            <span className="font-mono text-[10px] text-orange-600 uppercase font-semibold tracking-widest">
+            <FolderGit2 className="w-4 h-4 text-[#FF4A1C]" />
+            <span className="font-mono text-[10px] text-[#FF4A1C] uppercase font-semibold tracking-widest">
               SUPERVISED TRIAGE QUEUE // RULE 1 &amp; 5
             </span>
           </div>
-          <h1 className="font-sans font-bold text-2xl sm:text-3xl text-stone-900 tracking-tight">
-            Investigation Case Queue
+          <h1 className="font-sans font-semibold text-2xl sm:text-3xl text-[#18181B] tracking-tight">
+            Investigation Case{' '}
+            <span className="italic font-normal" style={{ fontFamily: 'var(--font-serif)' }}>
+              Queue
+            </span>
           </h1>
-          <p className="font-body text-xs sm:text-sm text-stone-500 mt-1">
+          <p className="font-body text-xs sm:text-sm text-[#71717A] mt-1">
             Active fraud dockets, deterministic Bayesian confidence assessments, and pending human decisions
           </p>
         </div>
 
         <div className="flex items-center gap-2.5">
           <Badge variant="synthetic">SYNTHETIC DATA</Badge>
-          <div className="px-3 py-1 rounded-lg bg-stone-50 border border-stone-200 font-mono text-xs font-semibold text-stone-700 shadow-2xs">
+          <div className="px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#E4E4E7] font-mono text-xs font-medium text-[#18181B]">
             {filteredCases.length} OF {cases.length} DOCKETS
           </div>
         </div>
