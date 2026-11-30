@@ -69,31 +69,34 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-8">
       {/* Top Banner & Quick Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone-200/90">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E4E4E7]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 rounded-full bg-orange-600 animate-pulse" />
-            <span className="font-mono text-[10px] text-orange-600 uppercase font-semibold tracking-widest">
+            <span className="w-2 h-2 rounded-full bg-[#FF4A1C] animate-pulse" />
+            <span className="font-mono text-[10px] text-[#FF4A1C] uppercase font-semibold tracking-widest">
               MISSION CONTROL // TIGERGRAPH SAVANNA V4.1
             </span>
           </div>
-          <h1 className="font-sans font-bold text-2xl sm:text-3xl text-stone-900 tracking-tight">
-            Forensic Operations Center
+          <h1 className="font-sans font-semibold text-2xl sm:text-3xl text-[#18181B] tracking-tight">
+            Forensic Operations{' '}
+            <span className="italic font-normal" style={{ fontFamily: 'var(--font-serif)' }}>
+              Center
+            </span>
           </h1>
-          <p className="font-body text-xs sm:text-sm text-stone-500 mt-1">
+          <p className="font-body text-xs sm:text-sm text-[#71717A] mt-1">
             Real-time topology intelligence, Bayesian Noisy-OR triage, and supervised asset protection
           </p>
         </div>
 
         <div className="flex items-center gap-2.5">
           <Link to="/app/cases">
-            <Button variant="secondary" size="sm" className="gap-2">
-              <FolderGit2 className="w-4 h-4 text-stone-600" />
+            <Button variant="secondary" size="sm" className="gap-2 rounded-full border-[#E4E4E7]">
+              <FolderGit2 className="w-4 h-4 text-[#71717A]" />
               <span>Case Queue</span>
             </Button>
           </Link>
           <Link to="/app/investigation/CASE-84920">
-            <Button variant="primary" size="sm" className="gap-2">
+            <Button variant="primary" size="sm" className="gap-2 rounded-full">
               <Network className="w-4 h-4" />
               <span>Launch Graph Investigation</span>
             </Button>
