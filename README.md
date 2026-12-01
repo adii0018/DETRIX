@@ -1,336 +1,186 @@
-# DETRIX - Agentic Fraud-Investigation Platform Backend
+<h1 align="center">DETRIX</h1>
 
-DETRIX is an enterprise-grade agentic fraud-investigation platform. Given an alert ID, account ID, transaction ID, or natural language query, an autonomous LangGraph agent plans multi-hop graph queries, executes them on TigerGraph, evaluates risk using a deterministic Bayesian Noisy-OR engine in pure Python, retrieves regulatory policy citations from ChromaDB, and recommends a defensible next-best-action for human analyst review, override, and authorized asset freeze.
+<p align="center"><strong>Follow connected activity. Understand the evidence. Keep decisions human.</strong></p>
 
-Every investigation step and analyst decision is permanently audited in an append-only, cryptographically hash-chained log..
+<p align="center">
+  An evidence-led financial crime investigation workspace for analysts.
+</p>
 
----
+<p align="center">
+  <a href="https://detrix-ai.vercel.app/"><img src="https://img.shields.io/website?url=https%3A%2F%2Fdetrix-ai.vercel.app&label=live%20demo&style=for-the-badge&logo=vercel" alt="Live demo status"></a>
+  <a href="https://github.com/adii0018/DETRIX/stargazers"><img src="https://img.shields.io/github/stars/adii0018/DETRIX?style=for-the-badge&logo=github&label=stars" alt="GitHub stars"></a>
+  <a href="https://github.com/adii0018/DETRIX/network/members"><img src="https://img.shields.io/github/forks/adii0018/DETRIX?style=for-the-badge&logo=github&label=forks" alt="GitHub forks"></a>
+  <a href="https://github.com/adii0018/DETRIX/commits/main"><img src="https://img.shields.io/github/last-commit/adii0018/DETRIX?style=for-the-badge&logo=git&label=updated" alt="Latest commit"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/adii0018/DETRIX?style=for-the-badge&label=license" alt="MIT license"></a>
+</p>
 
-## 1. Non-Negotiable Engineering Rules
+<p align="center">
+  <a href="https://detrix-ai.vercel.app/"><img src="readme-banner.svg" alt="DETRIX — Investigate. Connect. Prevent." width="100%"></a>
+</p>
 
-| Rule | Description | Implementation Details |
-|---|---|---|
-| **Rule 1** | **LLM Plans, Python Computes** | The LLM plans queries and articulates findings; pure Python Bayesian Noisy-OR computes risk confidence. Score calculation by LLM is strictly prohibited. |
-| **Rule 2** | **Full Provenance & Zero Fabrication** | Every evidence item traces directly to real GSQL query executions (`query_name`, `params`, `timestamp`, `result_ref`). |
-| **Rule 3** | **Fail-Safe Connectivity** | TigerGraph outages trigger HTTP 503 errors. In `DEMO_MODE=true`, synthetic fixtures are explicitly labeled with `"synthetic": true`. |
-| **Rule 4** | **Authoritative Authorization** | Backend is the single source of truth for authorization. Every protected route enforces role and permissions via FastAPI dependencies. |
-| **Rule 5** | **Non-Autonomous Escalation** | Recommendations never execute actions. Asset freeze and formal escalation mandate verified human authorization and confirmation payloads. |
-| **Rule 6** | **Streaming User-Facing Summaries** | Raw LLM chain-of-thought is never exposed to the client; concise, structured SSE summaries are streamed. |
-| **Rule 7** | **Least Privilege Onboarding** | Public self-registration (`/auth/register`) strictly assigns `FRAUD_ANALYST_L1`. Elevated roles require administrative grants. |
-| **Rule 8** | **Type Safety & Observability** | Pydantic v2 validation everywhere, full Python type hints, async I/O, structured JSON logging, and correlation Request-IDs. |
-| **Rule 9** | **Tamper-Evident Audit Trail** | Cryptographic SHA-256 hash chaining (`seq`, `prev_hash`, `entry_hash`). No update or delete endpoints exist. |
+<p align="center">
+  <a href="https://detrix-ai.vercel.app/">Open the live preview ↗</a>
+  &nbsp;·&nbsp;
+  <a href="#quick-start">Run locally</a>
+  &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a>
+</p>
 
----
+> **Preview data:** The included Render configuration uses `DEMO_MODE=true`. In this mode, unavailable graph or database services use clearly marked synthetic data.
 
-## 2. Tech Stack
+## What is DETRIX?
 
-- **Runtime & Web**: Python 3.11+, FastAPI, Pydantic v2, Uvicorn (ASGI)
-- **Graph Database**: TigerGraph (Savanna / TG Cloud) via `pyTigerGraph` + parameterized GSQL queries
-- **Document & State Store**: MongoDB Atlas via `Motor` (asyncio)
-- **Deterministic Risk Engine**: Pure Python Bayesian Noisy-OR algorithm
-- **Agent Orchestrator**: LangGraph `StateGraph` workflow with tool-calling whitelist and depth limits
-- **Policy RAG**: ChromaDB vector database embedding regulatory AML/KYC policies
-- **Real-Time Streaming**: Server-Sent Events via `sse-starlette` with `Last-Event-ID` resumption and heartbeats
-- **Reporting**: ReportLab PDF dossier generation with chain-of-evidence formatting and synthetic watermark
-- **Security**: Argon2/Bcrypt password hashing, JWT access/refresh tokens in secure `httpOnly` cookies & Authorization headers
-- **Synthetic Data**: Faker-backed fraud topology generator (mules, rings, cycles, shared devices)
-- **Testing**: `pytest`, `pytest-asyncio`, `httpx` (100% test pass rate across 51+ test suites)
+DETRIX turns an alert, account, transaction, or analyst query into a traceable investigation. It connects related financial activity, scores evidence with a deterministic Bayesian engine, surfaces policy citations, and records the analyst's decision.
 
----
+Sensitive actions stay with authorized people. DETRIX can recommend a next step; it does not freeze an account on its own.
 
-## 3. Architecture & Investigation Flow
+## What analysts can do
 
-```
-                           +------------------------+
-                           |  Analyst / Trigger     |
-                           +-----------+------------+
-                                       |
-                                       v
-                           +------------------------+
-                           | POST /investigations   |
-                           +-----------+------------+
-                                       |
-                                       v
-                           +------------------------+
-                           |    LangGraph Agent     |
-                           |  - parse_trigger       |
-                           |  - plan (LLM tool-call)|
-                           |  - execute_tool (GSQL) |
-                           +-----------+------------+
-                                       |
-                     +-----------------+-----------------+
-                     |                                   |
-                     v                                   v
-          +--------------------+               +--------------------+
-          | TigerGraph Savanna |               | Python Bayesian    |
-          |  - shared_entities |               | Noisy-OR Engine    |
-          |  - detect_cycles   |               | (Rule 1: Pure Py)  |
-          |  - detect_mules    |               +---------+----------+
-          |  - detect_rings    |                         |
-          +----------+---------+                         v
-                     |                         +--------------------+
-                     +------------------------>| Policy RAG         |
-                                               | (ChromaDB AML/KYC) |
-                                               +---------+----------+
-                                                         |
-                                                         v
-                                               +--------------------+
-                                               | Decision Engine    |
-                                               | (FREEZE / HOLD /   |
-                                               |  CLEAR / ABSTAIN)  |
-                                               +---------+----------+
-                                                         |
-                                                         v
-                                               +--------------------+
-                                               | Human-in-the-Loop  |
-                                               | (Approve/Override/ |
-                                               |  Execute Freeze)   |
-                                               +---------+----------+
-                                                         |
-                                                         v
-                                               +--------------------+
-                                               | SHA-256 Hash-Chain |
-                                               | Audit Trail Log    |
-                                               +--------------------+
+| Capability | What it provides |
+| --- | --- |
+| **Investigate connections** | Follow relationships between accounts, transactions, devices, IPs, and phone numbers. |
+| **Review risk evidence** | See the signals behind a deterministic Noisy-OR risk score. |
+| **Check policy guidance** | Retrieve relevant AML/KYC guidance with source citations. |
+| **Make governed decisions** | Assign, approve, reject, override, or escalate cases with role checks. |
+| **Keep an audit trail** | Record decisions in an append-only, SHA-256 hash-chained log. |
+| **Stream investigation progress** | Follow concise SSE updates without exposing internal chain-of-thought. |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Alert or analyst query] --> B[LangGraph planner]
+    B --> C[Whitelisted GSQL tools]
+    C --> D[(TigerGraph)]
+    C --> E[Verified evidence]
+    E --> F[Python Bayesian Noisy-OR]
+    F --> G[Policy retrieval and citations]
+    G --> H[Human review]
+    H --> I[Hash-chained audit log]
 ```
 
----
+## Engineering guardrails
 
-## 4. Directory Structure
+- **Python computes risk.** The LLM can plan and explain; it never calculates confidence scores.
+- **Evidence keeps provenance.** Findings trace back to named graph queries and their parameters. Demo fixtures are labeled synthetic.
+- **People authorize sensitive actions.** Freeze and escalation actions require the correct role and explicit confirmation.
+- **Registration stays least-privileged.** Public sign-up can create only `FRAUD_ANALYST_L1` accounts.
+- **The audit trail is tamper-evident.** Entries link to the previous SHA-256 hash; the API has no audit update or delete route.
 
-```
-DETRIX/
-├── backend/
-│   ├── .env.example                  # Environment configuration template
-│   ├── requirements.txt              # Production Python dependencies
-│   └── app/
-│       ├── main.py                   # Application entrypoint, CORS, correlation middleware
-│       ├── core/
-│       │   ├── config.py             # Pydantic Settings (v2) configuration
-│       │   ├── security.py           # Bcrypt hashing, JWT tokens, RBAC permission matrix
-│       │   ├── deps.py               # Authentication & permission gate dependencies
-│       │   └── logging.py            # Structured JSON logger
-│       ├── api/
-│       │   ├── routes_health.py      # Liveness, readiness, and multi-service diagnostics
-│       │   ├── routes_auth.py        # Registration, login, logout, refresh, password reset
-│       │   ├── routes_cases.py       # Case listing, detail, assign, approve, override, freeze
-│       │   ├── routes_investigate.py # Investigation launch, SSE stream, result, Cytoscape graph
-│       │   ├── routes_alerts.py      # Pending fraud alerts triage queue
-│       │   ├── routes_reports.py     # Audit-grade PDF dossier generation
-│       │   ├── routes_dashboard.py   # Authoritative real-time MongoDB analytics & KPIs
-│       │   └── routes_admin.py       # User management, hash-chain verify, weight tuner
-│       ├── agent/
-│       │   ├── state.py              # InvestigationState Pydantic model
-│       │   ├── tools.py              # Parameterized GSQL wrappers with depth & iteration caps
-│       │   ├── prompts.py            # Provider-agnostic LLM interface & system instructions
-│       │   ├── nodes.py              # State graph execution nodes (parse, plan, tool, belief)
-│       │   └── graph.py              # LangGraph compilation & workflow runner
-│       ├── engine/
-│       │   ├── noisy_or.py           # Pure Python Bayesian Noisy-OR algorithm
-│       │   ├── evidence.py           # GSQL pattern to evidence item mapper & signal conflict
-│       │   ├── decision.py           # Deterministic policy & threshold action mapper
-│       │   ├── policy_rag.py         # ChromaDB regulatory policy retriever
-│       │   └── weight_tuner.py       # Bounded, versioned evidence weight governance
-│       ├── db/
-│       │   ├── mongo_client.py       # Async Motor client & connection lifecycle
-│       │   └── tigergraph_client.py  # pyTigerGraph client, token refresh & normalizer
-│       ├── schemas/
-│       │   ├── auth_schema.py        # Authentication & registration schemas
-│       │   ├── case_schema.py        # Case, HITL decision, and freeze schemas
-│       │   ├── events.py             # Versioned 1.0 SSE investigation event contract
-│       │   ├── graph_schema.py       # Normalized Cytoscape-ready graph schema
-│       │   └── health_schema.py      # Diagnostic schemas
-│       └── services/
-│           ├── audit.py              # Append-only SHA-256 hash-chained audit service
-│           ├── events_bus.py         # In-memory pub/sub SSE event broker with replay
-│           └── report_pdf.py         # ReportLab forensic PDF case dossier generator
-├── gsql/
-│   ├── schema.gsql                   # Vertices (Account, Txn, Device, IP, Phone) & edges
-│   ├── detect_shared_entities.gsql   # Multi-hop entity sharing GSQL query
-│   ├── detect_cycles.gsql            # Circular flow detection (A->B->C->A)
-│   ├── detect_mules.gsql             # Velocity fan-in & fan-out mule detection
-│   ├── detect_rings.gsql             # Collusion community / fraud ring detection
-│   └── neighborhood.gsql             # Local subgraph extractor for Cytoscape visualization
-├── scripts/
-│   ├── seed_data.py                  # Synthetic fraud dataset generator
-│   ├── init_rag.py                   # Compliance policy ingestion into ChromaDB
-│   └── create_admin.py               # Administrative OPS_MANAGER provisioning
-├── tests/
-│   ├── conftest.py                   # Async client fixtures & test isolation
-│   ├── test_noisy_or.py              # Pure Bayesian formula unit tests
-│   ├── test_evidence.py              # GSQL mapper, missing-info, conflicting-signals tests
-│   ├── test_decision.py              # Deterministic threshold mapping tests
-│   ├── test_policy_rag.py            # ChromaDB retrieval & fallback tests
-│   ├── test_weight_tuner.py          # Bounded weight tuner governance tests
-│   ├── test_agent_pipeline.py        # LangGraph workflow integration tests
-│   ├── test_events_and_sse.py        # SSE event contract & sequence tests
-│   ├── test_auth_rbac.py             # Auth lifecycle & Rule 4 RBAC matrix tests
-│   ├── test_cases_and_hitl.py        # Case transitions, L2 override & freeze tests
-│   ├── test_audit_chain.py           # SHA-256 hash chaining & tamper detection tests
-│   ├── test_reports_pdf.py           # PDF compilation & watermark tests
-│   ├── test_dashboard_and_alerts.py  # KPI metrics & pending alert tests
-│   ├── test_seed_data.py             # Synthetic generator tests
-│   ├── test_tigergraph_client.py     # TigerGraph connection & normalizer tests
-│   ├── test_health.py                # System health probes tests
-│   └── test_integration_e2e.py      # Full forensic lifecycle E2E integration test
-├── Dockerfile                        # Multi-stage production container
-├── docker-compose.yml                # Local dev orchestrator (FastAPI + MongoDB)
-├── Makefile                          # Developer automation targets
-└── README.md                         # Authoritative documentation
+## Tech stack
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, Tailwind CSS, Cytoscape.js |
+| API | Python 3.11+, FastAPI, Pydantic v2, Uvicorn |
+| Agent workflow | LangGraph with a whitelisted tool set |
+| Graph data | TigerGraph and parameterized GSQL queries |
+| State and policy | MongoDB Atlas, ChromaDB |
+| Risk and audit | Python Bayesian Noisy-OR, SHA-256 hash chain |
+| Delivery | Vercel frontend, Render Docker service |
+
+## Quick start
+
+### 1. Configure the backend
+
+```bash
+git clone https://github.com/adii0018/DETRIX.git
+cd DETRIX
+cp backend/.env.example backend/.env
+python -m pip install -r backend/requirements.txt
 ```
 
----
+On Windows PowerShell, copy the template with:
 
-## 5. Quickstart Guide
+```powershell
+Copy-Item backend/.env.example backend/.env
+```
 
-### Option A: Running Locally with Virtualenv
+Start the API from the `backend` folder:
 
-1. **Clone and enter repository**:
-   ```bash
-   cd DETRIX
-   ```
+```bash
+cd backend
+python -m uvicorn app.main:app --reload
+```
 
-2. **Configure environment**:
-   ```bash
-   cp backend/.env.example backend/.env
-   ```
+### 2. Start the frontend
 
-3. **Install dependencies**:
-   ```bash
-   pip install -r backend/requirements.txt
-   ```
+In a second terminal:
 
-4. **Initialize RAG vector database & seed data**:
-   ```bash
-   python scripts/init_rag.py
-   python scripts/seed_data.py
-   python scripts/create_admin.py
-   ```
+```bash
+cd frontend
+npm ci
+npm run dev
+```
 
-5. **Start backend API server**:
-   ```bash
-   cd backend
-   uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-   ```
+Open `http://localhost:5173`. The Vite dev server proxies `/api` requests to the API at `http://localhost:8000`.
 
-6. **Access Interactive OpenAPI Docs**:
-   Navigate to [http://localhost:8000/api/v1/docs](http://localhost:8000/api/v1/docs).
+### Docker Compose
 
----
+From the repository root, run `docker compose up --build` to start the containerized API and its local services.
 
-### Option B: Running with Docker Compose
+## Deployments
 
-1. **Start all services**:
-   ```bash
-   docker compose up -d --build
-   ```
-
-2. **Check container status**:
-   ```bash
-   docker compose ps
-   ```
-
-3. **Run database initialization in container**:
-   ```bash
-   docker compose exec api python /app/scripts/init_rag.py
-   docker compose exec api python /app/scripts/create_admin.py
-   ```
-
----
-
-## 6. Deploying the Frontend to Vercel and the API to Render
-
-The repository includes `frontend/vercel.json` for the Vite single-page app and a root `render.yaml` Blueprint for the FastAPI Docker service.
+| App | Platform | URL |
+| --- | --- | --- |
+| DETRIX web app | Vercel | [detrix-ai.vercel.app](https://detrix-ai.vercel.app/) |
+| DETRIX API | Render | Use the service URL shown in the Render dashboard. |
 
 ### Vercel frontend
 
-1. Import the repository into Vercel and set **Root Directory** to `frontend`.
-2. Keep the Vite build settings: `npm run build` with output directory `dist`.
-3. Add these Project Environment Variables for Production:
-   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api/v1`
-   - `VITE_USE_MOCKS=false`
-4. Redeploy after setting the variables. Vite embeds them at build time.
+- Root directory: `frontend`
+- Framework: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variables: `VITE_API_BASE_URL=https://<render-service>.onrender.com/api/v1` and `VITE_USE_MOCKS=false`
+
+The SPA rewrite and security headers are configured in `frontend/vercel.json`.
 
 ### Render backend
 
-1. Create a Render Blueprint from the repository root; Render will read `render.yaml` and build the root `Dockerfile`.
-2. Set `CORS_ORIGINS` to the exact Vercel production origin, plus local origins if needed. Use origins only (scheme and host, no path); the Blueprint defaults to `https://detrix.vercel.app` and local Vite ports `5173` and `5174`.
-3. For live data, configure `MONGODB_URL`, `TIGERGRAPH_HOST`, and the TigerGraph credentials/token in the Render service environment. Keep `DEMO_MODE=true` only when you intend to use the synthetic/demo behavior.
-4. Copy the Render service URL into Vercel's `VITE_API_BASE_URL`, then redeploy the frontend.
+The root `render.yaml` describes the Docker web service, its `/health/live` check, and demo environment. Set `CORS_ORIGINS` to the exact Vercel origin, without a trailing slash or path. For live data, configure the MongoDB and TigerGraph connection values and set `DEMO_MODE=false` only after those services are ready.
 
-The API health check is available at `/health/live`. Production cookies are marked `Secure` and use `SameSite=None` for the Vercel-to-Render API requests.
+## Risk scoring
 
----
+DETRIX computes risk in Python using Bayesian Noisy-OR. The LLM never calculates the score.
 
-## 7. Deterministic Bayesian Engine Formula
+$$P(\text{fraud} \mid E) = 1 - (1 - p_0) \prod_{i=1}^{n}(1 - w_i e_i)$$
 
-Adhering to **Non-negotiable Rule 1**, the confidence score is computed deterministically in pure Python using the Bayesian Noisy-OR formulation:
+- `p₀`: prior probability (default `0.05`)
+- `eᵢ`: presence of a verified evidence item (`0` or `1`)
+- `wᵢ`: governed evidence weight (`0` to `1`)
 
-$$P(\text{fraud} \mid E) = 1 - (1 - p_0) \prod_{i=1}^n (1 - w_i \cdot e_i)$$
+Default weights: `circular_flow` 0.55, `mule_fan_pattern` 0.50, `shared_device` 0.45, `ring_membership` 0.40, `shared_ip` 0.30, `shared_phone` 0.25.
 
-Where:
-- $p_0$: Configurable prior probability of fraud (default: `0.05`).
-- $e_i \in \{0, 1\}$: Binary presence indicator of evidence item $i$ returned by a verified GSQL query.
-- $w_i \in [0, 1]$: Configurable weight assigned to evidence type $i$.
+## Roles and permissions
 
-### Marginal Contribution
-For full transparency, the engine calculates the exact marginal contribution of each evidence item:
+| Permission | Analyst L1 | Investigator L2 | Ops manager |
+| --- | :---: | :---: | :---: |
+| Read cases | ✓ | ✓ | ✓ |
+| Approve or reject | ✓ | ✓ | ✓ |
+| Assign or override cases | — | ✓ | ✓ |
+| Execute a freeze | — | — | ✓ |
+| Edit weights or manage users | — | — | ✓ |
+| Read global audit logs | — | — | ✓ |
 
-$$\Delta P_i = P(\text{fraud} \mid E) - P(\text{fraud} \mid E \setminus \{e_i\})$$
+## Audit integrity
 
-### Default Evidence Weights
-- `circular_flow`: `0.55`
-- `mule_fan_pattern`: `0.50`
-- `shared_device`: `0.45`
-- `ring_membership`: `0.40`
-- `shared_ip`: `0.30`
-- `shared_phone`: `0.25`
+Each audit entry hashes its sequence, actor, case, action, timestamp, previous hash, resulting state, and comment. The verification endpoint is `GET /api/v1/admin/audit/verify`.
 
----
+## Tests
 
-## 8. Role-Based Access Control (RBAC) Matrix
-
-Permissions are enforced on every endpoint via FastAPI dependencies (`require_permission`):
-
-| Permission | FRAUD_ANALYST_L1 | SENIOR_INVESTIGATOR_L2 | OPS_MANAGER |
-|---|:---:|:---:|:---:|
-| `case:read` | Yes | Yes | Yes |
-| `case:assign` | No | Yes | Yes |
-| `case:approve` | Yes | Yes | Yes |
-| `case:reject` | Yes | Yes | Yes |
-| `case:override` | No | Yes | Yes |
-| `freeze:execute` | No | No | Yes |
-| `sar:prepare` | No | Yes | Yes |
-| `weights:edit` | No | No | Yes |
-| `users:manage` | No | No | Yes |
-| `audit:read_global`| No | No | Yes |
-
----
-
-## 9. Cryptographic Hash-Chained Audit Trail
-
-Adhering to **Non-negotiable Rule 9**, audit entries are cryptographically linked using SHA-256:
-
-$$\text{entry\_hash} = \text{SHA-256}(\text{seq} \parallel \text{actor\_id} \parallel \text{case\_id} \parallel \text{action} \parallel \text{ts} \parallel \text{prev\_hash} \parallel \text{after\_state} \parallel \text{comment})$$
-
-- Genesis Entry: `prev_hash = "0000000000000000000000000000000000000000000000000000000000000000"`
-- Verification endpoint: `GET /api/v1/admin/audit/verify` iterates through all sequential entries to guarantee zero tampering.
-
----
-
-## 10. Running Automated Test Suites
-
-DETRIX features complete test coverage across every phase:
+Run the full backend suite from the repository root:
 
 ```bash
-# Run all tests
 python -m pytest tests/ -v
-
-# Run unit tests only
-python -m pytest tests/test_noisy_or.py tests/test_evidence.py tests/test_decision.py -v
-
-# Run End-to-End integration test
-python -m pytest tests/test_integration_e2e.py -v
 ```
 
-All 51 test suites pass with 100% assertions satisfied.
+Run focused risk-engine tests:
+
+```bash
+python -m pytest tests/test_noisy_or.py tests/test_evidence.py tests/test_decision.py -v
+```
+
+## License
+
+DETRIX is available under the [MIT License](LICENSE).
