@@ -19,8 +19,6 @@ export interface WorkflowStep {
   title: string;
   subtitle: string;
   description: string;
-  tech: string;
-  codePreview: string;
 }
 
 export interface TechGroup {
@@ -38,32 +36,30 @@ export const siteConfig = {
     name: 'DETRIX',
     tagline: 'Investigate. Connect. Prevent.',
     description:
-      'Autonomous graph fraud-investigation platform combining TigerGraph multi-hop traversal, deterministic Bayesian Noisy-OR scoring, and cryptographic auditability.',
+      'A financial crime investigation workspace that connects related activity, explains risk signals, and keeps people in control of decisions.',
   },
   theme: {
     mode: 'light' as const,
-    accent: '#FF4A1C',
-    accentForeground: '#FFFFFF',
-    background: '#FAFAF8',
-    surface: '#FFFFFF',
-    primaryText: '#18181B',
-    secondaryText: '#71717A',
-    border: '#E4E4E7',
-    mutedSurface: '#F4F4F5',
+    accent: '#D9563B',
+    accentForeground: '#FFFCF6',
+    background: '#F7F3EA',
+    surface: '#FFFCF6',
+    primaryText: '#26362E',
+    secondaryText: '#6F7368',
+    border: '#DDD6C8',
+    mutedSurface: '#EEE8DC',
   },
   announcement: {
-    badge: 'v4.1',
-    message: 'TigerGraph Savanna + Deterministic Python Noisy-OR Engine is live for AML triage.',
-    ctaLabel: 'Explore Architecture',
+    badge: 'Product preview',
+    message: 'Explore a clearer way to review connected financial activity.',
+    ctaLabel: 'See how it works',
     ctaHref: '/#how-it-works',
   },
   navigation: [
-    { label: 'Intelligence', href: '/#intelligence' },
-    { label: 'Architecture', href: '/#how-it-works' },
-    { label: 'Workbench', href: '/#technology' },
-    { label: 'Stack', href: '/#stack' },
+    { label: 'What it solves', href: '/#intelligence' },
+    { label: 'How it works', href: '/#how-it-works' },
+    { label: 'Product tour', href: '/#technology' },
     { label: 'FAQ', href: '/#faq' },
-    { label: 'Type Lab', href: '/type-lab' },
   ] as NavItem[],
   sections: {
     announcement: true,
@@ -73,192 +69,133 @@ export const siteConfig = {
     showcase: true,
     storytelling: true,
     howItWorks: true,
-    technology: true,
+    technology: false,
     impact: true,
     faq: true,
     finalCTA: true,
   },
   hero: {
-    eyebrow: 'Autonomous Graph Fraud Intelligence',
-    titlePrefix: 'The Living Network of',
-    titleEmphasis: 'Fraud Intelligence',
+    eyebrow: 'Financial crime investigation workspace',
+    titlePrefix: 'Bring connected activity into',
+    titleEmphasis: 'clear view',
     description:
-      'Detect multi-hop laundering syndicates in sub-40ms across millions of transactions. Every risk score is computed by deterministic Python Noisy-OR math and traced to verified GSQL queries.',
-    primaryCTA: { label: 'Request Access', href: '/register' },
-    secondaryCTA: { label: 'Sign In to Workbench', href: '/login' },
+      'Spot relationships between accounts, devices, and transfers. Review the evidence, see relevant guidance, and keep important decisions in human hands.',
+    primaryCTA: { label: 'Request access', href: '/register' },
+    secondaryCTA: { label: 'Sign in', href: '/login' },
     metrics: [
-      { value: '1.28M+', label: 'Tx / Sec Monitored' },
-      { value: '0.040s', label: 'Graph Query Latency' },
-      { value: '100%', label: 'Deterministic Math' },
+      { value: 'Accounts + devices', label: 'Connected in one view' },
+      { value: 'Evidence + guidance', label: 'Clear reasons to review' },
+      { value: 'Analyst approval', label: 'For sensitive actions' },
     ],
   },
   trustSignals: [
-    { label: 'Graph Engine', value: 'TigerGraph Savanna GSQL' },
-    { label: 'Risk Scoring', value: 'Python Bayesian Noisy-OR' },
-    { label: 'Policy Grounding', value: 'ChromaDB 384-Dim RAG' },
-    { label: 'Governance', value: 'Rule 5 Four-Eyes Sign-Off' },
-    { label: 'Audit Trail', value: 'SHA-256 Hash Chain' },
+    { label: 'Investigations', value: 'Connected account activity' },
+    { label: 'Risk', value: 'Evidence you can review' },
+    { label: 'Policies', value: 'Linked source citations' },
+    { label: 'Decisions', value: 'Reviewed by your team' },
   ],
   bentoFeatures: [
     {
       id: 'gsql-traversal',
-      title: 'Sub-40ms 4-Hop Graph Traversal',
+      title: 'See connected activity',
       description:
-        'Parameterized TigerGraph GSQL queries uncover circular velocity rings, shared device fingerprints, and mule fan-in corridors that relational SQL joins miss.',
-      badge: 'TigerGraph GSQL',
+        'Follow the links between accounts, devices, and transfers to see patterns that are easy to miss one transaction at a time.',
+      badge: 'Connected view',
       span: 'wide',
-      metric: '14ms',
-      metricLabel: 'Median 3-hop cycle query',
+      metric: '4 hops',
+      metricLabel: 'Follow activity across accounts',
     },
     {
       id: 'noisy-or',
-      title: 'Deterministic Python Noisy-OR',
+      title: 'Understand why an alert matters',
       description:
-        'LLMs plan queries and articulate findings—never invent probabilities. Risk confidence is calculated purely in auditable Python.',
-      badge: 'Rule 1 Determinism',
+        'Each risk score comes with the activity that influenced it, so analysts can review the reasons behind a recommendation.',
+      badge: 'Evidence included',
       span: 'standard',
-      metric: '0%',
-      metricLabel: 'LLM score hallucination',
+      metric: 'Clear reasons',
+      metricLabel: 'Behind every risk score',
     },
     {
       id: 'policy-rag',
-      title: 'ChromaDB Regulatory Policy RAG',
+      title: 'Find relevant policy guidance',
       description:
-        'Every recommended action is grounded in live statutory citations across BSA/AML, FinCEN SAR 31 CFR, OFAC, and FATF Rec 16.',
-      badge: 'ChromaDB Vector',
+        'Review matching financial crime guidance with citations that lead back to the source text.',
+      badge: 'Source citations',
       span: 'standard',
-      metric: '384-dim',
-      metricLabel: 'Semantic statute index',
+      metric: 'Source linked',
+      metricLabel: 'For policy guidance',
     },
     {
       id: 'human-governance',
-      title: 'Four-Eyes Human Governance',
+      title: 'Keep people in control',
       description:
-        'High-impact asset freezes and SAR filings are strictly gated by role-based L1/L2 escalation and verified analyst sign-off.',
-      badge: 'Rule 4 & 5 RBAC',
+        'Sensitive recommendations wait for the right reviewer. DETRIX does not make account restrictions on its own.',
+      badge: 'Analyst reviewed',
       span: 'tall',
-      metric: 'L1 → L2',
-      metricLabel: 'Mandatory dual oversight',
+      metric: 'Human review',
+      metricLabel: 'Before sensitive actions',
     },
     {
       id: 'sha256-ledger',
-      title: 'Tamper-Evident SHA-256 Audit Chain',
+      title: 'Keep a clear decision history',
       description:
-        'Every investigation decision is cryptographically chained to its predecessor hash, providing regulator-ready provenance.',
-      badge: 'Rule 9 Ledger',
+        'See who reviewed a case, what decision they recorded, and how the investigation progressed.',
+      badge: 'Review history',
       span: 'wide',
-      metric: 'SHA-256',
-      metricLabel: 'Immutable block verification',
+      metric: 'Every decision',
+      metricLabel: 'Recorded for later review',
     },
   ] as BentoFeature[],
   workflow: [
     {
       step: '01',
-      title: 'Multi-Modal Ingestion',
-      subtitle: 'Real-Time Stream Normalization',
-      description:
-        'Transactions, device hashes, IP telemetry, and KYC attributes normalize into unified graph vertices and directed edges.',
-      tech: 'FastAPI + Pydantic v2',
-      codePreview: 'POST /api/v1/alerts -> Vertex(ACC-84920)',
+      title: 'Open an alert',
+      subtitle: 'Start with the case',
+      description: 'See the account, the activity that raised concern, and its current review status.',
     },
     {
       step: '02',
-      title: 'LangGraph Autonomous Planner',
-      subtitle: 'Bounded Tool Orchestration',
-      description:
-        'The planner selects parameterized GSQL investigations based on alert topology without ever fabricating probabilities.',
-      tech: 'LangGraph StateMachine',
-      codePreview: 'plan_next_hop(depth=3, signal="velocity_ring")',
+      title: 'Explore connections',
+      subtitle: 'Follow related activity',
+      description: 'Move between linked accounts, devices, and transfers to understand the wider picture.',
     },
     {
       step: '03',
-      title: 'TigerGraph Savanna GSQL Engine',
-      subtitle: 'Deep Topology Execution',
-      description:
-        'Parallel MPP graph traversal executes cycle detection and shared-hardware overlap queries across millions of edges.',
-      tech: 'pyTigerGraph + GSQL',
-      codePreview: 'RUN QUERY find_cycles_v2("ACC-84920", 3)',
+      title: 'Review evidence',
+      subtitle: 'Check the reasons',
+      description: 'Compare the activity with relevant policy guidance and source citations.',
     },
     {
       step: '04',
-      title: 'Deterministic Python Noisy-OR',
-      subtitle: 'Pure Mathematical Risk',
-      description:
-        'Independent graph evidence weights combine via leaky Noisy-OR to produce an exact, reproducible posterior score.',
-      tech: 'Python Risk Engine',
-      codePreview: 'P(Fraud|E) = 1 - (1-p0) * Π(1 - w_i) = 0.894',
-    },
-    {
-      step: '05',
-      title: 'Policy RAG & Recommendation',
-      subtitle: 'Statutory Citation Retrieval',
-      description:
-        'ChromaDB retrieves matching AML statutes and drafts a plain-language dossier with full evidence provenance.',
-      tech: 'ChromaDB Vector RAG',
-      codePreview: 'AML-RULE-2026-SEC4 (0.942 cosine match)',
-    },
-    {
-      step: '06',
-      title: 'Human Approval & Hash-Chain Audit',
-      subtitle: 'Supervised Sign-Off',
-      description:
-        'Authorized L2 investigators review the graph, execute freeze or SAR decisions, and seal the immutable SHA-256 chain.',
-      tech: 'RBAC + SHA-256 Ledger',
-      codePreview: 'block_hash = sha256(prev_hash + payload)',
+      title: 'Record a decision',
+      subtitle: 'Keep an analyst in control',
+      description: 'Approve, dismiss, or escalate the recommendation and keep a record of what happened.',
     },
   ] as WorkflowStep[],
-  technologies: [
-    {
-      category: 'Frontend & Visualization',
-      items: [
-        { name: 'React 19 + TypeScript', role: 'Strict typed UI' },
-        { name: 'Cytoscape.js', role: 'Interactive graph topology' },
-        { name: 'Tailwind CSS v4', role: 'AURA design tokens' },
-        { name: 'GSAP + Motion + Lenis', role: 'Scroll & micro-interactions' },
-      ],
-    },
-    {
-      category: 'Backend & Orchestration',
-      items: [
-        { name: 'FastAPI (Async ASGI)', role: 'Typed REST + SSE streaming' },
-        { name: 'LangGraph', role: 'Agentic query planning' },
-        { name: 'Python Noisy-OR', role: 'Deterministic risk scoring' },
-        { name: 'JWT + RBAC Matrix', role: 'Rule 4 & 7 enforcement' },
-      ],
-    },
-    {
-      category: 'Graph, Data & Vector',
-      items: [
-        { name: 'TigerGraph Savanna', role: 'MPP GSQL graph engine' },
-        { name: 'MongoDB Motor', role: 'Cases & SHA-256 audit store' },
-        { name: 'ChromaDB', role: '384-dim policy vector RAG' },
-        { name: 'Docker + Render + Vercel', role: 'Cloud deployment stack' },
-      ],
-    },
-  ] as TechGroup[],
+  technologies: [] as TechGroup[],
   faq: [
     {
-      question: 'Does an LLM calculate fraud risk scores in DETRIX?',
+      question: 'Does DETRIX make decisions automatically?',
       answer:
-        'No. Under Rule 1 (Strict Determinism), the LangGraph agent only plans which parameterized GSQL queries to run and summarizes verified evidence. The actual risk probability is computed purely by a deterministic Python Noisy-OR engine.',
+        'No. DETRIX highlights activity and suggests next steps. An authorized team member reviews the evidence and records the decision.',
     },
     {
-      question: 'Can DETRIX automatically freeze customer bank accounts?',
+      question: 'What can I review in a case?',
       answer:
-        'Never. Under Rule 5 (Non-Autonomous Escalation), DETRIX recommends actions backed by graph provenance and statutory policy citations, but executing an account freeze or filing a SAR requires explicit human authorization from an L2 Investigator or Ops Manager.',
+        'You can explore related accounts, devices, and transfers; see why an alert was raised; and review relevant policy citations.',
     },
     {
-      question: 'How does DETRIX prevent false-positive alert fatigue?',
+      question: 'How do I see where a recommendation came from?',
       answer:
-        'Instead of scoring isolated transactions, DETRIX traverses 2-to-4-hop relationships across accounts, devices, IPs, and phone numbers in TigerGraph. Legitimate high-volume merchants without shared-entity collusion or circular velocity loops are cleanly separated.',
+        'Open the case to review its supporting activity and linked policy sources. The activity log shows who recorded each decision.',
     },
     {
-      question: 'How is regulatory auditability guaranteed for compliance teams?',
+      question: 'Is the information on this site real customer data?',
       answer:
-        'Every decision recorded in DETRIX is linked to the exact GSQL query results, ChromaDB statute excerpts, and actor role, then hashed into an append-only SHA-256 chain verifiable at any time from the Audit Logs console.',
+        'No. The product preview uses sample data to demonstrate the review experience.',
     },
   ] as FaqItem[],
   footer: {
-    copyright: '© 2026 DETRIX Intelligence Systems. Built for deterministic financial forensics.',
+    copyright: '© 2026 DETRIX Intelligence Systems. Built for clearer financial crime investigations.',
   },
 };

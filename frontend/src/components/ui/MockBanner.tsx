@@ -12,7 +12,7 @@ export const MockBanner: React.FC<MockBannerProps> = ({
 }) => {
   const [dismissed, setDismissed] = useState(false);
   const isMock = import.meta.env.VITE_USE_MOCKS === 'true';
-  const displayText = text || 'MOCK DATA ENVIRONMENT // SYNTHETIC GRAPH FIXTURES ACTIVE (RULE 1 & 3)';
+  const displayText = text || 'Sample workspace — information shown here is for demonstration only.';
 
   if (dismissed || (!isMock && !alwaysShow && !text)) return null;
 
@@ -20,22 +20,22 @@ export const MockBanner: React.FC<MockBannerProps> = ({
     <div
       role="status"
       aria-live="polite"
-      className="relative z-40 w-full bg-amber-500/10 text-amber-900 border-b border-amber-500/25 px-4 py-2 font-mono text-[11px] font-semibold tracking-wide flex items-center justify-between select-none"
+      className="relative z-40 w-full bg-[#F1E9D5] text-[#6A4B20] border-b border-[#E4D6B5] px-4 py-2 text-xs font-medium flex items-center justify-between select-none"
     >
       <div className="flex items-center gap-2.5 mx-auto">
-        <span className="inline-flex items-center justify-center p-1 rounded-md bg-amber-500/20 text-amber-800">
+        <span className="inline-flex items-center justify-center p-1 rounded-md bg-[#E4D6B5] text-[#8B6428]">
           <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
         </span>
         <span className="flex items-center gap-2">
-          <span className="text-amber-800 font-bold uppercase tracking-wider text-[10px] bg-amber-500/20 px-1.5 py-0.5 rounded">
-            SANDBOX
+          <span className="text-[#6A4B20] font-semibold uppercase tracking-wider text-[10px] bg-[#E4D6B5] px-1.5 py-0.5 rounded">
+            Sample data
           </span>
           <span>{displayText}</span>
         </span>
       </div>
       <button
         onClick={() => setDismissed(true)}
-        className="p-1 text-amber-800/70 hover:text-amber-900 hover:bg-amber-500/15 rounded-md cursor-pointer transition-colors"
+        className="p-1 text-[#8B6428] hover:text-[#6A4B20] hover:bg-[#E4D6B5] rounded-md cursor-pointer transition-colors"
         aria-label="Dismiss banner"
       >
         <X className="w-3.5 h-3.5" />

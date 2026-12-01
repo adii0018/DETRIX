@@ -1,17 +1,13 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Scale,
-  Terminal,
   Layers,
-  ShieldAlert,
-  Database,
-  Lock,
+  ArrowRight,
 } from 'lucide-react';
 import { GraphNode, GraphEdge } from '@/schemas/graph';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
 import { EntityInspector } from './EntityInspector';
-import { useToastStore } from '@/stores/useToastStore';
 
 export interface CaseDossierPanelProps {
   selectedNode: GraphNode | null;
@@ -37,34 +33,23 @@ export const CaseDossierPanel: React.FC<CaseDossierPanelProps> = ({
   summaryStats,
   className = '',
 }) => {
-  const [activeTab, setActiveTab] = useState<'inspector' | 'risk' | 'telemetry'>('inspector');
-  const [freezeModalOpen, setFreezeModalOpen] = useState(false);
-  const toast = useToastStore();
-
-  const handleAuthorizeFreeze = () => {
-    setFreezeModalOpen(false);
-    toast.critical(
-      'Asset Freeze Initiated',
-      'Target ACC-84920 flagged for immediate bank hold. Audit trail logged.'
-    );
-  };
-
+  const [activeTab, setActiveTab] = useState<'inspector' | 'risk'>('inspector');
   return (
-    <div className={`h-full flex flex-col bg-white overflow-hidden ${className}`}>
+    <div className={`h-full flex flex-col bg-[#FFFCF6] overflow-hidden ${className}`}>
       {/* Tab Navigation Header */}
-      <div className="flex items-center border-b border-stone-200/90 bg-stone-50/70 px-3 pt-2 gap-1.5 select-none">
+      <div className="flex items-center border-b border-[#DDD6C8] bg-[#F7F3EA]/70 px-3 pt-2 gap-1.5 select-none">
         <button
           type="button"
           onClick={() => setActiveTab('inspector')}
           className={`flex items-center gap-2 px-3 py-2 text-xs font-mono font-medium rounded-t-lg border-t border-x transition-all cursor-pointer ${
             activeTab === 'inspector'
-              ? 'border-stone-200 bg-white text-stone-900 shadow-xs'
-              : 'border-transparent text-stone-500 hover:text-stone-900'
+              ? 'border-[#DDD6C8] bg-[#FFFCF6] text-[#26362E] shadow-xs'
+              : 'border-transparent text-[#6F7368] hover:text-[#26362E]'
           }`}
           aria-selected={activeTab === 'inspector'}
         >
           <Layers className="w-3.5 h-3.5" />
-          <span>Entity Inspector</span>
+          <span>Details</span>
           {(selectedNode || selectedEdge) && (
             <span className="w-1.5 h-1.5 rounded-full bg-orange-600 animate-pulse" />
           )}
@@ -75,31 +60,16 @@ export const CaseDossierPanel: React.FC<CaseDossierPanelProps> = ({
           onClick={() => setActiveTab('risk')}
           className={`flex items-center gap-2 px-3 py-2 text-xs font-mono font-medium rounded-t-lg border-t border-x transition-all cursor-pointer ${
             activeTab === 'risk'
-              ? 'border-stone-200 bg-white text-stone-900 shadow-xs'
-              : 'border-transparent text-stone-500 hover:text-stone-900'
+              ? 'border-[#DDD6C8] bg-[#FFFCF6] text-[#26362E] shadow-xs'
+              : 'border-transparent text-[#6F7368] hover:text-[#26362E]'
           }`}
           aria-selected={activeTab === 'risk'}
         >
-          <Scale className="w-3.5 h-3.5 text-amber-600" />
-          <span>Bayesian Risk</span>
-          <span className="px-1.5 py-0.2 rounded bg-red-100 text-red-700 text-[9px] font-mono font-bold">
-            88.4%
-          </span>
+          <Scale className="w-3.5 h-3.5 text-ochre" />
+          <span>Risk review</span>
+          <span className="px-1.5 py-0.2 rounded bg-[#F3E4DA] text-[#A43F32] text-[9px] font-mono font-bold">88.4%</span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setActiveTab('telemetry')}
-          className={`flex items-center gap-2 px-3 py-2 text-xs font-mono font-medium rounded-t-lg border-t border-x transition-all cursor-pointer ${
-            activeTab === 'telemetry'
-              ? 'border-stone-200 bg-white text-stone-900 shadow-xs'
-              : 'border-transparent text-stone-500 hover:text-stone-900'
-          }`}
-          aria-selected={activeTab === 'telemetry'}
-        >
-          <Terminal className="w-3.5 h-3.5 text-blue-600" />
-          <span>Telemetry Stream</span>
-        </button>
       </div>
 
       {/* Tab Body */}
@@ -118,192 +88,84 @@ export const CaseDossierPanel: React.FC<CaseDossierPanelProps> = ({
         {activeTab === 'risk' && (
           <div className="p-4 space-y-4 font-mono text-xs">
             {/* Confidence Banner */}
-            <div className="p-4 rounded-xl bg-stone-50 border border-stone-200/90 shadow-xs space-y-2">
+            <div className="p-4 rounded-xl bg-[#F7F3EA] border border-[#DDD6C8] shadow-xs space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] text-stone-500 uppercase font-semibold tracking-wider">
-                  DETERMINISTIC CONFIDENCE (PYTHON NOISY-OR)
+                <span className="text-[10px] text-[#6F7368] uppercase font-semibold tracking-wider">
+                  Risk score
                 </span>
-                <Badge variant="risk">RULE 1 ALIGNED</Badge>
+                <Badge variant="risk">High</Badge>
               </div>
               <div className="flex items-baseline gap-3">
                 <span className="text-3xl font-bold text-red-600 font-display tracking-tight">
                   88.4%
                 </span>
-                <span className="text-xs text-stone-500 font-mono">
-                  P(Fraud | E1, E2, E3)
-                </span>
+                <span className="text-xs text-[#6F7368] font-mono">Review recommended</span>
               </div>
-              <p className="text-[11px] text-stone-500 leading-relaxed font-body">
-                Calculated deterministically via pure Python Bayesian engine. High-confidence synthetic syndicate alert.
+              <p className="text-[11px] text-[#6F7368] leading-relaxed font-body">
+                This score is based on the related activity below. Review each item before deciding what to do.
               </p>
             </div>
 
             {/* Correlated Evidence Breakdown */}
             <div className="space-y-2">
-              <span className="text-[10px] text-stone-500 uppercase tracking-wider font-semibold block">
-                CORRELATED EVIDENCE ITEMS (RULE 2 GSQL PROVENANCE)
+              <span className="text-[10px] text-[#6F7368] uppercase tracking-wider font-semibold block">
+                Supporting activity
               </span>
 
               {/* Evidence 1 */}
-              <div className="p-3 rounded-xl bg-white border border-stone-200/90 shadow-xs space-y-1.5">
+              <div className="p-3 rounded-xl bg-[#FFFCF6] border border-[#DDD6C8] shadow-xs space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-stone-900 font-semibold">3-Hop Circular Fund Flow</span>
-                  <span className="text-red-600 font-bold">w = 0.50 (+42%)</span>
+                  <span className="text-[#26362E] font-semibold">Funds moved between connected accounts</span>
+                  <span className="text-red-600 font-bold">+42%</span>
                 </div>
-                <p className="text-[11px] text-stone-500 font-body">
+                <p className="text-[11px] text-[#6F7368] font-body">
                   Apex &rarr; Vortex &rarr; Krona &rarr; Apex ($450K cycle within 48 mins).
                 </p>
-                <div className="flex items-center gap-1.5 text-[10px] text-stone-600 font-medium pt-1">
-                  <Database className="w-3 h-3 text-stone-400" />
-                  <span>gsql: find_cycles_v2 (hops: 3, window: 3600s)</span>
-                </div>
               </div>
 
               {/* Evidence 2 */}
-              <div className="p-3 rounded-xl bg-white border border-stone-200/90 shadow-xs space-y-1.5">
+              <div className="p-3 rounded-xl bg-[#FFFCF6] border border-[#DDD6C8] shadow-xs space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-stone-900 font-semibold">Shared Hardware Fingerprint</span>
-                  <span className="text-amber-600 font-bold">w = 0.45 (+24%)</span>
+                  <span className="text-[#26362E] font-semibold">Same device used across accounts</span>
+                  <span className="text-[#9A6621] font-bold">+24%</span>
                 </div>
-                <p className="text-[11px] text-stone-500 font-body">
+                <p className="text-[11px] text-[#6F7368] font-body">
                   Device DEV-f3a9 logged onto Apex and Vortex simultaneously.
                 </p>
-                <div className="flex items-center gap-1.5 text-[10px] text-stone-600 font-medium pt-1">
-                  <Database className="w-3 h-3 text-stone-400" />
-                  <span>gsql: shared_device_fingerprints (overlap: 2)</span>
-                </div>
               </div>
 
               {/* Evidence 3 */}
-              <div className="p-3 rounded-xl bg-white border border-stone-200/90 shadow-xs space-y-1.5">
+              <div className="p-3 rounded-xl bg-[#FFFCF6] border border-[#DDD6C8] shadow-xs space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-stone-900 font-semibold">VPN/Proxy Gateway Masking</span>
-                  <span className="text-amber-600 font-bold">w = 0.30 (+11%)</span>
+                  <span className="text-[#26362E] font-semibold">Connection routed through a proxy</span>
+                  <span className="text-[#9A6621] font-bold">+11%</span>
                 </div>
-                <p className="text-[11px] text-stone-500 font-body">
+                <p className="text-[11px] text-[#6F7368] font-body">
                   Autonomous System AS13335 proxy node 198.51.100.44.
                 </p>
-                <div className="flex items-center gap-1.5 text-[10px] text-stone-600 font-medium pt-1">
-                  <Database className="w-3 h-3 text-stone-400" />
-                  <span>gsql: ip_threat_intelligence (feed: Cloudflare)</span>
-                </div>
               </div>
             </div>
 
             {/* Recommendation & Human Freeze Trigger */}
-            <div className="p-4 rounded-xl bg-red-50/60 border border-red-200 shadow-xs space-y-3">
+            <div className="p-4 rounded-xl bg-[#F3E4DA]/70 border border-[#E7C4B8] shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] text-red-800 uppercase font-semibold tracking-wider">
-                  RECOMMENDED ACTION
+                  Suggested next step
                 </span>
-                <Badge variant="critical">FREEZE_AND_ESCALATE</Badge>
+                <Badge variant="critical">Needs approval</Badge>
               </div>
               <p className="text-[11px] text-red-700 leading-relaxed font-body">
-                Rule 5: Recommendations are never auto-executed. Verified human authorization required to preserve assets.
+                An account restriction requires approval from an authorized reviewer.
               </p>
-              <Button
-                variant="danger"
-                size="sm"
-                className="w-full justify-center gap-2 font-mono text-xs"
-                onClick={() => setFreezeModalOpen(true)}
-              >
-                <Lock className="w-3.5 h-3.5" />
-                Authorize Asset Freeze
-              </Button>
+              <Link to="/app/decisions" className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#26362E] px-3 py-2 text-xs font-semibold text-[#FFFCF6] hover:bg-[#486B53] transition-colors">
+                Review recommendation <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         )}
 
-        {activeTab === 'telemetry' && (
-          <div className="p-4 space-y-3 font-mono text-xs bg-white min-h-full">
-            <div className="flex items-center justify-between pb-2 border-b border-stone-200">
-              <span className="text-[10px] text-stone-500 uppercase font-semibold">
-                STREAM: CASE_84920 (SSE)
-              </span>
-              <span className="flex items-center gap-1.5 text-emerald-600 text-[10px] font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                ACTIVE 1.28M EV/S
-              </span>
-            </div>
-
-            <div className="p-3 rounded-lg bg-stone-50 border border-stone-200/80 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-[10px] text-stone-500">
-                <span>02:11:04 UTC</span>
-                <span className="text-orange-600 font-medium">investigation.cycle_detected</span>
-              </div>
-              <p className="text-stone-900 font-medium">
-                Cycle E-01..E-06 confirmed. Graph topology updated with 3-hop ring.
-              </p>
-            </div>
-
-            <div className="p-3 rounded-lg bg-stone-50 border border-stone-200/80 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-[10px] text-stone-500">
-                <span>02:11:08 UTC</span>
-                <span className="text-blue-600 font-medium">tool.gsql_query_completed</span>
-              </div>
-              <p className="text-stone-900 font-medium">
-                Executed find_cycles_v2 (took 14ms across 1.4M TigerGraph edges).
-              </p>
-            </div>
-
-            <div className="p-3 rounded-lg bg-stone-50 border border-stone-200/80 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-[10px] text-stone-500">
-                <span>02:11:15 UTC</span>
-                <span className="text-amber-600 font-medium">risk_engine.noisy_or_computed</span>
-              </div>
-              <p className="text-stone-900 font-medium">
-                Combined posterior confidence: 88.4% (Threshold: 75.0%).
-              </p>
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* Freeze Confirmation Modal */}
-      {freezeModalOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 bg-stone-950/40 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
-        >
-          <div className="bg-white border border-stone-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
-            <div className="flex items-center gap-3 text-red-600">
-              <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center shadow-xs">
-                <ShieldAlert className="w-5 h-5 text-red-600" />
-              </div>
-              <div>
-                <span className="text-[10px] font-mono uppercase font-semibold text-red-600 tracking-wider">
-                  AUTHORITY SIGN-OFF REQUIRED
-                </span>
-                <h2 className="font-sans font-semibold text-base text-stone-900">
-                  Confirm Asset Freeze Authorization
-                </h2>
-              </div>
-            </div>
-            <p className="text-xs text-stone-600 font-body leading-relaxed">
-              You are authorizing an emergency account freeze on{' '}
-              <span className="text-stone-900 font-mono font-bold">ACC-84920</span> (Apex Liquidity Services Ltd)
-              under Policy AML-RULE-2026. This action writes to the immutable SHA-256 audit log and initiates a banking hold.
-            </p>
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-stone-100">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => setFreezeModalOpen(false)}
-              >
-                Cancel
-              </Button>
-              <Button
-                variant="danger"
-                size="sm"
-                onClick={handleAuthorizeFreeze}
-              >
-                Confirm &amp; Execute Freeze
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

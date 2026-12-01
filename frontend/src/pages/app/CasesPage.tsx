@@ -50,51 +50,48 @@ export const CasesPage: React.FC = () => {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#E4E4E7]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#DDD6C8]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <FolderGit2 className="w-4 h-4 text-[#FF4A1C]" />
-            <span className="font-mono text-[10px] text-[#FF4A1C] uppercase font-semibold tracking-widest">
-              SUPERVISED TRIAGE QUEUE // RULE 1 &amp; 5
+            <FolderGit2 className="w-4 h-4 text-[#D9563B]" />
+            <span className="font-mono text-[10px] text-[#D9563B] uppercase font-semibold tracking-widest">
+              CASE REVIEW
             </span>
           </div>
-          <h1 className="font-sans font-semibold text-2xl sm:text-3xl text-[#18181B] tracking-tight">
-            Investigation Case{' '}
-            <span className="italic font-normal" style={{ fontFamily: 'var(--font-serif)' }}>
-              Queue
-            </span>
+          <h1 className="font-sans font-semibold text-2xl sm:text-3xl text-[#26362E] tracking-tight">
+            Cases
           </h1>
-          <p className="font-body text-xs sm:text-sm text-[#71717A] mt-1">
-            Active fraud dockets, deterministic Bayesian confidence assessments, and pending human decisions
+          <p className="font-body text-xs sm:text-sm text-[#6F7368] mt-1">
+            Search and prioritize cases that need an analyst review.
           </p>
         </div>
 
         <div className="flex items-center gap-2.5">
-          <Badge variant="synthetic">SYNTHETIC DATA</Badge>
-          <div className="px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#E4E4E7] font-mono text-xs font-medium text-[#18181B]">
-            {filteredCases.length} OF {cases.length} DOCKETS
+          <Badge variant="synthetic">SAMPLE DATA</Badge>
+          <div className="px-3 py-1 rounded-full bg-[#FFFCF6] border border-[#DDD6C8] font-mono text-xs font-medium text-[#26362E]">
+            {filteredCases.length} of {cases.length} cases
           </div>
         </div>
       </div>
 
       {/* Filter Toolbar */}
-      <div className="p-3.5 rounded-xl bg-white border border-stone-200/90 shadow-xs flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+      <div className="p-3.5 rounded-xl bg-white border border-[#DDD6C8] shadow-xs flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
         <div className="flex flex-wrap items-center gap-3">
           {/* Search Input */}
           <div className="relative flex items-center">
-            <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-[#8C8A7F] absolute left-3 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search docket, account, entity..."
-              className="w-56 sm:w-64 h-8.5 pl-8.5 pr-7 bg-stone-50 border border-stone-200 rounded-lg text-xs font-mono text-stone-900 placeholder:text-stone-400 shadow-2xs focus:bg-white focus:outline-none focus:border-stone-400"
+              placeholder="Search cases, accounts, or names…"
+              className="w-56 sm:w-64 h-8.5 pl-8.5 pr-7 bg-[#F7F3EA] border border-[#DDD6C8] rounded-lg text-xs font-mono text-[#26362E] placeholder:text-[#8C8A7F] shadow-2xs focus:bg-white focus:outline-none focus:border-stone-400"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2 text-stone-400 hover:text-stone-700 p-0.5 rounded transition-colors"
+                className="absolute right-2 text-[#8C8A7F] hover:text-[#26362E] p-0.5 rounded transition-colors"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -103,7 +100,7 @@ export const CasesPage: React.FC = () => {
 
           {/* Priority Filter */}
           <div className="flex items-center gap-1.5">
-            <label htmlFor="case-priority-filter" className="text-[11px] text-stone-600 uppercase font-semibold">
+            <label htmlFor="case-priority-filter" className="text-[11px] text-[#6F7368] uppercase font-semibold">
               Priority:
             </label>
             <div className="relative">
@@ -111,7 +108,7 @@ export const CasesPage: React.FC = () => {
                 id="case-priority-filter"
                 value={priorityFilter}
                 onChange={(e) => setPriorityFilter(e.target.value)}
-                className="h-8.5 px-3 pr-7 bg-stone-50 border border-stone-200 rounded-lg text-xs font-mono font-medium text-stone-800 shadow-2xs focus:bg-white focus:outline-none focus:border-stone-400 cursor-pointer appearance-none"
+                className="h-8.5 px-3 pr-7 bg-[#F7F3EA] border border-[#DDD6C8] rounded-lg text-xs font-mono font-medium text-[#26362E] shadow-2xs focus:bg-white focus:outline-none focus:border-stone-400 cursor-pointer appearance-none"
               >
                 <option value="ALL">All Priorities</option>
                 <option value="CRITICAL">Critical</option>
@@ -119,13 +116,13 @@ export const CasesPage: React.FC = () => {
                 <option value="MEDIUM">Medium</option>
                 <option value="LOW">Low</option>
               </select>
-              <SlidersHorizontal className="w-3 h-3 text-stone-400 absolute right-2.5 top-2.5 pointer-events-none" />
+              <SlidersHorizontal className="w-3 h-3 text-[#8C8A7F] absolute right-2.5 top-2.5 pointer-events-none" />
             </div>
           </div>
 
           {/* Status Filter */}
           <div className="flex items-center gap-1.5">
-            <label htmlFor="case-status-filter" className="text-[11px] text-stone-600 uppercase font-semibold">
+            <label htmlFor="case-status-filter" className="text-[11px] text-[#6F7368] uppercase font-semibold">
               Status:
             </label>
             <div className="relative">
@@ -133,7 +130,7 @@ export const CasesPage: React.FC = () => {
                 id="case-status-filter"
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="h-8.5 px-3 pr-7 bg-stone-50 border border-stone-200 rounded-lg text-xs font-mono font-medium text-stone-800 shadow-2xs focus:bg-white focus:outline-none focus:border-stone-400 cursor-pointer appearance-none"
+                className="h-8.5 px-3 pr-7 bg-[#F7F3EA] border border-[#DDD6C8] rounded-lg text-xs font-mono font-medium text-[#26362E] shadow-2xs focus:bg-white focus:outline-none focus:border-stone-400 cursor-pointer appearance-none"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="PENDING_DECISION">Pending Decision</option>
@@ -143,7 +140,7 @@ export const CasesPage: React.FC = () => {
                 <option value="ESCALATED">Escalated</option>
                 <option value="DISMISSED">Dismissed</option>
               </select>
-              <SlidersHorizontal className="w-3 h-3 text-stone-400 absolute right-2.5 top-2.5 pointer-events-none" />
+              <SlidersHorizontal className="w-3 h-3 text-[#8C8A7F] absolute right-2.5 top-2.5 pointer-events-none" />
             </div>
           </div>
         </div>
@@ -157,7 +154,7 @@ export const CasesPage: React.FC = () => {
               setStatusFilter('ALL');
               setSearchQuery('');
             }}
-            className="text-xs text-stone-500 hover:text-stone-900 font-mono font-medium"
+            className="text-xs text-[#6F7368] hover:text-[#26362E] font-mono font-medium"
           >
             Clear Filters
           </Button>
@@ -165,25 +162,25 @@ export const CasesPage: React.FC = () => {
       </div>
 
       {/* Case Table */}
-      <div className="rounded-xl bg-white border border-stone-200/90 shadow-xs overflow-hidden font-mono text-xs">
+      <div className="rounded-xl bg-white border border-[#DDD6C8] shadow-xs overflow-hidden font-mono text-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-stone-200 bg-stone-50/75 font-mono text-[11px] uppercase tracking-wider text-stone-600 font-semibold">
-                <th className="p-3.5">Docket ID</th>
+              <tr className="border-b border-[#DDD6C8] bg-[#F7F3EA]/75 font-mono text-[11px] uppercase tracking-wider text-[#6F7368] font-semibold">
+                <th className="p-3.5">Case ID</th>
                 <th className="p-3.5">Target Entity &amp; Account</th>
                 <th className="p-3.5">Priority</th>
-                <th className="p-3.5">Noisy-OR Risk</th>
+                <th className="p-3.5">Risk score</th>
                 <th className="p-3.5">Status</th>
                 <th className="p-3.5">Assigned To</th>
                 <th className="p-3.5 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100 bg-white">
+            <tbody className="divide-y divide-[#EEE8DC] bg-white">
               {filteredCases.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="p-10 text-center text-stone-400 font-mono">
-                    No dockets match the selected filter criteria.
+                  <td colSpan={7} className="p-10 text-center text-[#8C8A7F] font-mono">
+                    No cases match these filters.
                   </td>
                 </tr>
               ) : (
@@ -193,18 +190,18 @@ export const CasesPage: React.FC = () => {
                   return (
                     <tr
                       key={c.id}
-                      className="hover:bg-stone-50/60 transition-colors"
+                      className="hover:bg-[#F7F3EA]/60 transition-colors"
                     >
-                      <td className="p-3.5 font-bold text-xs text-orange-600">
+                      <td className="p-3.5 font-bold text-xs text-[#D9563B]">
                         {c.id}
                       </td>
 
                       <td className="p-3.5">
                         <div className="flex flex-col">
-                          <span className="font-semibold text-stone-900 text-xs font-sans">
+                          <span className="font-semibold text-[#26362E] text-xs font-sans">
                             {c.targetEntityName}
                           </span>
-                          <span className="text-[11px] text-stone-400">
+                          <span className="text-[11px] text-[#8C8A7F]">
                             {c.targetAccount}
                           </span>
                         </div>
@@ -235,8 +232,8 @@ export const CasesPage: React.FC = () => {
                               c.noisyOrScore >= 0.75
                                 ? 'text-red-600'
                                 : c.noisyOrScore >= 0.5
-                                ? 'text-amber-600'
-                                : 'text-emerald-600'
+                                ? 'text-[#9A6621]'
+                                : 'text-[#486B53]'
                             }`}
                           >
                             {riskPct}%
@@ -261,7 +258,7 @@ export const CasesPage: React.FC = () => {
                         </Badge>
                       </td>
 
-                      <td className="p-3.5 text-stone-500 text-[11px] font-medium">
+                      <td className="p-3.5 text-[#6F7368] text-[11px] font-medium">
                         {c.assignedTo}
                       </td>
 
@@ -272,10 +269,10 @@ export const CasesPage: React.FC = () => {
                               variant="secondary"
                               size="sm"
                               className="gap-1 py-1 px-2.5 text-[11px]"
-                              title="Explore Graph Investigation"
+                              title="Review connected accounts"
                             >
-                              <Network className="w-3.5 h-3.5 text-stone-500" />
-                              <span>Graph</span>
+                              <Network className="w-3.5 h-3.5 text-[#6F7368]" />
+                              <span>Investigate</span>
                             </Button>
                           </Link>
 
@@ -284,10 +281,10 @@ export const CasesPage: React.FC = () => {
                             size="sm"
                             className="gap-1 py-1 px-2.5 text-[11px]"
                             onClick={() => setSelectedCaseForDecision(c)}
-                            title="Open Decision Modal"
+                            title="Review this case"
                           >
                             <Scale className="w-3.5 h-3.5" />
-                            <span>Sign</span>
+                            <span>Review</span>
                           </Button>
                         </div>
                       </td>

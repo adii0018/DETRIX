@@ -49,17 +49,17 @@ export const ProblemSection: React.FC = () => {
     <section
       id="intelligence"
       aria-label="Problem and Solution"
-      className="bg-[#FAFAF8] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-[#E4E4E7]"
+      className="bg-[#F7F3EA] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-[#DDD6C8] scroll-mt-24"
     >
       <div className="max-w-[1320px] mx-auto space-y-14">
         {/* Editorial Split Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-7 space-y-3">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4A1C] font-medium block">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#D9563B] font-medium block">
               01 / Problem &amp; Solution
             </span>
             <h2
-              className="font-sans font-semibold tracking-[-0.025em] text-[#18181B] leading-[1.08]"
+              className="font-sans font-semibold tracking-[-0.025em] text-[#26362E] leading-[1.08]"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}
             >
               Fraud is a connected{' '}
@@ -70,7 +70,7 @@ export const ProblemSection: React.FC = () => {
             </h2>
           </div>
           <div className="lg:col-span-5">
-            <p className="text-base text-[#71717A] leading-relaxed">
+            <p className="text-base text-[#6F7368] leading-relaxed">
               Point-in-time SQL checks cannot detect coordinated syndicates operating across shared devices and rapid multi-hop transfers. DETRIX replaces brittle thresholds with topology-first forensics.
             </p>
           </div>
@@ -87,32 +87,32 @@ export const ProblemSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="p-7 rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] hover:border-zinc-300 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between gap-6"
+                className="p-7 rounded-2xl bg-[#FFFCF6] border border-[#DDD6C8] hover:border-zinc-300 transition-all shadow-[0_2px_10px_rgba(0,0,0,0.02)] flex flex-col justify-between gap-6"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 rounded-xl bg-[#F4F4F5] border border-[#E4E4E7] flex items-center justify-center text-[#18181B]">
+                    <div className="w-10 h-10 rounded-xl bg-[#EEE8DC] border border-[#DDD6C8] flex items-center justify-center text-[#26362E]">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <span className="font-mono text-xs text-[#71717A] font-medium">
+                    <span className="font-mono text-xs text-[#6F7368] font-medium">
                       {item.number}
                     </span>
                   </div>
 
-                  <h3 className="font-sans font-semibold text-xl sm:text-2xl text-[#18181B] tracking-tight">
+                  <h3 className="font-sans font-semibold text-xl sm:text-2xl text-[#26362E] tracking-tight">
                     {item.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-[#71717A] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#6F7368] leading-relaxed">
                     {item.problem}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-[#E4E4E7]">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#FF4A1C] font-semibold block mb-1">
+                <div className="pt-4 border-t border-[#DDD6C8]">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#D9563B] font-semibold block mb-1">
                     DETRIX Resolution
                   </span>
-                  <p className="text-sm text-[#18181B] font-medium leading-relaxed">
+                  <p className="text-sm text-[#26362E] font-medium leading-relaxed">
                     {item.solution}
                   </p>
                 </div>

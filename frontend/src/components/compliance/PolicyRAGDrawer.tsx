@@ -39,7 +39,7 @@ export const PolicyRAGDrawer: React.FC<PolicyRAGDrawerProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Policy RAG Regulatory Citation Inspector"
+      aria-label="Policy details"
       className="fixed inset-0 z-50 bg-stone-950/40 backdrop-blur-xs flex justify-end animate-in fade-in duration-150"
       onClick={onClose}
     >
@@ -55,7 +55,7 @@ export const PolicyRAGDrawer: React.FC<PolicyRAGDrawerProps> = ({
             </div>
             <div>
               <span className="text-[10px] font-semibold uppercase tracking-wider text-stone-500">
-                CHROMADB VECTOR POLICY RAG
+                POLICY DETAILS
               </span>
               <h2 className="font-sans font-bold text-sm text-stone-900 truncate max-w-[280px]">
                 {citation.id}
@@ -78,7 +78,7 @@ export const PolicyRAGDrawer: React.FC<PolicyRAGDrawerProps> = ({
           <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 shadow-xs flex items-center justify-between">
             <div>
               <span className="text-[9px] text-stone-500 uppercase font-semibold tracking-widest block">
-                SEMANTIC VECTOR SIMILARITY
+                Search match
               </span>
               <span className="text-2xl font-bold text-orange-600 font-display">
                 {similarityPct}% match
@@ -86,7 +86,7 @@ export const PolicyRAGDrawer: React.FC<PolicyRAGDrawerProps> = ({
             </div>
             <div className="text-right">
               <span className="text-[9px] text-stone-500 uppercase font-semibold tracking-widest block">
-                REGULATORY BODY
+                Source
               </span>
               <Badge variant="info" className="mt-0.5">
                 {citation.category}
@@ -101,7 +101,7 @@ export const PolicyRAGDrawer: React.FC<PolicyRAGDrawerProps> = ({
             </h3>
             <div className="flex items-center gap-1.5 text-stone-500 text-[11px]">
               <BookOpen className="w-3.5 h-3.5 text-blue-600" />
-              <span className="font-medium text-stone-800">Statute / Regulation:</span>
+              <span className="font-medium text-stone-800">Official citation:</span>
               <span className="text-orange-600 font-semibold">{citation.statute}</span>
             </div>
           </div>
@@ -110,7 +110,7 @@ export const PolicyRAGDrawer: React.FC<PolicyRAGDrawerProps> = ({
           <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 shadow-xs space-y-2">
             <span className="text-[10px] text-stone-500 uppercase font-semibold tracking-wider flex items-center gap-1.5">
               <FileCheck className="w-3.5 h-3.5 text-emerald-600" />
-              Statutory Excerpt &amp; Rule Guidance
+              Source text
             </span>
             <blockquote className="border-l-2 border-orange-500 pl-3 py-1 font-mono text-[11px] text-stone-800 italic leading-relaxed bg-white rounded-r-lg">
               &ldquo;{citation.excerpt}&rdquo;
@@ -128,12 +128,12 @@ export const PolicyRAGDrawer: React.FC<PolicyRAGDrawerProps> = ({
               {copied ? (
                 <>
                   <Check className="w-4 h-4 text-emerald-600" />
-                  <span className="text-emerald-700 font-semibold">Citation Copied to Clipboard</span>
+                  <span className="text-emerald-700 font-semibold">Citation copied</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4 text-stone-600" />
-                  <span>Copy Legal Citation</span>
+                  <span>Copy citation</span>
                 </>
               )}
             </Button>

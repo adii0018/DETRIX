@@ -27,17 +27,17 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        'bg-neon-cyan text-white border border-[#E03A0F] shadow-[0_1px_2px_rgba(255,74,28,0.2),0_2px_6px_rgba(255,74,28,0.15)] hover:bg-[#E83C0F] hover:shadow-[0_4px_12px_rgba(255,74,28,0.25)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
+        'bg-neon-cyan text-white border border-[#B8442C] shadow-[0_1px_2px_rgba(217,86,59,0.2),0_2px_6px_rgba(217,86,59,0.15)] hover:bg-[#C54931] hover:shadow-[0_4px_12px_rgba(217,86,59,0.25)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
       secondary:
-        'bg-white text-text-main border border-stone-200/90 shadow-[0_1px_2px_rgba(0,0,0,0.05)] hover:bg-stone-50 hover:border-stone-300 hover:shadow-xs hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
+        'bg-[#FFFCF6] text-text-main border border-[#DDD6C8] shadow-[0_1px_2px_rgba(38,54,46,0.06)] hover:bg-[#F7F3EA] hover:border-[#BEB29E] hover:shadow-xs hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
       outline:
-        'bg-transparent text-text-main border border-stone-300 hover:bg-stone-100/60 hover:border-stone-400 active:scale-[0.985]',
+        'bg-transparent text-text-main border border-[#CFC5B3] hover:bg-[#EEE8DC] hover:border-[#BEB29E] active:scale-[0.985]',
       danger:
         'bg-[#DC2626] text-white border border-[#B91C1C] shadow-[0_1px_2px_rgba(220,38,38,0.2)] hover:bg-[#B91C1C] hover:shadow-[0_4px_12px_rgba(220,38,38,0.25)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
       ghost:
-        'bg-transparent text-text-muted hover:text-text-main hover:bg-stone-100/70 active:scale-[0.985]',
+        'bg-transparent text-text-muted hover:text-text-main hover:bg-[#EEE8DC] active:scale-[0.985]',
       cyber:
-        'bg-[#121110] text-[#FAF7F0] border border-[#2D2A26] shadow-sm hover:bg-[#1C1A17] hover:border-[#FF4A1C]/60 hover:shadow-[0_0_12px_rgba(255,74,28,0.2)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
+        'bg-[#26362E] text-[#F7F3EA] border border-[#3E5548] shadow-sm hover:bg-[#31473B] hover:border-[#D9563B]/60 hover:shadow-[0_0_12px_rgba(217,86,59,0.2)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985]',
     };
 
     const sizes = {

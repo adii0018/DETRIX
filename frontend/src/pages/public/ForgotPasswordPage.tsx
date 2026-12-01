@@ -34,16 +34,19 @@ export const ForgotPasswordPage: React.FC = () => {
 
   return (
     <div className="min-h-[82vh] flex items-center justify-center px-4 py-12 z-10 relative">
-      <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-white border border-stone-200/90 shadow-xl transition-all">
+      <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] shadow-[0_16px_48px_-16px_rgba(24,24,27,0.08)] transition-all">
         {/* Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex p-3 rounded-xl bg-stone-100 border border-stone-200 text-stone-900 shadow-2xs mb-3">
-            <KeyRound className="w-7 h-7" aria-hidden="true" />
+          <div className="inline-flex p-3 rounded-xl bg-[#FAFAF8] border border-[#E4E4E7] text-[#18181B] shadow-2xs mb-3">
+            <KeyRound className="w-7 h-7 text-[#FF4A1C]" aria-hidden="true" />
           </div>
-          <h1 className="font-sans font-bold text-2xl text-stone-900 tracking-tight">
-            Recover Access
+          <h1 className="font-sans font-semibold text-2xl text-[#18181B] tracking-tight">
+            Recover{' '}
+            <span className="italic font-normal" style={{ fontFamily: 'var(--font-serif)' }}>
+              Access
+            </span>
           </h1>
-          <p className="font-body text-xs text-stone-500 mt-1">
+          <p className="font-body text-xs text-[#71717A] mt-1">
             Dispatch an encrypted recovery token to your registered analyst address
           </p>
         </div>

@@ -238,7 +238,31 @@ DETRIX/
 
 ---
 
-## 6. Deterministic Bayesian Engine Formula
+## 6. Deploying the Frontend to Vercel and the API to Render
+
+The repository includes `frontend/vercel.json` for the Vite single-page app and a root `render.yaml` Blueprint for the FastAPI Docker service.
+
+### Vercel frontend
+
+1. Import the repository into Vercel and set **Root Directory** to `frontend`.
+2. Keep the Vite build settings: `npm run build` with output directory `dist`.
+3. Add these Project Environment Variables for Production:
+   - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com/api/v1`
+   - `VITE_USE_MOCKS=false`
+4. Redeploy after setting the variables. Vite embeds them at build time.
+
+### Render backend
+
+1. Create a Render Blueprint from the repository root; Render will read `render.yaml` and build the root `Dockerfile`.
+2. Set `CORS_ORIGINS` to the exact Vercel production origin, plus local origins if needed. Use origins only (scheme and host, no path); the Blueprint defaults to `https://detrix.vercel.app` and local Vite ports `5173` and `5174`.
+3. For live data, configure `MONGODB_URL`, `TIGERGRAPH_HOST`, and the TigerGraph credentials/token in the Render service environment. Keep `DEMO_MODE=true` only when you intend to use the synthetic/demo behavior.
+4. Copy the Render service URL into Vercel's `VITE_API_BASE_URL`, then redeploy the frontend.
+
+The API health check is available at `/health/live`. Production cookies are marked `Secure` and use `SameSite=None` for the Vercel-to-Render API requests.
+
+---
+
+## 7. Deterministic Bayesian Engine Formula
 
 Adhering to **Non-negotiable Rule 1**, the confidence score is computed deterministically in pure Python using the Bayesian Noisy-OR formulation:
 
@@ -264,7 +288,7 @@ $$\Delta P_i = P(\text{fraud} \mid E) - P(\text{fraud} \mid E \setminus \{e_i\})
 
 ---
 
-## 7. Role-Based Access Control (RBAC) Matrix
+## 8. Role-Based Access Control (RBAC) Matrix
 
 Permissions are enforced on every endpoint via FastAPI dependencies (`require_permission`):
 
@@ -283,7 +307,7 @@ Permissions are enforced on every endpoint via FastAPI dependencies (`require_pe
 
 ---
 
-## 8. Cryptographic Hash-Chained Audit Trail
+## 9. Cryptographic Hash-Chained Audit Trail
 
 Adhering to **Non-negotiable Rule 9**, audit entries are cryptographically linked using SHA-256:
 
@@ -294,7 +318,7 @@ $$\text{entry\_hash} = \text{SHA-256}(\text{seq} \parallel \text{actor\_id} \par
 
 ---
 
-## 9. Running Automated Test Suites
+## 10. Running Automated Test Suites
 
 DETRIX features complete test coverage across every phase:
 

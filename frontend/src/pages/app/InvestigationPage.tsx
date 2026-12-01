@@ -1,7 +1,6 @@
 import React, { useState, useRef, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
-import { Button } from '@/components/ui/Button';
 import { GraphCanvas, GraphCanvasRef } from '@/components/graph/GraphCanvas';
 import { GraphToolbar } from '@/components/graph/GraphToolbar';
 import { CaseDossierPanel } from '@/components/graph/CaseDossierPanel';
@@ -10,7 +9,7 @@ import { CASE_84920_GRAPH } from '@/components/graph/mockInvestigationData';
 import { GraphNode, GraphEdge } from '@/schemas/graph';
 import { EntityType } from '@/styles/tokens';
 import { useToastStore } from '@/stores/useToastStore';
-import { Download, FileText, Network } from 'lucide-react';
+import { Network } from 'lucide-react';
 
 export const InvestigationPage: React.FC = () => {
   const { caseId } = useParams<{ caseId: string }>();
@@ -99,16 +98,34 @@ export const InvestigationPage: React.FC = () => {
       edges: isolatedEdges,
     });
 
-    toast.info('Graph Isolated', `Viewing 1-hop neighborhood of ${nodeId}.`);
+    toast.info('Connections focused', 'The view now shows this account and its direct connections.');
     setTimeout(() => graphRef.current?.fit(), 100);
   };
 
-  // Simulate GSQL Query for 2-hop neighbors
+  // Expand the visible network to include nearby accounts and devices.
   const handleQueryNeighbors = (nodeId: string) => {
-    toast.info(
-      'GSQL Trace Executed',
-      `Query "get_2hop_neighbors" completed for ${nodeId} in 18ms.`
-    );
+    const visibleIds = new Set([nodeId]);
+    let frontier = new Set([nodeId]);
+
+    for (let depth = 0; depth < 2; depth += 1) {
+      const next = new Set<string>();
+      CASE_84920_GRAPH.edges.forEach((edge) => {
+        if (frontier.has(edge.source) && !visibleIds.has(edge.target)) next.add(edge.target);
+        if (frontier.has(edge.target) && !visibleIds.has(edge.source)) next.add(edge.source);
+      });
+      next.forEach((id) => visibleIds.add(id));
+      frontier = next;
+    }
+
+    setGraphData({
+      ...CASE_84920_GRAPH,
+      nodes: CASE_84920_GRAPH.nodes.filter((node) => visibleIds.has(node.id)),
+      edges: CASE_84920_GRAPH.edges.filter(
+        (edge) => visibleIds.has(edge.source) && visibleIds.has(edge.target)
+      ),
+    });
+    setTimeout(() => graphRef.current?.fit(), 100);
+    toast.info('Nearby connections shown', 'The view now includes related accounts and devices.');
   };
 
   // Reset Graph to Full Baseline
@@ -120,7 +137,7 @@ export const InvestigationPage: React.FC = () => {
     setHighlightCyclesOnly(false);
     setSearchQuery('');
     graphRef.current?.reset();
-    toast.info('View Reset', 'Graph restored to default topology.');
+            toast.info('View reset', 'All case connections are shown again.');
   };
 
   return (
@@ -129,41 +146,20 @@ export const InvestigationPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2.5 border-b border-border-dark shrink-0">
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex items-center gap-2">
-            <Network className="w-5 h-5 text-neon-cyan" />
+            <Network className="w-5 h-5 text-ember" />
             <h1 className="font-display font-bold text-lg text-text-main">
-              Case Forensic Graph:{' '}
-              <span className="font-mono text-neon-cyan">{caseId || 'CASE-84920'}</span>
+              Connections for case{' '}
+              <span className="font-mono text-ember">{caseId || 'CASE-84920'}</span>
             </h1>
           </div>
-          <Badge variant="synthetic">SYNTHETIC GRAPH</Badge>
-          <Badge variant="risk">RISK 88.4%</Badge>
+          <Badge variant="synthetic">SAMPLE DATA</Badge>
+          <Badge variant="risk">HIGH RISK · 88.4%</Badge>
           <Badge variant="entity" entityType="account">
             APEX LIQUIDITY LTD
           </Badge>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() =>
-              toast.info('Dossier Download', 'Generating certified AML PDF dossier...')
-            }
-            className="font-mono text-xs gap-1.5"
-          >
-            <FileText className="w-3.5 h-3.5" />
-            PDF Dossier
-          </Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={handleExportPng}
-            className="font-mono text-xs gap-1.5"
-          >
-            <Download className="w-3.5 h-3.5 text-neon-cyan" />
-            Export PNG
-          </Button>
-        </div>
+        <span className="text-xs text-text-muted">Select a connection to review its details.</span>
       </div>
 
       {/* Main Forensic Console (Resizable Panels) */}

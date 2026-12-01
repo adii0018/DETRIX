@@ -36,57 +36,64 @@
 }
 
 @theme {
-  /* Editorial Cream & Ember Palette — matching pratyakshyamishra-portfolio.vercel.app */
-  --color-deep-space: #F1EDE2;
-  --color-surface: #FAF7F0;
-  --color-surface-light: #E7E2D5;
-  --color-neon-cyan: #FF4A1C; /* Signature Ember Accent */
-  --color-electric-violet: #2A3CFF; /* Signature Cobalt Accent */
-  --color-magenta: #E11D48;
-  --color-critical-red: #FF4A1C;
-  --color-success-green: #15803D;
-  --color-warning-amber: #D97706;
-  --color-text-main: #121110; /* Deep Ink */
-  --color-text-muted: #57534E; /* Warm Stone Muted */
-  --color-border-dark: #121110;
+  /* Fieldnotes palette: warm paper, forest ink, ember, and sage. */
+  --color-paper: #F7F3EA;
+  --color-paper-soft: #FFFCF6;
+  --color-paper-muted: #EEE8DC;
+  --color-forest: #26362E;
+  --color-sage: #486B53;
+  --color-ember: #D9563B;
+  --color-ochre: #9A6621;
+  --color-deep-space: #F7F3EA;
+  --color-surface: #FFFCF6;
+  --color-surface-light: #EEE8DC;
+  --color-neon-cyan: #D9563B; /* DETRIX Ember */
+  --color-electric-violet: #486B53; /* Forest Sage */
+  --color-magenta: #B94738;
+  --color-critical-red: #B33E32;
+  --color-success-green: #486B53;
+  --color-warning-amber: #9A6621;
+  --color-text-main: #26362E; /* Forest Ink */
+  --color-text-muted: #6F7368; /* Olive Stone */
+  --color-border-dark: #DDD6C8;
 
-  --color-entity-account: #FF4A1C;
-  --color-entity-device: #2A3CFF;
-  --color-entity-ip: #0284C7;
-  --color-entity-phone: #0D9488;
-  --color-entity-transaction: #121110;
+  --color-entity-account: #D9563B;
+  --color-entity-device: #486B53;
+  --color-entity-ip: #55788A;
+  --color-entity-phone: #8A7041;
+  --color-entity-transaction: #26362E;
 
-  --font-display: "Anton", "Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --font-body: "Geist", "Inter Tight", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-nav: "Geist", "Inter Tight", "Satoshi", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "Geist Mono", "Courier Prime", ui-monospace, SFMono-Regular, monospace;
   --font-subhead: "Geist", "Inter Tight", "Space Grotesk Variable", "Space Grotesk", sans-serif;
 
   /* AURA Light Editorial Tokens */
-  --color-aura-bg: #FAFAF8;
-  --color-aura-surface: #FFFFFF;
-  --color-aura-text: #18181B;
-  --color-aura-muted: #71717A;
-  --color-aura-border: #E4E4E7;
-  --color-aura-surface-muted: #F4F4F5;
+  --color-aura-bg: #F7F3EA;
+  --color-aura-surface: #FFFCF6;
+  --color-aura-text: #26362E;
+  --color-aura-muted: #6F7368;
+  --color-aura-border: #DDD6C8;
+  --color-aura-surface-muted: #EEE8DC;
 }
 
 /* Base Styles & Accessibility */
 html {
-  background-color: #FAFAF8;
-  color: #18181B;
+  background-color: #F7F3EA;
+  color: #26362E;
   font-family: var(--font-body);
   scroll-behavior: smooth;
 }
 
 ::selection {
-  background-color: #FF4A1C;
-  color: #121110;
+  background-color: #D9563B;
+  color: #FFFCF6;
 }
 
 :focus-visible {
-  outline: 2px solid #FF4A1C;
+  outline: 2px solid #D9563B;
   outline-offset: 2px;
 }
 
@@ -112,21 +119,21 @@ html[data-animation-failsafe="true"] [data-reveal] {
 
 /* Physical Editorial Card Styles (Pratyakshya's Craft Aesthetic) */
 .editorial-card {
-  background-color: #FAF7F0;
-  border: 1.5px solid #121110;
-  box-shadow: 4px 4px 0px #121110;
+  background-color: #FFFCF6;
+  border: 1.5px solid #26362E;
+  box-shadow: 4px 4px 0px #26362E;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .editorial-card:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #FF4A1C;
+  box-shadow: 6px 6px 0px #D9563B;
 }
 
 .cream-card {
-  background-color: #FAF7F0;
-  border: 1.5px solid #121110;
-  box-shadow: 3px 3px 0px #121110;
+  background-color: #FFFCF6;
+  border: 1.5px solid #26362E;
+  box-shadow: 3px 3px 0px #26362E;
 }
 
 .cream-card-hover {
@@ -134,16 +141,16 @@ html[data-animation-failsafe="true"] [data-reveal] {
 }
 
 .cream-card-hover:hover {
-  border-color: #FF4A1C;
-  box-shadow: 5px 5px 0px #FF4A1C;
+  border-color: #D9563B;
+  box-shadow: 5px 5px 0px #D9563B;
   transform: translateY(-2px);
 }
 
 /* Subtle Hairline Paper Card */
 .paper-card-subtle {
-  background-color: #FAF7F0;
-  border: 1px solid rgba(18, 17, 16, 0.15);
-  box-shadow: 0 2px 8px rgba(18, 17, 16, 0.04);
+  background-color: #FFFCF6;
+  border: 1px solid rgba(38, 54, 46, 0.15);
+  box-shadow: 0 2px 8px rgba(38, 54, 46, 0.05);
 }
 
 /* Analog Film / Paper Grain Texture */
@@ -155,7 +162,8 @@ html[data-animation-failsafe="true"] [data-reveal] {
   height: 100vh;
   pointer-events: none;
   z-index: 50;
-  opacity: 0.035;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
@@ -164,8 +172,14 @@ html[data-animation-failsafe="true"] [data-reveal] {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: #FF4A1C;
-  box-shadow: 0 0 8px rgba(255, 74, 28, 0.5);
+  background-color: #D9563B;
+  box-shadow: 0 0 8px rgba(217, 86, 59, 0.4);
+}
+
+.hand-drawn-underline {
+  text-decoration: underline wavy #D9563B;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.13em;
 }
 
 /* Hand-Drawn Oval Sketch SVG wrapper */
@@ -177,12 +191,12 @@ html[data-animation-failsafe="true"] [data-reveal] {
 
 /* Outline Numerals in Ink */
 .outline-numeral {
-  -webkit-text-stroke: 1.5px rgba(18, 17, 16, 0.25);
+  -webkit-text-stroke: 1.5px rgba(38, 54, 46, 0.25);
   color: transparent;
   transition: all 0.3s ease;
 }
 
 .outline-numeral.active {
-  -webkit-text-stroke: 1.5px #FF4A1C;
-  color: #FF4A1C;
+  -webkit-text-stroke: 1.5px #D9563B;
+  color: #D9563B;
 }

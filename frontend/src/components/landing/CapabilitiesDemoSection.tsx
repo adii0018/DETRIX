@@ -105,17 +105,17 @@ export const CapabilitiesDemoSection: React.FC = () => {
     <section
       id="technology"
       aria-label="Product Showcase and Interactive Workbench"
-      className="bg-[#FAFAF8] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-[#E4E4E7]"
+      className="bg-[#F7F3EA] py-20 sm:py-28 px-4 sm:px-6 lg:px-8 border-b border-[#DDD6C8] scroll-mt-24"
     >
       <div className="max-w-[1320px] mx-auto space-y-12">
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl space-y-3">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4A1C] font-medium block">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#D9563B] font-medium block">
               03 / Product Showcase
             </span>
             <h2
-              className="font-sans font-semibold tracking-[-0.025em] text-[#18181B] leading-[1.08]"
+              className="font-sans font-semibold tracking-[-0.025em] text-[#26362E] leading-[1.08]"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)' }}
             >
               Deterministic mathematical{' '}
@@ -123,7 +123,7 @@ export const CapabilitiesDemoSection: React.FC = () => {
                 transparency.
               </span>
             </h2>
-            <p className="text-base text-[#71717A] leading-relaxed">
+            <p className="text-base text-[#6F7368] leading-relaxed">
               Inspect how DETRIX decomposes a suspect entity into verifiable GSQL evidence items, Noisy-OR probability weights, and statutory policy citations.
             </p>
           </div>
@@ -140,15 +140,15 @@ export const CapabilitiesDemoSection: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-2xl bg-[#FFFFFF] border border-[#E4E4E7] shadow-[0_16px_48px_-16px_rgba(24,24,27,0.1)] overflow-hidden"
+          className="rounded-2xl bg-[#FFFCF6] border border-[#DDD6C8] shadow-[0_16px_48px_-16px_rgba(24,24,27,0.1)] overflow-hidden"
         >
           {/* Mockup Top Chrome */}
-          <div className="px-4 py-3 bg-[#F4F4F5] border-b border-[#E4E4E7] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 py-3 bg-[#EEE8DC] border-b border-[#DDD6C8] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-zinc-300" />
               <span className="w-2.5 h-2.5 rounded-full bg-zinc-300" />
               <span className="w-2.5 h-2.5 rounded-full bg-zinc-300" />
-              <span className="ml-2 font-mono text-[11px] text-[#71717A]">
+              <span className="ml-2 font-mono text-[11px] text-[#6F7368]">
                 detrix.workspace / investigation / {active.id}
               </span>
             </div>
@@ -161,8 +161,8 @@ export const CapabilitiesDemoSection: React.FC = () => {
                   onClick={() => setSelectedId(acc.id)}
                   className={`px-3 py-1 rounded-full font-mono text-[11px] font-medium transition-all cursor-pointer ${
                     selectedId === acc.id
-                      ? 'bg-[#18181B] text-white shadow-2xs'
-                      : 'bg-white text-[#71717A] border border-[#E4E4E7] hover:text-[#18181B]'
+                      ? 'bg-[#26362E] text-white shadow-2xs'
+                      : 'bg-[#FFFCF6] text-[#6F7368] border border-[#DDD6C8] hover:text-[#26362E]'
                   }`}
                 >
                   {acc.id}
@@ -172,22 +172,22 @@ export const CapabilitiesDemoSection: React.FC = () => {
           </div>
 
           {/* Showcase Split Body */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E4E4E7]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#DDD6C8]">
             {/* Left: Risk Summary & Recommendation (5 cols) */}
-            <div className="lg:col-span-5 p-6 sm:p-8 space-y-6 bg-[#FAFAF8]/50">
+            <div className="lg:col-span-5 p-6 sm:p-8 space-y-6 bg-[#F7F3EA]/50">
               <div className="space-y-1">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#71717A]">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#6F7368]">
                   Target Legal Entity
                 </span>
-                <h3 className="font-sans font-semibold text-2xl text-[#18181B]">
+                <h3 className="font-sans font-semibold text-2xl text-[#26362E]">
                   {active.name}
                 </h3>
-                <span className="font-mono text-xs text-[#71717A] block">{active.id}</span>
+                <span className="font-mono text-xs text-[#6F7368] block">{active.id}</span>
               </div>
 
-              <div className="p-5 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] flex items-center justify-between">
+              <div className="p-5 rounded-xl bg-[#FFFCF6] border border-[#DDD6C8] flex items-center justify-between">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#71717A] block">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#6F7368] block">
                     Python Noisy-OR Score
                   </span>
                   <span
@@ -209,14 +209,14 @@ export const CapabilitiesDemoSection: React.FC = () => {
                 </span>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#FFFFFF] border border-[#E4E4E7] space-y-2">
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#71717A] block">
+              <div className="p-4 rounded-xl bg-[#FFFCF6] border border-[#DDD6C8] space-y-2">
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#6F7368] block">
                   Recommended Governance Action (Rule 5)
                 </span>
-                <div className="font-mono text-xs font-semibold text-[#FF4A1C] break-all">
+                <div className="font-mono text-xs font-semibold text-[#D9563B] break-all">
                   {active.recommendation}
                 </div>
-                <div className="text-xs text-[#71717A] flex items-center gap-1.5 pt-1">
+                <div className="text-xs text-[#6F7368] flex items-center gap-1.5 pt-1">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                   <span>{active.policy}</span>
                 </div>
@@ -232,12 +232,12 @@ export const CapabilitiesDemoSection: React.FC = () => {
 
             {/* Right: GSQL Provenance Decomposition (7 cols) */}
             <div className="lg:col-span-7 p-6 sm:p-8 space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#E4E4E7]">
-                <span className="font-mono text-xs font-semibold text-[#18181B] flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-[#FF4A1C]" />
+              <div className="flex items-center justify-between pb-3 border-b border-[#DDD6C8]">
+                <span className="font-mono text-xs font-semibold text-[#26362E] flex items-center gap-2">
+                  <Terminal className="w-4 h-4 text-[#D9563B]" />
                   <span>Correlated GSQL Evidence Provenance</span>
                 </span>
-                <span className="font-mono text-[11px] text-[#71717A]">
+                <span className="font-mono text-[11px] text-[#6F7368]">
                   {active.evidences.length} verified signals
                 </span>
               </div>
@@ -246,19 +246,19 @@ export const CapabilitiesDemoSection: React.FC = () => {
                 {active.evidences.map((ev) => (
                   <div
                     key={ev.label}
-                    className="p-4 rounded-xl bg-[#FAFAF8] border border-[#E4E4E7] space-y-1.5"
+                    className="p-4 rounded-xl bg-[#F7F3EA] border border-[#DDD6C8] space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-sans font-semibold text-sm text-[#18181B]">
+                      <span className="font-sans font-semibold text-sm text-[#26362E]">
                         {ev.label}
                       </span>
-                      <span className="font-mono text-xs font-semibold text-[#FF4A1C]">
+                      <span className="font-mono text-xs font-semibold text-[#D9563B]">
                         {ev.weight}
                       </span>
                     </div>
-                    <p className="text-xs text-[#71717A] leading-relaxed">{ev.detail}</p>
-                    <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#18181B] pt-1">
-                      <Database className="w-3 h-3 text-[#71717A]" />
+                    <p className="text-xs text-[#6F7368] leading-relaxed">{ev.detail}</p>
+                    <div className="flex items-center gap-1.5 font-mono text-[11px] text-[#26362E] pt-1">
+                      <Database className="w-3 h-3 text-[#6F7368]" />
                       <span>gsql: {ev.query}</span>
                     </div>
                   </div>
