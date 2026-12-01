@@ -43,4 +43,8 @@ frontend/dist/
 .vite/
 frontend/.vite/
 
+# Keep frontend source modules that share the Python lib/ directory name.
+!frontend/src/lib/
+!frontend/src/lib/**
+
 
